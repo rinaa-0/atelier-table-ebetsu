@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ご相談を受け付けました｜20代クリエイター向け 江別創業・移住促進プラットフォームサイト">
+    <title>お問い合わせ | SITE NAME</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/menu.css">
+    <link rel="stylesheet" href="css/contact.css">
+</head>
+
+<body>
+    <div class="site">
+        <header class="header">
+            <a class="header__logo" href="#top" aria-label="トップへ戻る"></a>
+            <button class="header__menu-button" type="button" aria-label="メニューを開く"></button>
+        </header>
+        <!-- ヘッダー内のボタン -->
+        <button type="button" class="hamburger-btn" id="hamburgerBtn" aria-label="メニューを開く" aria-expanded="false"
+            aria-controls="spMenu">
+            <span class="hamburger-btn__line"></span>
+            <span class="hamburger-btn__line"></span>
+            <span class="hamburger-btn__line"></span>
+        </button>
+
+        <!-- ハンバーガーメニュー本体（画面幅16pxマージンの白カード） -->
+        <div class="sp-menu" id="spMenu" aria-hidden="true">
+            <div class="sp-menu__card">
+                <nav class="sp-menu__nav" aria-label="サイト内ナビゲーション">
+                    <ul class="sp-menu__list">
+                        <li class="sp-menu__item" style="--i: 0;">
+                            <a href="#life" class="sp-menu__link">
+                                <span class="sp-menu__en">LIFE</span>
+                                <span class="sp-menu__ja">江別ってどんなまち？</span>
+                            </a>
+                        </li>
+                        <li class="sp-menu__item" style="--i: 1;">
+                            <a href="#story" class="sp-menu__link">
+                                <span class="sp-menu__en">STORY</span>
+                                <span class="sp-menu__ja">先輩オーナーインタビュー</span>
+                            </a>
+                        </li>
+                        <li class="sp-menu__item" style="--i: 2;">
+                            <a href="#marche" class="sp-menu__link">
+                                <span class="sp-menu__en">MARCHE</span>
+                                <span class="sp-menu__ja">食の提案</span>
+                            </a>
+                        </li>
+                        <li class="sp-menu__item" style="--i: 3;">
+                            <a href="#solution" class="sp-menu__link">
+                                <span class="sp-menu__en">SOLUTION</span>
+                                <span class="sp-menu__ja">江別なら最小リスク</span>
+                            </a>
+                        </li>
+                        <li class="sp-menu__item" style="--i: 4;">
+                            <a href="#roadmap" class="sp-menu__link">
+                                <span class="sp-menu__en">ROADMAP</span>
+                                <span class="sp-menu__ja">開業4STEP</span>
+                            </a>
+                        </li>
+                        <li class="sp-menu__divider" style="--i: 5;" aria-hidden="true"></li>
+                        <li class="sp-menu__item sp-menu__item--contact" style="--i: 6;">
+                            <a href="contact.html" class="sp-menu__link">
+                                <span class="sp-menu__en">CONTACT</span>
+                                <span class="sp-menu__ja">江別での暮らしを相談</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+        <main>
+            <section class="contact">
+                <div class="section-head">
+                    <p class="section-head__label">CONTACT</p>
+                    <h1 class="section-head__title">江別での暮らしを相談する</h1>
+                    <p class="section-head__lead">まだ決まっていなくても大丈夫。お気軽にどうぞ。</p>
+                </div>
+
+                <!-- novalidate：ブラウザ標準のエラー表示を切って、自分のデザインのエラーを使う -->
+                <form class="contact-form" id="contact-form" novalidate>
+
+                    <!-- ① お名前 -->
+                    <div class="field" data-field="fullname">
+                        <label class="field__label" for="fullname">お名前<span
+                                class="badge badge--required">必須</span></label>
+                        <input class="field__input" id="fullname" name="fullname" type="text" autocomplete="name"
+                            placeholder="山田 太郎" required aria-describedby="fullname-error">
+                        <p class="field__error" id="fullname-error" hidden></p>
+                    </div>
+
+                    <!-- ② メールアドレス -->
+                    <div class="field" data-field="email">
+                        <label class="field__label" for="email">メールアドレス<span
+                                class="badge badge--required">必須</span></label>
+                        <input class="field__input" id="email" name="email" type="email" autocomplete="email"
+                            autocapitalize="off" placeholder="example@example.com" required
+                            aria-describedby="email-error">
+                        <p class="field__error" id="email-error" hidden></p>
+                    </div>
+
+                    <!-- ③ 電話番号（任意） -->
+                    <div class="field" data-field="tel">
+                        <label class="field__label" for="tel">電話番号<span class="badge badge--optional">任意</span></label>
+                        <input class="field__input" id="tel" name="tel" type="tel" autocomplete="tel"
+                            placeholder="090-0000-0000" aria-describedby="tel-error">
+                        <p class="field__error" id="tel-error" hidden></p>
+                    </div>
+
+                    <!-- ④ 知りたいこと（複数選べる = チェックボックス） -->
+                    <fieldset class="field" data-field="topics" aria-describedby="topics-error">
+                        <legend class="field__label">知りたいこと<span class="field__sub">（複数選択可）</span><span
+                                class="badge badge--required">必須</span></legend>
+
+                        <label class="choice"><input type="checkbox" name="topics"
+                                value="住まい・土地"><span>住まい・土地</span></label>
+                        <label class="choice"><input type="checkbox" name="topics"
+                                value="仕事・企業"><span>仕事・企業</span></label>
+                        <label class="choice"><input type="checkbox" name="topics"
+                                value="支援制度・補助金"><span>支援制度・補助金</span></label>
+                        <label class="choice"><input type="checkbox" name="topics"
+                                value="移住体験・見学"><span>移住体験・見学</span></label>
+                        <label class="choice"><input type="checkbox" name="topics" value="その他"
+                                id="topic-other"><span>その他</span></label>
+
+                        <!-- 「その他」にチェックしたときだけ表示 -->
+                        <p class="field__hint" id="other-hint" hidden>その他を選んだ方は、下のメッセージ欄にご記入ください。</p>
+                        <p class="field__error" id="topics-error" hidden></p>
+                    </fieldset>
+
+                    <!-- ⑤ 検討段階（ひとつだけ選ぶ = ラジオボタン） -->
+                    <fieldset class="field" data-field="stage" aria-describedby="stage-error">
+                        <legend class="field__label">検討段階<span class="badge badge--required">必須</span></legend>
+
+                        <label class="choice"><input type="radio" name="stage" value="情報収集を始めたところ"
+                                required><span>情報収集を始めたところ</span></label>
+                        <label class="choice"><input type="radio" name="stage"
+                                value="具体的に検討中"><span>具体的に検討中</span></label>
+                        <label class="choice"><input type="radio" name="stage"
+                                value="1年以内に移住予定"><span>1年以内に移住予定</span></label>
+                        <label class="choice"><input type="radio" name="stage"
+                                value="移住が決まっている"><span>移住が決まっている</span></label>
+
+                        <p class="field__error" id="stage-error" hidden></p>
+                    </fieldset>
+
+                    <!-- ⑥ 現在のお住まい -->
+                    <fieldset class="field" data-field="residence" aria-describedby="residence-error">
+                        <legend class="field__label">現在のお住まい<span class="badge badge--required">必須</span></legend>
+
+                        <label class="choice"><input type="radio" name="residence" value="北海道内(札幌圏)"
+                                required><span>北海道内(札幌圏)</span></label>
+                        <label class="choice"><input type="radio" name="residence"
+                                value="北海道内(札幌以外)"><span>北海道内(札幌以外)</span></label>
+                        <label class="choice"><input type="radio" name="residence"
+                                value="道外(東日本)"><span>道外(東日本)</span></label>
+                        <label class="choice"><input type="radio" name="residence"
+                                value="道外(西日本)"><span>道外(西日本)</span></label>
+                        <label class="choice"><input type="radio" name="residence" value="海外"><span>海外</span></label>
+
+                        <p class="field__error" id="residence-error" hidden></p>
+                    </fieldset>
+
+                    <!-- ⑦ メッセージ（ふだんは任意。「その他」を選ぶと必須に変わる） -->
+                    <div class="field" data-field="message">
+                        <label class="field__label" for="message">メッセージ<span class="badge badge--optional"
+                                id="message-badge">任意</span></label>
+                        <textarea class="field__input field__input--textarea" id="message" name="message" rows="5"
+                            placeholder="「まずは蔦屋書店のお試し出店について知りたい」など" aria-describedby="message-error"></textarea>
+                        <p class="field__error" id="message-error" hidden></p>
+                    </div>
+
+                    <button class="button button--yellow" type="submit">送信する</button>
+                </form>
+            </section>
+        </main>
+        <footer class="contact-footer">
+            <small>&copy; 2026 SITE NAME / Ebetsu City Promotion. All Rights Reserved.</small>
+        </footer>
+    </div>
+
+    <!-- PC -->
+    <aside class="pc-brand" aria-label="サイトの紹介">
+        <div class="pc-brand__inner">
+            <img class="deco" src="image/carrot.png" alt="" aria-hidden="true" width="120" height="120"
+                style="--x: 22%; --y: 28%; --size: 92px; --rot: -14deg; --delay: .2s">
+            <img class="deco" src="image/pumpkin.png" alt="" aria-hidden="true" width="120" height="120"
+                style="--x: 66%; --y: 26%; --size: 76px; --rot: 12deg; --delay: .35s">
+            <img class="deco" src="image/pumpkin.png" alt="" aria-hidden="true" width="120" height="120"
+                style="--x: 24%; --y: 60%; --size: 68px; --rot: 8deg; --delay: .5s">
+            <img class="deco" src="image/carrot.png" alt="" aria-hidden="true" width="120" height="120"
+                style="--x: 68%; --y: 62%; --size: 84px; --rot: -8deg; --delay: .65s">
+
+            <div class="pc-brand__logo" role="img" aria-label="SITE NAME のロゴ"></div>
+            <p class="pc-brand__name">SITE NAME</p>
+        </div>
+        <small class="pc-brand__copyright">&copy; 2026 SITE NAME / Ebetsu City Promotion. All Rights Reserved.</small>
+    </aside>
+
+    <aside class="pc-index" aria-label="ページ内の目次">
+        <div class="pc-index__progress" aria-hidden="true">
+            <span class="pc-index__dot"></span>
+        </div>
+
+        <nav class="pc-index__nav">
+            <ol class="pc-index__list">
+                <li>
+                    <a href="#life">
+                        <span class="pc-index__en">LIFE</span>
+                        <span class="pc-index__ja">江別の暮らし</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#story">
+                        <span class="pc-index__en">STORY</span>
+                        <span class="pc-index__ja">先輩オーナーの声</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#marche">
+                        <span class="pc-index__en">MARCHE</span>
+                        <span class="pc-index__ja">食の提案</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#solution">
+                        <span class="pc-index__en">SOLUTION</span>
+                        <span class="pc-index__ja">費用の比較</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#roadmap">
+                        <span class="pc-index__en">ROADMAP</span>
+                        <span class="pc-index__ja">小さな4STEP</span>
+                    </a>
+                </li>
+            </ol>
+        </nav>
+    </aside>
+
+    <!-- <script src="js/script.js"></script> -->
+    <script src="js/contact.js"></script>
+    <script src="js/menu.js"></script>
+
+</body>
+
+</html>

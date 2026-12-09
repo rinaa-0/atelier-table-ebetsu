@@ -1,0 +1,562 @@
+.page-marche {
+background-color: var(--base, #F8F4EF);
+color: var(--text, #4A5A52);
+font-family: var(--font-base, "Zen Kaku Gothic New", sans-serif);
+margin: 0;
+}
+
+.marche-main {
+width: 100%;
+max-width: 440px;
+margin-inline: auto;
+padding-inline: 18px;
+overflow-x: clip;
+}
+
+/* ヘッダー（右上ハンバーガー） */
+.site-header {
+position: sticky;
+top: 0;
+z-index: 40;
+max-width: 440px;
+margin-inline: auto;
+padding: 14px 18px 8px;
+display: flex;
+justify-content: flex-end;
+pointer-events: none;
+}
+
+.site-header__menu-btn {
+pointer-events: auto;
+width: 40px;
+height: 40px;
+border: 1.5px solid var(--main, #5B8A72);
+border-radius: 6px;
+background-color: rgba(248, 244, 239, 0.92);
+backdrop-filter: blur(6px);
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+gap: 5px;
+cursor: pointer;
+transition: background-color 0.2s ease;
+}
+
+.site-header__menu-btn:hover {
+background-color: #FFFFFF;
+}
+
+.site-header__menu-btn span {
+display: block;
+width: 18px;
+height: 1.6px;
+background-color: var(--main, #5B8A72);
+border-radius: 2px;
+}
+
+/* ============================================================
+
+ヒーローセクション
+============================================================ */
+.marche-hero {
+padding-top: 4px;
+padding-bottom: 32px;
+}
+
+.marche-hero__head {
+position: relative;
+text-align: center;
+margin-bottom: 24px;
+}
+
+.marche-hero__en {
+display: block;
+width: fit-content;
+margin-left: 24px;
+margin-bottom: -4px;
+font-family: var(--font-hand, "Caveat", cursive);
+font-size: 1.75rem;
+font-weight: 700;
+color: var(--accent-pink, #CC2077);
+line-height: 1.1;
+transform: rotate(-7deg);
+}
+
+.marche-hero__title {
+font-size: 1.1875rem;
+font-weight: 700;
+line-height: 1.55;
+letter-spacing: 0.05em;
+color: var(--heading, #3D5247);
+margin: 0;
+}
+
+.marche-hero__bar {
+display: block;
+width: 48px;
+height: 3px;
+border-radius: 999px;
+background-color: var(--accent-yellow, #F4CF86);
+margin: 10px auto 0;
+}
+
+/* アーチ窓＋2人イラスト＋縦書き手書き英語 */
+.marche-hero__visual {
+position: relative;
+width: 224px;
+margin: 0 auto 20px;
+}
+
+.marche-hero__arch {
+width: 224px;
+height: 268px;
+border-radius: 112px 112px 0 0;
+border: 8px solid #FFFFFF;
+overflow: hidden;
+background-color: #E7E1D7;
+box-shadow: 0 10px 26px rgba(61, 82, 71, 0.08);
+}
+
+.marche-hero__arch img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+display: block;
+}
+
+.marche-hero__chara {
+position: absolute;
+left: -52px;
+bottom: -24px;
+z-index: 3;
+width: 112px;
+height: auto;
+pointer-events: none;
+}
+
+.marche-hero__side-en {
+position: absolute;
+right: -30px;
+bottom: 6px;
+writing-mode: vertical-rl;
+font-family: var(--font-hand, "Caveat", cursive);
+font-size: 1.125rem;
+font-weight: 700;
+letter-spacing: 0.06em;
+color: var(--accent-pink, #CC2077);
+}
+
+/* チケット風開催データカード */
+.marche-ticket {
+position: relative;
+z-index: 2;
+max-width: 312px;
+margin: 0 auto 26px;
+padding: 14px 18px;
+background-color: #FFFFFF;
+border: 1.2px solid var(--main, #5B8A72);
+border-radius: 18px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 12px;
+box-shadow: 0 6px 18px rgba(91, 138, 114, 0.08);
+}
+
+.marche-ticket__date {
+padding-right: 14px;
+border-right: 1.5px dashed rgba(91, 138, 114, 0.45);
+}
+
+.marche-ticket__label {
+display: block;
+font-size: 0.625rem;
+font-weight: 700;
+letter-spacing: 0.12em;
+color: var(--main, #5B8A72);
+margin-bottom: 2px;
+}
+
+.marche-ticket__num {
+display: block;
+font-size: 1.375rem;
+font-weight: 700;
+letter-spacing: 0.02em;
+line-height: 1.15;
+color: var(--heading, #3D5247);
+}
+
+.marche-ticket__meta {
+flex: 1;
+font-size: 0.75rem;
+font-weight: 700;
+color: var(--heading, #3D5247);
+line-height: 1.5;
+}
+
+.marche-ticket__time {
+margin: 0 0 2px;
+}
+
+.marche-ticket__place {
+margin: 0;
+display: inline-flex;
+align-items: center;
+gap: 4px;
+color: var(--heading, #3D5247);
+}
+
+.marche-ticket__pin {
+width: 15px;
+height: 15px;
+color: var(--accent-pink, #CC2077);
+flex-shrink: 0;
+}
+
+/* 導入リード文（左揃え＋ドロップキャップ） */
+.marche-hero__lead {
+max-width: 312px;
+margin: 0 auto;
+text-align: left;
+font-size: 0.8125rem;
+line-height: 1.95;
+color: var(--text, #4A5A52);
+}
+
+.marche-hero__drop {
+float: left;
+font-size: 2.35rem;
+font-weight: 500;
+line-height: 1;
+color: var(--accent-pink, #CC2077);
+margin: 2px 10px 0 0;
+}
+
+/* ============================================================
+2. タイムラインセクション
+============================================================ */
+.marche-timeline {
+padding-top: 8px;
+padding-bottom: 24px;
+}
+
+.marche-step {
+position: relative;
+}
+
+.marche-step__head {
+text-align: center;
+margin-bottom: 14px;
+}
+
+/* ピンクピル型タイムバッジ */
+.marche-step__time {
+display: inline-block;
+padding: 2px 16px;
+border-radius: 999px;
+background-color: rgba(204, 32, 119, 0.08);
+color: var(--accent-pink, #CC2077);
+font-size: 0.75rem;
+font-weight: 700;
+letter-spacing: 0.08em;
+margin-bottom: 6px;
+}
+
+.marche-step__title {
+margin: 0;
+font-size: 1.0625rem;
+font-weight: 700;
+letter-spacing: 0.04em;
+color: var(--heading, #3D5247);
+}
+
+/* 写真フレーム（白フチ＋緑細枠＋角丸18px） */
+.marche-step__media {
+position: relative;
+width: 268px;
+margin: 0 auto 16px;
+}
+
+.marche-step__frame {
+margin: 0;
+aspect-ratio: 4 / 3;
+padding: 5px;
+border-radius: 18px;
+background-color: #FFFFFF;
+border: 1.2px solid var(--main, #5B8A72);
+box-shadow: 0 8px 20px rgba(61, 82, 71, 0.09);
+}
+
+.marche-step__frame img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+border-radius: 14px;
+display: block;
+}
+
+/* ギザギザ吹き出しスタンプ */
+.marche-stamp {
+position: absolute;
+z-index: 4;
+width: 86px;
+height: 86px;
+display: flex;
+align-items: center;
+justify-content: center;
+text-align: center;
+filter: drop-shadow(0 4px 10px rgba(61, 82, 71, 0.12));
+pointer-events: none;
+}
+
+.marche-stamp--left {
+top: -22px;
+left: -34px;
+transform: rotate(-6deg);
+}
+
+.marche-stamp--right {
+top: -24px;
+right: -34px;
+transform: rotate(6deg);
+}
+
+.marche-stamp__bg {
+position: absolute;
+inset: 0;
+width: 100%;
+height: 100%;
+fill: #FFFFFF;
+stroke: var(--main, #5B8A72);
+stroke-width: 3;
+}
+
+.marche-stamp__text {
+position: relative;
+z-index: 1;
+font-size: 0.65rem;
+font-weight: 700;
+line-height: 1.35;
+color: var(--heading, #3D5247);
+}
+
+/* 13:00 吹き出し下の指し示し破線矢印 */
+.marche-stamp-arrow {
+position: absolute;
+top: 62px;
+right: -28px;
+z-index: 4;
+width: 34px;
+height: 42px;
+pointer-events: none;
+}
+
+/* タイムライン本文（左揃え＋極細イエローマーカー） */
+.marche-step__body {
+width: 288px;
+margin: 0 auto;
+text-align: left;
+font-size: 0.8125rem;
+line-height: 1.95;
+color: var(--text, #4A5A52);
+}
+
+.marche-mark {
+background: linear-gradient(transparent 76%, rgba(244, 207, 134, 0.72) 76%);
+color: var(--heading, #3D5247);
+font-weight: 700;
+padding: 0 2px;
+}
+
+/* ステップ間の曲線破線コネクタ */
+.marche-curve {
+display: block;
+width: 270px;
+height: 86px;
+margin: -6px auto -18px;
+overflow: visible;
+pointer-events: none;
+}
+
+/* ============================================================
+3. Summary（最後に）カードセクション
+============================================================ */
+.marche-summary {
+padding-top: 32px;
+padding-bottom: 36px;
+}
+
+.marche-summary__card {
+position: relative;
+background-color: #FFFFFF;
+border: 1.2px solid var(--main, #5B8A72);
+border-radius: 26px;
+padding: 28px 22px 34px;
+box-shadow: 0 8px 24px rgba(91, 138, 114, 0.08);
+}
+
+/* ブロブ型丸写真 */
+.marche-summary__blob {
+position: absolute;
+z-index: 3;
+width: 82px;
+height: 82px;
+border: 3.5px solid var(--main, #5B8A72);
+background-color: #FFFFFF;
+overflow: hidden;
+box-shadow: 0 6px 16px rgba(61, 82, 71, 0.14);
+}
+
+.marche-summary__blob--top {
+top: -32px;
+left: -6px;
+border-radius: 54% 46% 42% 58% / 48% 55% 45% 52%;
+}
+
+.marche-summary__blob--bottom {
+bottom: -44px;
+right: -4px;
+border-radius: 46% 54% 52% 48% / 54% 44% 56% 46%;
+}
+
+.marche-summary__blob img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+display: block;
+}
+
+.marche-summary__head {
+text-align: center;
+margin-bottom: 18px;
+}
+
+.marche-summary__en {
+display: block;
+font-family: var(--font-hand, "Caveat", cursive);
+font-size: 1.625rem;
+font-weight: 700;
+color: var(--accent-pink, #CC2077);
+line-height: 1.05;
+margin-bottom: 2px;
+}
+
+.marche-summary__title {
+display: inline-block;
+margin: 0;
+font-size: 1.0625rem;
+font-weight: 700;
+color: var(--heading, #3D5247);
+background: linear-gradient(transparent 74%, rgba(244, 207, 134, 0.75) 74%);
+padding: 0 6px;
+}
+
+.marche-summary__body {
+margin: 0 0 28px;
+text-align: left;
+font-size: 0.8125rem;
+line-height: 1.95;
+color: var(--text, #4A5A52);
+}
+
+/* カード内アクションボタンエリア */
+.marche-summary__actions {
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 20px;
+}
+
+.marche-cv-btn {
+width: 100%;
+max-width: 276px;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 10px;
+padding: 15px 20px;
+border-radius: 999px;
+background-color: var(--main, #5B8A72);
+color: #FFFFFF;
+font-size: 0.875rem;
+font-weight: 700;
+letter-spacing: 0.03em;
+text-decoration: none;
+box-shadow: 0 4px 0 var(--heading, #3D5247);
+transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.marche-cv-btn:hover {
+transform: translateY(-2px);
+box-shadow: 0 6px 0 var(--heading, #3D5247);
+}
+
+.marche-cv-btn:active {
+transform: translateY(2px);
+box-shadow: 0 2px 0 var(--heading, #3D5247);
+}
+
+.marche-cv-btn__icon {
+width: 20px;
+height: 20px;
+border-radius: 50%;
+border: 1.5px solid #FFFFFF;
+font-size: 0.75rem;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+flex-shrink: 0;
+}
+
+/* TOPへ戻るボタン */
+.marche-back {
+margin-top: 46px;
+text-align: center;
+}
+
+.marche-back__btn {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 8px;
+padding: 10px 26px;
+border-radius: 999px;
+background-color: #FFFFFF;
+border: 1.2px solid var(--main, #5B8A72);
+color: var(--heading, #3D5247);
+font-size: 0.8125rem;
+font-weight: 700;
+text-decoration: none;
+box-shadow: 0 3px 0 rgba(91, 138, 114, 0.25);
+transition: transform 0.2s ease;
+}
+
+.marche-back__btn:hover {
+transform: translateY(-2px);
+}
+
+.marche-back__icon {
+width: 18px;
+height: 18px;
+border-radius: 50%;
+border: 1.4px solid var(--heading, #3D5247);
+font-size: 0.7rem;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+}
+
+/* フッター */
+.marche-footer {
+max-width: 440px;
+margin-inline: auto;
+padding: 8px 18px 28px;
+text-align: center;
+}
+
+.marche-footer__copy {
+font-size: 0.625rem;
+color: var(--text, #4A5A52);
+opacity: 0.85;
+}

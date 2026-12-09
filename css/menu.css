@@ -1,0 +1,200 @@
+.hamburger-btn {
+    margin-left: auto;
+    position: relative;
+    z-index: 1001;
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    background-color: #FFF;
+    border: 1.5px solid var(--main);
+    border-radius: 6px;
+    cursor: pointer;
+    padding: 0;
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s ease;
+}
+
+.hamburger-btn:active {
+    transform: scale(0.9);
+}
+
+.hamburger-btn__line {
+    display: block;
+    width: 18px;
+    height: 1.8px;
+    background-color: var(--main);
+    border-radius: 2px;
+    transition:
+        transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+        opacity 0.2s ease,
+        width 0.3s ease;
+    transform-origin: center;
+}
+
+/* 開いたとき：三本線 → くるっと弾けてバツ印へ変形 */
+.hamburger-btn.is-open .hamburger-btn__line:nth-child(1) {
+    transform: translateY(6.8px) rotate(45deg);
+}
+
+.hamburger-btn.is-open .hamburger-btn__line:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+}
+
+.hamburger-btn.is-open .hamburger-btn__line:nth-child(3) {
+    transform: translateY(-6.8px) rotate(-45deg);
+}
+
+/* PC表示（3カラム時）ではハンバーガーを非表示にする場合 */
+@media (min-width: 1100px) {
+
+    .hamburger-btn,
+    .sp-menu {
+        display: none;
+    }
+}
+
+/* ====================================================
+   メニューオーバーレイ＆白カード（右上ボタンから円形展開）
+==================================================== */
+.sp-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    padding: 16px;
+    background-color: rgba(247, 243, 236, 0.72);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    display: flex;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+}
+
+.sp-menu.is-open {
+    pointer-events: auto;
+    opacity: 1;
+}
+
+/* デザインの角丸白カード本体 */
+.sp-menu__card {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background-color: #FFF;
+    border-radius: 20px;
+    box-shadow: 0 12px 32px rgba(45, 74, 62, 0.08);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 48px 24px 32px;
+    overflow-y: auto;
+
+    /* 右上ハンバーガーボタンの位置から波紋のようにポンッと広がる */
+    clip-path: circle(0% at calc(100% - 28px) 28px);
+    transition: clip-path 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sp-menu.is-open .sp-menu__card {
+    clip-path: circle(150% at calc(100% - 28px) 28px);
+}
+
+/* ====================================================
+   メニューリスト＆遊び心あるバウンス出現アニメーション
+==================================================== */
+.sp-menu__nav {
+    width: 100%;
+}
+
+.sp-menu__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+}
+
+.sp-menu__item {
+    text-align: center;
+    opacity: 0;
+    transform: translateY(18px) scale(0.92);
+    transition:
+        opacity 0.4s ease,
+        transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition-delay: calc(0.12s + var(--i, 0) * 0.055s);
+}
+
+.sp-menu.is-open .sp-menu__item {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.sp-menu__link {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    padding: 4px 16px;
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.sp-menu__link:hover,
+.sp-menu__link:active {
+    transform: scale(1.06);
+}
+
+/* 英語見出し（LIFE / STORY / MARCHE / SOLUTION / ROADMAP） */
+.sp-menu__en {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--main);
+    line-height: 1.3;
+    margin-bottom: 4px;
+}
+
+/* 日本語サブテキスト */
+.sp-menu__ja {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text, #333333);
+    letter-spacing: 0.04em;
+}
+
+/* ROADMAP と CONTACT の間の破線（左右からスッと伸びる） */
+.sp-menu__divider {
+    width: 82%;
+    max-width: 260px;
+    height: 0;
+    border-top: 1.5px dashed var(--main);
+    margin: 4px 0;
+    opacity: 0;
+    transform: scaleX(0);
+    transition:
+        opacity 0.35s ease,
+        transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(0.12s + var(--i, 5) * 0.055s);
+}
+
+.sp-menu.is-open .sp-menu__divider {
+    opacity: 0.7;
+    transform: scaleX(1);
+}
+
+/* CONTACT だけピンク色で特別感を出す */
+.sp-menu__item--contact .sp-menu__en {
+    color: var(--accent-pink);
+}
+
+/* 閉じるときは素早くスッキリ閉じる */
+.sp-menu:not(.is-open) .sp-menu__item,
+.sp-menu:not(.is-open) .sp-menu__divider {
+    transition-delay: 0s;
+    transition-duration: 0.2s;
+}

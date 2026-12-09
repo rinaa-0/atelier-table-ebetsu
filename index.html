@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="20代クリエイター向け 江別創業・移住促進プラットフォームサイト">
+    <title>SITE NAME</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/menu.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Satisfy&family=Shadows+Into+Light&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="site">
+        <header class="header">
+            <a class="header__logo" href="#top" aria-label="トップへ戻る"></a>
+            <button class="header__menu-button" type="button" aria-label="メニューを開く"></button>
+        </header>
+        <!-- ヘッダー内のボタン -->
+        <button type="button" class="hamburger-btn" id="hamburgerBtn" aria-label="メニューを開く" aria-expanded="false"
+            aria-controls="spMenu">
+            <span class="hamburger-btn__line"></span>
+            <span class="hamburger-btn__line"></span>
+            <span class="hamburger-btn__line"></span>
+        </button>
+
+        <!-- ハンバーガーメニュー本体（画面幅16pxマージンの白カード） -->
+        <div class="sp-menu" id="spMenu" aria-hidden="true">
+            <div class="sp-menu__card">
+                <nav class="sp-menu__nav" aria-label="サイト内ナビゲーション">
+                    <ul class="sp-menu__list">
+                        <li class="sp-menu__item" style="--i: 0;">
+                            <a href="#life" class="sp-menu__link">
+                                <span class="sp-menu__en">LIFE</span>
+                                <span class="sp-menu__ja">江別ってどんなまち？</span>
+                            </a>
+                        </li>
+                        <li class="sp-menu__item" style="--i: 1;">
+                            <a href="#story" class="sp-menu__link">
+                                <span class="sp-menu__en">STORY</span>
+                                <span class="sp-menu__ja">先輩オーナーインタビュー</span>
+                            </a>
+                        </li>
+                        <li class="sp-menu__item" style="--i: 2;">
+                            <a href="#marche" class="sp-menu__link">
+                                <span class="sp-menu__en">MARCHE</span>
+                                <span class="sp-menu__ja">食の提案</span>
+                            </a>
+                        </li>
+                        <li class="sp-menu__item" style="--i: 3;">
+                            <a href="#solution" class="sp-menu__link">
+                                <span class="sp-menu__en">SOLUTION</span>
+                                <span class="sp-menu__ja">江別なら最小リスク</span>
+                            </a>
+                        </li>
+                        <li class="sp-menu__item" style="--i: 4;">
+                            <a href="#roadmap" class="sp-menu__link">
+                                <span class="sp-menu__en">ROADMAP</span>
+                                <span class="sp-menu__ja">開業4STEP</span>
+                            </a>
+                        </li>
+                        <li class="sp-menu__divider" style="--i: 5;" aria-hidden="true"></li>
+                        <li class="sp-menu__item sp-menu__item--contact" style="--i: 6;">
+                            <a href="contact.html" class="sp-menu__link">
+                                <span class="sp-menu__en">CONTACT</span>
+                                <span class="sp-menu__ja">江別での暮らしを相談</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+        <main>
+            <!-- ====================================================
+           HERO（FV）
+      ===================================================== -->
+            <section class="hero" id="top">
+                <div class="hero__sticky">
+                    <div class="hero__floats" aria-hidden="true">
+                        <!-- 1. 左上（中：114px） -->
+                        <div class="hero__float hero__float--1"
+                            style="top: 8%; left: 2%; --size: 114px; --tx: -130px; --ty: -110px; --rot: -8deg; --float-dur: 5.2s; --float-delay: 0s;">
+                            <div class="hero__float-inner">
+                                <img src="image/ebri.webp" alt="">
+                            </div>
+                        </div>
+
+                        <!-- 2. 右上（104px） -->
+                        <div class="hero__float hero__float--2"
+                            style="top: 14%; right: 2%; --size: 104px; --tx: 130px; --ty: -95px; --rot: 7deg; --float-dur: 6.0s; --float-delay: -1.6s;">
+                            <div class="hero__float-inner">
+                                <img src="image/nanakamado.webp" alt="">
+                            </div>
+                        </div>
+
+                        <!-- 3. 左下（大：132px） -->
+                        <div class="hero__float hero__float--3"
+                            style="bottom: 9%; left: 3%; --size: 132px; --tx: -120px; --ty: 120px; --rot: 5deg; --float-dur: 5.8s; --float-delay: -2.8s;">
+                            <div class="hero__float-inner">
+                                <img src="image/salad.webp" alt="">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hero__brand">
+                        <span class="hero__brand-sub">Hokkaido, Ebetsu — Next to Sapporo</span>
+                        <h1 class="hero__brand-title">ATELIER &amp; TABLE EBETSU</h1>
+                    </div>
+
+                    <figure class="hero__window">
+                        <img class="hero__photo" src="image/hero.jpg" alt="ふたりのマルシェに並ぶ、色彩豊かな野菜">
+                        <!-- <figcaption class="hero__caption">江別市・ふたりのマルシェ</figcaption> -->
+                    </figure>
+
+                    <h1 class="hero__catch">
+                        つくる、暮らす、店を持つ。<br>
+                        札幌の隣で、夢を現実サイズに。
+                    </h1>
+
+                    <p class="hero__lead">
+                        <span class="hero__line" style="--i:0">札幌では遠かった<mark
+                                class="hero__mark">「アトリエ兼カフェ」</mark>の夢。</span>
+                        <span class="hero__line" style="--i:1"><mark
+                                class="hero__mark">月3万円台</mark>の物件と、旬の地元野菜と一緒に。</span>
+                        <span class="hero__line" style="--i:2">江別なら、もっと軽やかに始められます。</span>
+                        <span class="hero__line" style="--i:3">先輩の暮らしから開業まで、街のリアルを綴りました。</span>
+                    </p>
+
+                    <a href="#life" class="hero__scroll" aria-label="江別、のぞいてみる">
+                        <svg class="hero__scroll-ring" viewBox="0 0 110 110" width="110" height="110"
+                            aria-hidden="true">
+                            <defs>
+                                <!-- 上の頂点（12時の位置）から時計回りに1周する円パス -->
+                                <path id="heroScrollCircle"
+                                    d="M 55, 55 m 0, -42 a 42,42 0 1,1 0,84 a 42,42 0 1,1 0,-84" />
+                            </defs>
+                            <text class="hero__scroll-text">
+                                <textPath href="#heroScrollCircle" startOffset="0%" textLength="254"
+                                    lengthAdjust="spacing">
+                                    SCROLL DOWN • EXPLORE EBETSU •
+                                </textPath>
+                            </text>
+                        </svg>
+                        <span class="hero__scroll-center" aria-hidden="true">
+                            <span class="hero__scroll-arrow">↓</span>
+                        </span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- ====================================================
+           LIFE & ATELIER
+      ===================================================== -->
+            <section class="life" id="life">
+                <div class="section-head">
+                    <p class="section-head__label">LIFE &amp; ATELIER</p>
+                    <h2 class="section-head__title">江別ってどんなまち？</h2>
+                    <p class="section-head__lead">
+                        札幌の東隣にある、人口約12万人のまち。<br>
+                        大都会の便利さと、のびのびした自然が<br>
+                        ちょうどいい距離にあります。
+                    </p>
+                </div>
+
+                <!-- 白い角丸カード枠のスライダー -->
+                <div class="life__slider" role="group" aria-roledescription="carousel" aria-label="江別の暮らしの写真">
+                    <div class="slider__card-frame">
+                        <div class="slider__viewport" tabindex="0" aria-label="横にスワイプして、写真を切り替えられます">
+                            <div class="slider__track">
+                                <figure class="slider__slide" role="group" aria-roledescription="slide"
+                                    aria-label="1 / 4">
+                                    <div class="slider__photo">
+                                        <img src="image/life-01.jpg" alt="木枠の窓から光が差し込む、DIY塗装中のレトロ物件" width="800"
+                                            height="500">
+                                    </div>
+                                    <figcaption class="slider__caption">月3万円台の空間を、自分の手で少しずつ自分色に。</figcaption>
+                                </figure>
+
+                                <figure class="slider__slide" role="group" aria-roledescription="slide"
+                                    aria-label="2 / 4">
+                                    <div class="slider__photo">
+                                        <img src="image/life-02.jpg" alt="朝摘みの色彩豊かな野菜" width="800" height="500"
+                                            loading="lazy">
+                                    </div>
+                                    <figcaption class="slider__caption">朝摘みの色彩野菜が、今日の新しいメニューのひらめきに。</figcaption>
+                                </figure>
+
+                                <figure class="slider__slide" role="group" aria-roledescription="slide"
+                                    aria-label="3 / 4">
+                                    <div class="slider__photo">
+                                        <img src="image/life-03.jpg" alt="JR野幌駅のホームの夕景" width="800" height="500"
+                                            loading="lazy">
+                                    </div>
+                                    <figcaption class="slider__caption">札幌まで約25分。都会の刺激も、静かな制作時間も、両方手に入る。</figcaption>
+                                </figure>
+
+                                <figure class="slider__slide" role="group" aria-roledescription="slide"
+                                    aria-label="4 / 4">
+                                    <div class="slider__photo">
+                                        <img src="image/life-04.jpg" alt="江別 蔦屋書店で、同世代のクリエイターと談笑する様子" width="800"
+                                            height="500" loading="lazy">
+                                    </div>
+                                    <figcaption class="slider__caption">作品を面白がってくれる仲間と、小さく試せる実践の場。</figcaption>
+                                </figure>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="slider__nav">
+                        <button class="slider__arrow slider__arrow--prev" type="button" aria-label="前の写真"></button>
+                        <button class="slider__arrow slider__arrow--next" type="button" aria-label="次の写真"></button>
+                    </div>
+
+                    <!-- 4本の短いバーインジケーター -->
+                    <div class="slider__dots" role="group" aria-label="写真の位置"></div>
+                </div>
+
+                <!-- 江別市の特徴 -->
+                <div class="life__features" id="lifeFeatures">
+                    <div class="feature">
+                        <div class="feature__icon-wrap feature__icon-wrap--pink">
+                            <img class="feature__icon" src="image/at-icons_train.svg"
+                                onerror="this.outerHTML='<svg class=\'feature__icon\' viewBox=\'0 0 24 24\' fill=\'currentColor\'><path d=\'M12 2c-4 0-8 .5-8 4v9.5C4 17.43 5.57 19 7.5 19L6 20.5v.5h2l2-2h4l2 2h2v-.5L16.5 19c1.93 0 3.5-1.57 3.5-3.5V6c0-3.5-4-4-8-4zM7.5 17c-.83 0-1.5-.67-1.5-1.5S6.67 14 7.5 14s1.5.67 1.5 1.5S8.33 17 7.5 17zm3.5-7H6V6h5v4zm5.5 7c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm1.5-7h-5V6h5v4z\'/></svg>'"
+                                alt="">
+                        </div>
+                        <div class="feature__body">
+                            <h3 class="feature__title">
+                                JRで札幌まで<span class="feature__mark">約<span class="count-num"
+                                        data-target="25">25</span>分</span>
+                            </h3>
+                            <p class="feature__text">通勤も札幌の仲間に会いに行くのも無理のない距離</p>
+                        </div>
+                    </div>
+
+                    <div class="feature">
+                        <div class="feature__icon-wrap feature__icon-wrap--green">
+                            <img class="feature__icon" src="image/boxicons_tree-filled.svg"
+                                onerror="this.outerHTML='<svg class=\'feature__icon\' viewBox=\'0 0 24 24\' fill=\'currentColor\'><path d=\'M17 12h2L12 2 5 12h2l-3 5h6v5h4v-5h6l-3-5z\'/></svg>'"
+                                alt="">
+                        </div>
+                        <div class="feature__body">
+                            <h3 class="feature__title">
+                                歩いて行ける、<span class="feature__mark">大きな森</span>
+                            </h3>
+                            <p class="feature__text">野幌森林公園など、広い平地林があります</p>
+                        </div>
+                    </div>
+
+                    <div class="feature">
+                        <div class="feature__icon-wrap feature__icon-wrap--yellow">
+                            <img class="feature__icon" src="image/basil_university-solid.svg"
+                                onerror="this.outerHTML='<svg class=\'feature__icon\' viewBox=\'0 0 24 24\' fill=\'currentColor\'><path d=\'M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z\'/></svg>'"
+                                alt="">
+                        </div>
+                        <div class="feature__body">
+                            <h3 class="feature__title">
+                                市内に<span class="feature__mark"><span class="count-num"
+                                        data-target="4">4</span>つの大学</span>
+                            </h3>
+                            <p class="feature__text">学生や若い世代が多く、同世代と出会いやすい環境です</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="story" id="story">
+                <div class="section-head">
+                    <p class="section-head__label">STORY</p>
+                    <h2 class="section-head__title">
+                        「なぜ札幌ではなく江別？」<br>
+                        先駆者たちのリアル
+                    </h2>
+                    <p class="section-head__lead">
+                        同じように札幌で悩んでいた3人が、<br>
+                        江別で見つけた「自分の場所」。
+                    </p>
+                </div>
+
+                <!-- 先輩オーナーインタビュー -->
+                <article class="story__item">
+                    <div class="story__head">
+                        <img class="story__photo" src="image/owner-01.jpg" alt="髙橋萌さん">
+                        <div class="story__person">
+                            <h3 class="story__name">髙橋 萌さん</h3>
+                            <p class="story__shop">（アトリエ &amp; 焼き菓子店「KAFKA」）</p>
+                        </div>
+                        <span class="story__number" aria-hidden="true">01</span>
+                    </div>
+                    <p class="story__catch">
+                        札幌の家賃15万円に諦めかけた夢。江別の月3.8万円レトロ物件が、私のスタートラインに。
+                    </p>
+                    <div class="story__body">
+                        <p class="story__text">
+                            「札幌の保証金や家賃だと初期費用は200万円以上。諦めかけた時見つけたのが、野幌の月3.8万円のレトロ店舗でした。浮いた予算をDIYと機材に充てて20代で夢を実現。JRで通いやすく、札幌からの来客も多いです。」
+                        </p>
+                    </div>
+                </article>
+                <article class="story__item story__item--reverse">
+                    <div class="story__head">
+                        <img class="story__photo" src="image/owner-02.jpg" alt="佐藤拓海さん">
+                        <div class="story__person">
+                            <h3 class="story__name">佐藤 拓海さん</h3>
+                            <p class="story__shop">（クラフトカフェ「季節と器」）</p>
+                        </div>
+                        <span class="story__number" aria-hidden="true">02</span>
+                    </div>
+                    <p class="story__catch">
+                        『ふたりのマルシェ』の色彩野菜と江別の器。ここでは、皿の上のすべてが作品になる。
+                    </p>
+                    <div class="story__body">
+                        <p class="story__text">
+                            「自分の器で料理を出すカフェが夢でした。『ふたりのマルシェ』の西洋野菜は乗せるだけでSNS映えする作品に。トンデンファームの肉と合わせた限定プレートは、仕入れを抑えつつ札幌にない強みになっています。」
+                        </p>
+                    </div>
+                </article>
+                <article class="story__item">
+                    <div class="story__head">
+                        <img class="story__photo" src="image/owner-03.jpg" alt="渡辺 凛さん">
+                        <div class="story__person">
+                            <h3 class="story__name">渡辺 凛さん</h3>
+                            <p class="story__shop">（ZINE &amp; デザイン工房「STUDIO BLOCK」）</p>
+                        </div>
+                        <span class="story__number" aria-hidden="true">03</span>
+                    </div>
+                    <p class="story__catch">
+                        大学で作った横の繋がりと江別 蔦屋書店。小さく試せる場があったから、怖くなかった。
+                    </p>
+                    <div class="story__body">
+                        <p class="story__text">
+                            「最初は『江別蔦屋書店』のお試し出店からスタート。ファンができて手応えを掴めました。市内4大学の同世代クリエイターとコラボしたりイベントを行き来したり、孤立せず店を育てられる環境があります。」
+                        </p>
+                    </div>
+                </article>
+            </section>
+
+            <section class="marche" id="marche">
+                <div class="section-head">
+                    <p class="section-head__label">MARCHE &amp; FOOD</p>
+                    <h2 class="section-head__title">ローカル素材を使った食の提案</h2>
+                    <p class="section-head__lead">メニューを彩る、江別だけの最強ローカル素材</p>
+                </div>
+
+                <p class="marche__description">
+                    店舗運営の生命線である「メニューの差別化」。江別には、札幌のカフェには真似できない、一瞬で目を惹く鮮やかな食の素材がすぐそばに揃っています。
+                </p>
+                <!-- 江別の文化紹介 -->
+                <div class="marche-item">
+                    <div class="marche-item__head">
+                        <span class="marche-item__hand" aria-hidden="true">culture</span>
+                        <h3 class="marche-item__title">街全体に根付く、食とクラフトのカルチャー</h3>
+                    </div>
+
+                    <!-- 枠はそのまま固定し、中の写真だけ動かす -->
+                    <div class="marche-item__photo-frame">
+                        <img class="marche-item__photo" src="image/culture.jpg" alt="街全体に根付く、食とクラフトのカルチャー">
+                    </div>
+
+                    <p class="marche-item__text">
+                        江別市は、全道からクラフト好きが集まる「江別やきもの市」をはじめ、食や手仕事のイベントが年間を通して盛んな街。市民や学生が「良いもの・美味しいもの」を楽しみ、クリエイターを温かく応援する風土が根付いています。
+                    </p>
+                </div>
+                <div class="marche-item">
+                    <div class="marche-item__head">
+                        <span class="marche-item__hand" aria-hidden="true">vegetable</span>
+                        <h3 class="marche-item__title">カラフルな西洋野菜が並ぶ「ふたりのマルシェ」</h3>
+                    </div>
+                    <div class="marche-item__gallery">
+                        <img class="marche-item__photo" src="image/marche-01.jpg" alt="" width="600" height="800"
+                            loading="lazy">
+                        <img class="marche-item__photo" src="image/marche-02.jpg" alt="" width="600" height="800"
+                            loading="lazy">
+                        <img class="marche-item__photo" src="image/marche-03.jpg" alt="" width="600" height="800"
+                            loading="lazy">
+                    </div>
+                    <p class="marche-item__text">
+                        江別市豊幌で夫婦が育てる、色彩豊かな西洋野菜の直売所。紫・黄色・鮮やかなグリーンのカリフラワーやケールなど、スーパーでは出会えない「絵の具のような野菜」が揃います。仕入れコストを抑えながら、高付加価値な看板メニューを作る最高のパートナーです。
+                    </p>
+                </div>
+
+                <!-- ふたりのマルシェとトンデンファームの素材紹介カード -->
+                <div class="marche-cards__head">
+                    <p class="marche-cards__en">Local Ingredients</p>
+                    <h3 class="marche-cards__ja">看板メニューを作る江別の注目食材</h3>
+                </div>
+                <div class="marche-cards">
+                    <div class="marche-card">
+                        <h3 class="marche-card__title">『ふたりのマルシェ』の色彩西洋野菜</h3>
+                        <img class="marche-card__photo" src="image/counter.jpg" alt="ふたりのマルシェの色彩西洋野菜">
+                        <p class="marche-card__text">
+                            単なる食材ではなく、一瞬で目を惹く「デザイン素材」。紫、黄色、鮮やかなグリーンの西洋野菜は、パレットのようなワンプレートや季節のスープに最適。仕入れコストを抑えながら、高付加価値な看板メニューを作れます。
+                        </p>
+                        <a class="arrow-link" href="https://futarino-marche.jp/" target="_blank"
+                            rel="noopener">ふたりのマルシェ公式</a>
+                    </div>
+                    <div class="marche-card">
+                        <h3 class="marche-card__title">『トンデンファーム』の肉加工品</h3>
+                        <img class="marche-card__photo" src="image/pig.jpg" alt="トンデンファームの肉加工品">
+                        <p class="marche-card__text">
+                            直火焼きのこだわりベーカーやソーセージ、ハンバーグは、ランチメニューの強力なフック。地元の直売所からフレッシュな状態で仕入れることで、本格的なフードメニューをスピーディーに提供可能。
+                        </p>
+                        <a class="arrow-link" href="https://www.tondenfarm.co.jp/" target="_blank"
+                            rel="noopener">トンデンファーム公式</a>
+                    </div>
+                </div>
+
+                <!-- 行ってみたよレポ -->
+                <div class="marche-report">
+                    <h3 class="marche-report__title">札幌出身者が実際に<br>『ふたりのマルシェ』に行ってみた！</h3>
+
+                    <!-- ▼ 追加：枠（アーチ型・白フチ）を担当する親要素 -->
+                    <div class="marche-report__photo-wrap">
+                        <img class="marche-report__photo" src="image/report.jpg" alt="ふたりのマルシェに行ってきた人の写真">
+                    </div>
+
+                    <p class="marche-report__text">
+                        江別市の大麻で開かれている「ふたりのマルシェ」。<br>
+                        足を運んでみると、<strong class="marker-line">朝採れのカラフルな野菜</strong>が<br>
+                        ずらりと並び、ワクワクが止まりませんでした。
+                    </p>
+                    <a class="arrow-link" href="report.html">レポを見てみる！</a>
+
+                    <!-- セクション間の縦破線とブリッジコピー -->
+                    <div class="marche__bridge">
+                        <span class="bridge-line bridge-line--top" aria-hidden="true"></span>
+                        <p class="marche__bridge-copy">
+                            <span class="bridge-row bridge-row--1">おいしくて、おもしろい江別。</span><br>
+                            <strong class="bridge-row bridge-row--2">では、実際に<span
+                                    class="marker-line">いくらで始められるのか。</span></strong>
+                        </p>
+                        <span class="bridge-line bridge-line--bottom" aria-hidden="true"></span>
+                    </div>
+            </section>
+
+            <section class="solution" id="solution">
+                <div class="section-head">
+                    <p class="section-head__label">SOLUTION &amp; COST</p>
+                    <h2 class="section-head__title">なぜ江別なら<br>「最小リスク」で始められるのか</h2>
+                    <p class="section-head__lead">
+                        夢を現実にするための、リアルな数値と物件環境。<br>
+                        札幌中心部との対比で、優位性を検証します。<br>
+                        比較するのは、札幌中心部と、江別の2つの駅周辺エリアです。
+                    </p>
+                </div>
+
+                <!-- 野幌と大麻の紹介 -->
+                <div class="area-list">
+                    <div class="area-card">
+                        <h3 class="area-card__title">野幌（のっぽろ）エリア</h3>
+                        <div class="area-card__body">
+                            <div class="area-card__photo"><!-- 写真 --></div>
+                            <p class="area-card__text">JR野幌駅周辺。森林公園が隣接し、再開発も進行中。</p>
+                        </div>
+                    </div>
+                    <div class="area-card">
+                        <h3 class="area-card__title">大麻（おおあさ）エリア</h3>
+                        <div class="area-card__body">
+                            <div class="area-card__photo"><!-- 写真 --></div>
+                            <p class="area-card__text">JR大麻駅周辺。札幌側の入口で、アクセス良好。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 比較表 -->
+                <div class="cost-table">
+                    <!-- <img class="cost-table__badge" src="image/codicon_thumbsup-filled.svg" alt=""> -->
+                    <table class="cost-table__table">
+                        <thead>
+                            <tr>
+                                <th class="cost-table__corner" scope="col"><span class="visually-hidden">項目</span></th>
+                                <th class="cost-table__head" scope="col">札幌中心部</th>
+                                <th class="cost-table__head cost-table__head--ebetsu" scope="col">江別（野幌・大麻）</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th class="cost-table__label" scope="row">想定店舗</th>
+                                <td class="cost-table__cell">8坪・ビルイン店舗</td>
+                                <td class="cost-table__cell cost-table__cell--ebetsu">8坪・レトロ路面<br>空き店舗</td>
+                            </tr>
+                            <tr>
+                                <th class="cost-table__label" scope="row">月額家賃</th>
+                                <td class="cost-table__cell">
+                                    約<span class="cost-table__num">12</span>万〜<span class="cost-table__num">18</span>万円
+                                </td>
+                                <td class="cost-table__cell cost-table__cell--ebetsu">
+                                    約<span class="cost-table__num">3</span>万〜<span class="cost-table__num">4.5</span>万円
+                                </td>
+                            </tr>
+                            <tr>
+                                <th class="cost-table__label" scope="row">開業初期費用</th>
+                                <td class="cost-table__cell">
+                                    約<span class="cost-table__num">250</span>万〜<span
+                                        class="cost-table__num">400</span>万円
+                                </td>
+                                <td class="cost-table__cell cost-table__cell--ebetsu">
+                                    約<span class="cost-table__num">80</span>万〜<span class="cost-table__num">150</span>万円
+                                </td>
+                            </tr>
+                            <tr>
+                                <th class="cost-table__label" scope="row">アクセス</th>
+                                <td class="cost-table__cell">地下鉄や車の混雑</td>
+                                <td class="cost-table__cell cost-table__cell--ebetsu">JR札幌駅から<br>直通約25分</td>
+                            </tr>
+                            <tr>
+                                <th class="cost-table__label" scope="row">店舗改装</th>
+                                <td class="cost-table__cell">原状回復義務厳しめ</td>
+                                <td class="cost-table__cell cost-table__cell--ebetsu">セルフDIY<br>自由改装相談可</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- 費用シミュレーター -->
+                <div class="sim" data-sapporo-initial="250 325 400" data-sapporo-rent="12 15 18"
+                    data-ebetsu-initial="80 115 150" data-ebetsu-rent="3 3.75 4.5">
+
+                    <img class="deco" src="image/carrot.png" alt="" aria-hidden="true" width="120" height="120"
+                        loading="lazy"
+                        style="--x: calc(100% - 40px); --y: -30px; --size: 64px; --rot: 12deg; --delay: .3s">
+
+                    <h3 class="sim__title">開業から<span data-sim-years>1年間</span>、<br>いくらかかる？</h3>
+                    <p class="sim__lead">期間と見積もりを選ぶと、金額が変わります。</p>
+
+                    <div class="sim__controls">
+                        <fieldset class="sim__group">
+                            <legend class="sim__legend">期間</legend>
+                            <div class="sim__options">
+                                <label class="sim__option"><input type="radio" name="sim-years" value="1"
+                                        checked><span>1年</span></label>
+                                <label class="sim__option"><input type="radio" name="sim-years"
+                                        value="2"><span>2年</span></label>
+                                <label class="sim__option"><input type="radio" name="sim-years"
+                                        value="3"><span>3年</span></label>
+                            </div>
+                        </fieldset>
+
+                        <fieldset class="sim__group">
+                            <legend class="sim__legend">見積もり</legend>
+                            <div class="sim__options">
+                                <label class="sim__option"><input type="radio" name="sim-level"
+                                        value="0"><span>安め</span></label>
+                                <label class="sim__option"><input type="radio" name="sim-level" value="1"
+                                        checked><span>ふつう</span></label>
+                                <label class="sim__option"><input type="radio" name="sim-level"
+                                        value="2"><span>高め</span></label>
+                            </div>
+                        </fieldset>
+                    </div>
+
+                    <div class="sim__result">
+                        <div class="sim__row">
+                            <div class="sim__head">
+                                <p class="sim__label">札幌中心部</p>
+                                <p class="sim__value" aria-hidden="true"><span class="sim__num"
+                                        data-sim-num="sapporo">505</span> 万円</p>
+                            </div>
+                            <div class="sim__bar" aria-hidden="true"><span class="sim__fill" data-sim-bar="sapporo"
+                                    style="--w: 100%"></span></div>
+                            <p class="sim__detail" data-sim-detail="sapporo">初期費用325万円 ＋ 家賃15万円 × 12か月</p>
+                        </div>
+
+                        <div class="sim__row sim__row--ebetsu">
+                            <div class="sim__head">
+                                <p class="sim__label">江別（野幌・大麻）</p>
+                                <p class="sim__value" aria-hidden="true"><span class="sim__num"
+                                        data-sim-num="ebetsu">160</span>
+                                    万円</p>
+                            </div>
+                            <div class="sim__bar" aria-hidden="true"><span class="sim__fill sim__fill--ebetsu"
+                                    data-sim-bar="ebetsu" style="--w: 31.7%"></span></div>
+                            <p class="sim__detail" data-sim-detail="ebetsu">初期費用115万円 ＋ 家賃3.75万円 × 12か月</p>
+                        </div>
+
+                        <p class="sim__diff" aria-hidden="true">
+                            江別なら、約<span class="sim__diff-num" data-sim-num="diff">345</span>万円<br>おトクに始められます！
+                        </p>
+                    </div>
+
+                    <p class="sim__note">※ 比較表の数値をもとにした想定値です。「ふつう」は範囲の中間で計算しています。実際の金額は、物件や工事の内容で変わります。</p>
+
+                    <p class="visually-hidden" aria-live="polite" data-sim-summary></p>
+                </div>
+
+                <a class="arrow-link" href="https://www.city.ebetsu.hokkaido.jp/soshiki/shoko/2244.html" target="_blank"
+                    rel="noopener">江別市の補助金制度を見てみる</a>
+            </section>
+
+            <!-- ロードマップ -->
+            <section class="roadmap" id="roadmap">
+                <div class="section-head">
+                    <p class="section-head__label">ROADMAP</p>
+                    <h2 class="section-head__title">
+                        知る・試す・探す・暮らす<br>
+                        失敗しないスモールステップ
+                    </h2>
+                    <p class="section-head__lead">4つの段階を踏みながら、着実に自分の居場所を作っていく</p>
+                </div>
+
+                <ol class="roadmap__list">
+                    <!-- STEP 01 -->
+                    <li class="roadmap__step roadmap__step--1" style="--offset: 0rem;">
+                        <div class="roadmap__tab">
+                            <span class="roadmap__tab-num">STEP 01</span>
+                            <h3 class="roadmap__tab-title">知る</h3>
+                        </div>
+                        <div class="roadmap__card">
+                            <div class="roadmap__thumb">
+                                <img src="image/step01.jpg" alt="江別 蔦屋書店やマルシェの風景">
+                            </div>
+                            <p class="roadmap__text">江別 蔦屋書店や「ふたりのマルシェ」を訪れ、街の空気感とローカル素材に触れる。</p>
+                        </div>
+                    </li>
+
+                    <!-- STEP 02 -->
+                    <li class="roadmap__step roadmap__step--2" style="--offset: 2.1rem;">
+                        <div class="roadmap__tab">
+                            <span class="roadmap__tab-num">STEP 02</span>
+                            <h3 class="roadmap__tab-title">試す</h3>
+                        </div>
+                        <div class="roadmap__card">
+                            <div class="roadmap__thumb">
+                                <img src="image/step02.jpg" alt="POP-UP出展の様子">
+                            </div>
+                            <p class="roadmap__text">江別 蔦屋書店のイベントやクラフト市にPOP-UP（お試し）出展。作品やメニューの反応を確かめる。</p>
+                        </div>
+                    </li>
+
+                    <!-- STEP 03 -->
+                    <li class="roadmap__step roadmap__step--3" style="--offset: 4.2rem;">
+                        <div class="roadmap__tab">
+                            <span class="roadmap__tab-num">STEP 03</span>
+                            <h3 class="roadmap__tab-title">探す</h3>
+                        </div>
+                        <div class="roadmap__card">
+                            <div class="roadmap__thumb">
+                                <img src="image/step03.jpg" alt="レトロ空き店舗の内見とDIY計画">
+                            </div>
+                            <p class="roadmap__text">月3万円台からのレトロ空き物件を内見。セルフDIYの計画や補助金の申請準備を進める。</p>
+                        </div>
+                    </li>
+
+                    <!-- STEP 04 -->
+                    <li class="roadmap__step roadmap__step--4" style="--offset: 6.3rem;">
+                        <div class="roadmap__tab">
+                            <span class="roadmap__tab-num">STEP 04</span>
+                            <h3 class="roadmap__tab-title">暮らす</h3>
+                        </div>
+                        <div class="roadmap__card">
+                            <div class="roadmap__thumb">
+                                <img src="image/step04.jpg" alt="アトリエ兼カフェのオープン">
+                            </div>
+                            <p class="roadmap__text">補助金を活用して店舗OPEN。札幌から25分の快適な立地で、アトリエ兼カフェの暮らしスタート！</p>
+                        </div>
+                    </li>
+                </ol>
+            </section>
+
+            <!-- お問い合わせフォームへ -->
+            <section class="cta" id="cta">
+                <p class="cta__en" aria-hidden="true">Talk with us!</p>
+                <p class="cta__bridge">まずは、お気軽にお話しませんか？</p>
+                <a class="button button--green" href="contact.html">
+                    <span>江別での暮らしを相談する！</span>
+                    <span class="button__arrow" aria-hidden="true">›</span>
+                </a>
+            </section>
+        </main>
+
+        <!-- フッター -->
+        <footer class="footer">
+            <a class="footer__brand" href="#top">
+                <div class="footer__logo"></div>
+                <span class="footer__name">SITE NAME</span>
+            </a>
+            <h2 class="footer__heading">SPECIAL SITE</h2>
+
+            <nav class="footer__nav" aria-label="関連サイト">
+
+                <section class="footer-group">
+                    <p class="footer-group__label">SUPPORT</p>
+                    <h3 class="footer-group__title">開業・移住の情報</h3>
+                    <ul class="footer-group__list">
+                        <li>
+                            <a class="footer-link" href="https://ebetsu-sumikae.info/" target="_blank" rel="noopener">
+                                <span class="footer-link__body">
+                                    <span class="footer-link__name">江別市移住ポータルサイト</span>
+                                    <span class="footer-link__text">江別での暮らしや移住支援の情報</span>
+                                </span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="footer-link" href="https://www.city.ebetsu.hokkaido.jp/soshiki/shoko/2244.html"
+                                target="_blank" rel="noopener">
+                                <span class="footer-link__body">
+                                    <span class="footer-link__name">江別市商工業活性化事業補助金</span>
+                                    <span class="footer-link__text">開業のときに使える市の補助制度</span>
+                                </span>
+                            </a>
+                        </li>
+                    </ul>
+                </section>
+
+                <section class="footer-group">
+                    <p class="footer-group__label">LOCAL</p>
+                    <h3 class="footer-group__title">江別の素材・仲間</h3>
+                    <ul class="footer-group__list">
+                        <li>
+                            <a class="footer-link" href="https://futarino-marche.jp/" target="_blank" rel="noopener">
+                                <span class="footer-link__body">
+                                    <span class="footer-link__name">ふたりのマルシェ公式</span>
+                                    <span class="footer-link__text">色彩豊かな西洋野菜の直売所</span>
+                                </span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="footer-link" href="https://www.tondenfarm.co.jp/" target="_blank" rel="noopener">
+                                <span class="footer-link__body">
+                                    <span class="footer-link__name">トンデンファーム公式</span>
+                                    <span class="footer-link__text">こだわりのベーカーやソーセージ</span>
+                                </span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="footer-link" href="https://center-i.jp/category/江別art-つ・く・り・て/" target="_blank"
+                                rel="noopener">
+                                <span class="footer-link__body">
+                                    <span class="footer-link__name">江別art つ・く・り・て</span>
+                                    <span class="footer-link__text">江別のクリエイターのコミュニティ</span>
+                                </span>
+                            </a>
+                        </li>
+                    </ul>
+                </section>
+            </nav>
+
+            <!-- Instagram -->
+            <a class="footer-sns" href="https://www.instagram.com/public_caviar/" target="_blank" rel="noopener">
+                <span class="footer-sns__lead">江別市の最新情報はInstagramで</span>
+                <span class="footer-sns__account">
+                    <img class="footer-sns__icon" src="image/instagram.svg" alt="">
+                    <span class="footer-sns__text">
+                        <span class="footer-sns__name">パブリックキャビア | 江別</span>
+                        <span class="footer-sns__id">@public_caviar</span>
+                    </span>
+                </span>
+            </a>
+
+            <!-- コピーライト -->
+            <small class="footer__copyright">© 2026 SITE NAME / Ebetsu City Promotion. All Rights Reserved.</small>
+        </footer>
+    </div>
+
+    <!-- PC -->
+    <aside class="pc-brand" aria-label="サイトの紹介">
+        <div class="pc-brand__inner">
+            <img class="deco" src="image/carrot.png" alt="" aria-hidden="true" width="120" height="120"
+                style="--x: 22%; --y: 28%; --size: 92px; --rot: -14deg; --delay: .2s">
+            <img class="deco" src="image/pumpkin.png" alt="" aria-hidden="true" width="120" height="120"
+                style="--x: 66%; --y: 26%; --size: 76px; --rot: 12deg; --delay: .35s">
+            <img class="deco" src="image/pumpkin.png" alt="" aria-hidden="true" width="120" height="120"
+                style="--x: 24%; --y: 60%; --size: 68px; --rot: 8deg; --delay: .5s">
+            <img class="deco" src="image/carrot.png" alt="" aria-hidden="true" width="120" height="120"
+                style="--x: 68%; --y: 62%; --size: 84px; --rot: -8deg; --delay: .65s">
+
+            <div class="pc-brand__logo" role="img" aria-label="SITE NAME のロゴ"></div>
+            <p class="pc-brand__name">SITE NAME</p>
+        </div>
+        <small class="pc-brand__copyright">&copy; 2026 SITE NAME / Ebetsu City Promotion. All Rights Reserved.</small>
+    </aside>
+
+    <aside class="pc-index" aria-label="ページ内の目次">
+        <div class="pc-index__progress" aria-hidden="true">
+            <span class="pc-index__dot"></span>
+        </div>
+
+        <nav class="pc-index__nav">
+            <!-- <p class="pc-index__title">INDEX</p> -->
+            <ol class="pc-index__list">
+                <li>
+                    <a href="#life">
+                        <span class="pc-index__en">LIFE</span>
+                        <span class="pc-index__ja">江別の暮らし</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#story">
+                        <span class="pc-index__en">STORY</span>
+                        <span class="pc-index__ja">先輩オーナーの声</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#marche">
+                        <span class="pc-index__en">MARCHE</span>
+                        <span class="pc-index__ja">食の提案</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#solution">
+                        <span class="pc-index__en">SOLUTION</span>
+                        <span class="pc-index__ja">費用の比較</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#roadmap">
+                        <span class="pc-index__en">ROADMAP</span>
+                        <span class="pc-index__ja">小さな4STEP</span>
+                    </a>
+                </li>
+            </ol>
+        </nav>
+    </aside>
+
+    <script src="js/script.js"></script>
+    <script src="js/menu.js"></script>
+
+</body>
+
+</html>

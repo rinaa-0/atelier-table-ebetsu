@@ -1,0 +1,276 @@
+/* ============================================================
+   お問い合わせページ専用のCSS
+   色・文字・.button・.section-head などは、style.css のものを使う
+   ============================================================ */
+
+/* ---------- フォーム全体（白いカード） ---------- */
+.contact-form {
+    margin-inline: var(--side-padding);
+    padding: 36px 24px 40px;
+    border-radius: 32px;
+    background: #fff;
+}
+
+/* 1つの入力まとまり（ラベル + 入力欄 + エラー） */
+.field {
+    min-width: 0;
+    margin: 0 0 40px;
+    padding: 0;
+    border: 0;
+}
+
+.field__label {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding: 0;
+    color: var(--heading);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.field__sub {
+    color: var(--text);
+    font-size: 0.8125rem;
+    font-weight: 400;
+}
+
+/* 「必須」「任意」の小さなラベル */
+.badge {
+    padding: 0 12px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 24px;
+}
+
+.badge--required {
+    background: var(--main);
+    color: #fff;
+}
+
+.badge--optional {
+    background: var(--label-bg);
+    color: var(--heading);
+}
+
+/* ---------- 文字を入力する欄 ---------- */
+.field__input {
+    display: block;
+    width: 100%;
+    min-height: 52px;
+    padding: 0 16px;
+    border: 1.5px solid #8A8A8A;
+    border-radius: 16px;
+    background: #fff;
+    color: var(--heading);
+    font: inherit;
+    font-size: 1rem;
+    /* 16px未満だと、iPhoneで入力時に画面が拡大される */
+}
+
+.field__input::placeholder {
+    color: #767676;
+}
+
+.field__input--textarea {
+    min-height: 144px;
+    padding: 14px 16px;
+    line-height: 1.7;
+    resize: vertical;
+}
+
+.field__input:focus-visible {
+    outline: 2px solid var(--main);
+    outline-offset: 2px;
+    border-color: var(--main);
+}
+
+/* ---------- チェックボックス・ラジオボタン ---------- */
+.choice {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 52px;
+    /* 行全体が押せる高さ */
+    color: var(--heading);
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.choice input {
+    appearance: none;
+    /* ブラウザ標準の見た目を消して、自分でデザインする */
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    margin: 0;
+    border: 1.5px solid #8A8A8A;
+    background: #fff;
+}
+
+.choice input[type="checkbox"] {
+    border-radius: 6px;
+}
+
+.choice input[type="radio"] {
+    border-radius: 50%;
+}
+
+.choice input:checked {
+    border-color: var(--main);
+}
+
+/* チェックの印（チェックボックス） */
+.choice input[type="checkbox"]:checked::after {
+    content: "";
+    width: 6px;
+    height: 12px;
+    margin-top: -2px;
+    border: solid var(--main);
+    border-width: 0 2.5px 2.5px 0;
+    transform: rotate(45deg);
+}
+
+/* 中の丸（ラジオボタン） */
+.choice input[type="radio"]:checked::after {
+    content: "";
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--main);
+}
+
+.choice input:focus-visible {
+    outline: 2px solid var(--main);
+    outline-offset: 3px;
+}
+
+/* ---------- 補足とエラー ---------- */
+.field__hint {
+    margin: 4px 0 0;
+    color: var(--text);
+    font-size: 0.8125rem;
+    line-height: 1.8;
+}
+
+.field__error {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 12px 0 0;
+    color: var(--accent-pink);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+/* 「!」の丸いアイコン（色だけに頼らず、形でもエラーを伝える） */
+.field__error::before {
+    content: "!";
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+/* display を指定すると hidden が効かなくなるので、ここで明示する */
+.field__error[hidden],
+.field__hint[hidden] {
+    display: none;
+}
+
+/* エラーのとき：ピンクの枠と、うすいピンクの背景 */
+.field.is-error .field__input,
+.field.is-error .choice input {
+    border-color: var(--accent-pink);
+    background: #FBE9F1;
+}
+
+/* ---------- 送信ボタン ---------- */
+.contact-form .button {
+    width: 100%;
+}
+
+/* ---------- 下のコピーライト ---------- */
+.contact-footer {
+    padding: 0 var(--side-padding) 40px;
+    text-align: center;
+    font-size: 0.6875rem;
+}
+
+/* ---------- 送信後の画面 ---------- */
+.contact-done {
+    padding-inline: var(--side-padding);
+    text-align: center;
+}
+
+.contact-done__check {
+    position: relative;
+    width: 72px;
+    height: 72px;
+    margin: 0 auto;
+    border-radius: 50%;
+    background: var(--main);
+}
+
+.contact-done__check::after {
+    content: "";
+    position: absolute;
+    top: 20px;
+    left: 27px;
+    width: 14px;
+    height: 26px;
+    border: solid #fff;
+    border-width: 0 4px 4px 0;
+    transform: rotate(45deg);
+}
+
+.contact-done__hand {
+    margin-top: 16px;
+    color: var(--accent-yellow);
+    font-family: var(--font-hand);
+    font-size: 2.5rem;
+    line-height: 1;
+    transform: rotate(-3deg);
+}
+
+.contact-done__title {
+    margin: 16px 0 12px;
+    color: var(--heading);
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.contact-done__next {
+    margin: 40px 0 32px;
+    padding: 28px 20px;
+    border-radius: 32px;
+    background: #fff;
+}
+
+.contact-done__next-label {
+    color: var(--accent-pink);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+}
+
+.contact-done__next-text {
+    margin: 8px 0 20px;
+    color: var(--heading);
+    font-weight: 500;
+    line-height: 1.7;
+}

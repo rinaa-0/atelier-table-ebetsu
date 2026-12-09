@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ふたりのマルシェに行ってみたレポ｜ATELIER &amp; TABLE EBETSU</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/menu.css">
+    <link rel="stylesheet" href="./css/report.css">
+</head>
+
+<body class="page-marche">
+
+    <div class="site">
+        <header class="header">
+            <a class="header__logo" href="#top" aria-label="トップへ戻る"></a>
+            <button class="header__menu-button" type="button" aria-label="メニューを開く"></button>
+        </header>
+        <!-- ヘッダー内のボタン -->
+        <button type="button" class="hamburger-btn" id="hamburgerBtn" aria-label="メニューを開く" aria-expanded="false"
+            aria-controls="spMenu">
+            <span class="hamburger-btn__line"></span>
+            <span class="hamburger-btn__line"></span>
+            <span class="hamburger-btn__line"></span>
+        </button>
+
+        <!-- ハンバーガーメニュー本体（画面幅16pxマージンの白カード） -->
+        <div class="sp-menu" id="spMenu" aria-hidden="true">
+            <div class="sp-menu__card">
+                <nav class="sp-menu__nav" aria-label="サイト内ナビゲーション">
+                    <ul class="sp-menu__list">
+                        <li class="sp-menu__item" style="--i: 0;">
+                            <a href="#life" class="sp-menu__link">
+                                <span class="sp-menu__en">LIFE</span>
+                                <span class="sp-menu__ja">江別ってどんなまち？</span>
+                            </a>
+                        </li>
+                        <li class="sp-menu__item" style="--i: 1;">
+                            <a href="#story" class="sp-menu__link">
+                                <span class="sp-menu__en">STORY</span>
+                                <span class="sp-menu__ja">先輩オーナーインタビュー</span>
+                            </a>
+                        </li>
+                        <li class="sp-menu__item" style="--i: 2;">
+                            <a href="#marche" class="sp-menu__link">
+                                <span class="sp-menu__en">MARCHE</span>
+                                <span class="sp-menu__ja">食の提案</span>
+                            </a>
+                        </li>
+                        <li class="sp-menu__item" style="--i: 3;">
+                            <a href="#solution" class="sp-menu__link">
+                                <span class="sp-menu__en">SOLUTION</span>
+                                <span class="sp-menu__ja">江別なら最小リスク</span>
+                            </a>
+                        </li>
+                        <li class="sp-menu__item" style="--i: 4;">
+                            <a href="#roadmap" class="sp-menu__link">
+                                <span class="sp-menu__en">ROADMAP</span>
+                                <span class="sp-menu__ja">開業4STEP</span>
+                            </a>
+                        </li>
+                        <li class="sp-menu__divider" style="--i: 5;" aria-hidden="true"></li>
+                        <li class="sp-menu__item sp-menu__item--contact" style="--i: 6;">
+                            <a href="contact.html" class="sp-menu__link">
+                                <span class="sp-menu__en">CONTACT</span>
+                                <span class="sp-menu__ja">江別での暮らしを相談</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+
+        <main class="marche-main">
+            <!-- ============================================================
+             1. ヒーローセクション
+             ============================================================ -->
+            <section class="marche-hero">
+                <div class="marche-hero__head">
+                    <span class="marche-hero__en" aria-hidden="true">Local Report</span>
+                    <h1 class="marche-hero__title">
+                        ふたりのマルシェに<br>行ってみたレポ
+                    </h1>
+                    <span class="marche-hero__bar" aria-hidden="true"></span>
+                </div>
+
+                <!-- アーチ窓＋イラスト＋縦書き手書き英語 -->
+                <div class="marche-hero__visual">
+                    <div class="marche-hero__arch">
+                        <img src="./images/marche-hero-arch.jpg" alt="ふたりのマルシェ会場看板">
+                    </div>
+
+                    <!-- 左下の2人イラスト -->
+                    <img class="marche-hero__chara" src="./images/marche-visitors.svg" alt="マルシェを訪れるふたりのイラスト">
+
+                    <!-- 右横の縦書き手書き英語 -->
+                    <span class="marche-hero__side-en" aria-hidden="true">Futari no Marché</span>
+                </div>
+
+                <!-- 開催データ（チケット風カード） -->
+                <div class="marche-ticket">
+                    <div class="marche-ticket__date">
+                        <span class="marche-ticket__label">EVENT DATE</span>
+                        <time datetime="2026-10-25" class="marche-ticket__num">2026.10.25</time>
+                    </div>
+                    <div class="marche-ticket__meta">
+                        <p class="marche-ticket__time">9:00〜14:00</p>
+                        <p class="marche-ticket__place">
+                            <svg class="marche-ticket__pin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path
+                                    d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z" />
+                            </svg>
+                            <span>どんぐり大麻店横</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 導入リード文（ドロップキャップ付き） -->
+                <p class="marche-hero__lead">
+                    <span class="marche-hero__drop">実</span>際に足を運んで体験した一日を、時間の流れに沿ってご紹介します。<br>
+                    日の賑わいや空気感とともに、この街で暮らす心地よさや「小さなお店を始める日常」が伝わればうれしいです。
+                </p>
+            </section>
+
+            <!-- ============================================================
+             2. タイムラインセクション
+             ============================================================ -->
+            <section class="marche-timeline" aria-label="マルシェ体験タイムライン">
+
+                <!-- STEP 1: 10:00 会場に到着 -->
+                <article class="marche-step">
+                    <header class="marche-step__head">
+                        <time class="marche-step__time">10：00</time>
+                        <h2 class="marche-step__title">会場に到着</h2>
+                    </header>
+
+                    <div class="marche-step__media">
+                        <!-- ギザギザ吹き出しスタンプ（左上） -->
+                        <div class="marche-stamp marche-stamp--left">
+                            <svg class="marche-stamp__bg" viewBox="0 0 100 100" aria-hidden="true">
+                                <path
+                                    d="M50 4 C57 4, 60 11, 67 13 C74 15, 81 12, 86 18 C91 24, 87 31, 90 38 C93 45, 99 49, 98 56 C97 63, 90 66, 87 73 C84 80, 87 87, 81 92 C75 97, 68 92, 61 94 C54 96, 50 100, 43 98 C36 96, 33 89, 26 87 C19 85, 12 88, 7 82 C2 76, 7 69, 5 62 C3 55, 0 50, 2 43 C4 36, 11 33, 14 26 C17 19, 14 12, 20 7 C26 2, 33 7, 40 5 C45 4, 47 4, 50 4 Z" />
+                            </svg>
+                            <span class="marche-stamp__text">トラック<br>いっぱいの<br>野菜が!</span>
+                        </div>
+
+                        <figure class="marche-step__frame">
+                            <img src="./images/marche-step-1000.jpg" alt="10時頃にマルシェ会場へ到着した賑わいの様子">
+                        </figure>
+                    </div>
+
+                    <p class="marche-step__body">
+                        到着時点で会場にはすでに多くの人が！目玉の野菜詰め放題には長蛇の列ができていました。地元の新鮮な野菜を心待ちにする街の人の熱気に、<mark
+                            class="marche-mark">「食への関心が高いこの街なら、お店づくりも楽しそう」</mark>とワクワクが高まります。
+                    </p>
+                </article>
+
+                <!-- 破線カーブ 1（10:00 → 11:00） -->
+                <svg class="marche-curve marche-curve--right" viewBox="0 0 260 88" fill="none" aria-hidden="true">
+                    <path d="M150 4 C235 20, 255 62, 165 84" stroke="var(--sage, #A3B8AD)" stroke-width="1.6"
+                        stroke-dasharray="4 4" stroke-linecap="round" />
+                </svg>
+
+                <!-- STEP 2: 11:00 お昼ごはん -->
+                <article class="marche-step">
+                    <header class="marche-step__head">
+                        <time class="marche-step__time">11：00</time>
+                        <h2 class="marche-step__title">お昼ごはん</h2>
+                    </header>
+
+                    <div class="marche-step__media">
+                        <figure class="marche-step__frame">
+                            <img src="./images/marche-step-1100.jpg" alt="マルシェで購入した2種のカレーと落花生大福">
+                        </figure>
+                    </div>
+
+                    <p class="marche-step__body">
+                        少し早めのランチに選んだのは、落花生大福と2種のカレー。どちらも具沢山でおいしく、作り手と直接言葉を交わせる距離の近さが魅力です。<mark
+                            class="marche-mark">身近に豊かな食材とつくり手仲間がいる</mark>のは、江別暮らしならではの贅沢です。
+                    </p>
+                </article>
+
+                <!-- 破線カーブ 2（11:00 → 13:00） -->
+                <svg class="marche-curve marche-curve--wide" viewBox="0 0 280 96" fill="none" aria-hidden="true">
+                    <path d="M62 4 C95 36, 235 34, 232 68 C230 88, 175 92, 130 94" stroke="var(--sage, #A3B8AD)"
+                        stroke-width="1.6" stroke-dasharray="4 4" stroke-linecap="round" />
+                </svg>
+
+                <!-- STEP 3: 13:00 出店がだんだんと -->
+                <article class="marche-step">
+                    <header class="marche-step__head">
+                        <time class="marche-step__time">13：00</time>
+                        <h2 class="marche-step__title">出店がだんだんと</h2>
+                    </header>
+
+                    <div class="marche-step__media">
+                        <!-- ギザギザ吹き出しスタンプ（右上）＋指し示し破線矢印 -->
+                        <div class="marche-stamp marche-stamp--right">
+                            <svg class="marche-stamp__bg" viewBox="0 0 100 100" aria-hidden="true">
+                                <path
+                                    d="M50 4 C57 4, 60 11, 67 13 C74 15, 81 12, 86 18 C91 24, 87 31, 90 38 C93 45, 99 49, 98 56 C97 63, 90 66, 87 73 C84 80, 87 87, 81 92 C75 97, 68 92, 61 94 C54 96, 50 100, 43 98 C36 96, 33 89, 26 87 C19 85, 12 88, 7 82 C2 76, 7 69, 5 62 C3 55, 0 50, 2 43 C4 36, 11 33, 14 26 C17 19, 14 12, 20 7 C26 2, 33 7, 40 5 C45 4, 47 4, 50 4 Z" />
+                            </svg>
+                            <span class="marche-stamp__text">一番完売が<br>早かった！</span>
+                        </div>
+
+                        <svg class="marche-stamp-arrow" viewBox="0 0 36 44" fill="none" aria-hidden="true">
+                            <path d="M26 2 C28 18, 22 30, 6 33" stroke="var(--main)" stroke-width="1.8"
+                                stroke-dasharray="3 3" stroke-linecap="round" />
+                            <path d="M11 28 L5 33 L11 38" fill="var(--main)" />
+                        </svg>
+
+                        <figure class="marche-step__frame">
+                            <img src="./images/marche-step-1300.jpg" alt="完売の貼り紙が貼られた人気のブース">
+                        </figure>
+                    </div>
+
+                    <p class="marche-step__body">
+                        13時頃になると、多くの出店が次々と売り切れに。「もっと早く買っておけばよかった！」と思うほど人気で、<mark
+                            class="marche-mark">丁寧につくられたものや地域の味を応援してくれるお客さんがしっかり根付いている</mark>ことを実感しました。
+                    </p>
+                </article>
+
+                <!-- 破線カーブ 3（13:00 → 14:00） -->
+                <svg class="marche-curve marche-curve--wide" viewBox="0 0 280 96" fill="none" aria-hidden="true">
+                    <path d="M72 4 C105 36, 245 34, 242 68 C240 88, 185 92, 138 94" stroke="var(--sage, #A3B8AD)"
+                        stroke-width="1.6" stroke-dasharray="4 4" stroke-linecap="round" />
+                </svg>
+
+                <!-- STEP 4: 14:00 閉会 -->
+                <article class="marche-step">
+                    <header class="marche-step__head">
+                        <time class="marche-step__time">14：00</time>
+                        <h2 class="marche-step__title">閉会</h2>
+                    </header>
+
+                    <div class="marche-step__media">
+                        <figure class="marche-step__frame">
+                            <img src="./images/marche-step-1400.jpg" alt="14時の閉会時間を迎えたマルシェ会場">
+                        </figure>
+                    </div>
+
+                    <p class="marche-step__body">
+                        14時になると、野菜の販売や詰め放題も終了し、会場から少しずつ人がはけていきました。いきなり大きな店舗を構える前に、<mark
+                            class="marche-mark">まずは週末のマルシェ出店から街のファンとつながっていく</mark>——そんな始め方もリアルに思い描けます。
+                    </p>
+                </article>
+
+            </section>
+
+            <!-- ============================================================
+             3. Summary（最後に）カードセクション
+             ============================================================ -->
+            <section class="marche-summary">
+                <div class="marche-summary__card">
+                    <!-- 左上のブロブ型丸写真 -->
+                    <div class="marche-summary__blob marche-summary__blob--top">
+                        <img src="./images/marche-veggies-basket.jpg" alt="色とりどりの新鮮な地元野菜">
+                    </div>
+
+                    <header class="marche-summary__head">
+                        <span class="marche-summary__en" aria-hidden="true">Summary</span>
+                        <h2 class="marche-summary__title">最後に</h2>
+                    </header>
+
+                    <p class="marche-summary__body">
+                        参加した4時間の中に、マルシェの楽しさと江別ならではの温かな暮らしの空気感がぎゅっと詰まっていました。<br>
+                        次回は開場と同時に詰め放題にチャレンジしつつ、この街で自分らしい小さなお店や暮らしを始める一歩を踏み出してみませんか？
+                    </p>
+
+                    <!-- アクションエリア（相談ボタン ＋ 公式外部リンク） -->
+                    <div class="marche-summary__actions">
+                        <a href="./contact.html" class="marche-cv-btn">
+                            <span>江別での暮らしを相談する！</span>
+                            <span class="marche-cv-btn__icon" aria-hidden="true">›</span>
+                        </a>
+
+                        <a href="https://example.com/" class="arrow-link" target="_blank" rel="noopener">
+                            ふたりのマルシェ公式
+                        </a>
+                    </div>
+
+                    <!-- 右下のブロブ型丸写真 -->
+                    <div class="marche-summary__blob marche-summary__blob--bottom">
+                        <img src="./images/marche-pumpkin.jpg" alt="江別産の甘いカボチャ">
+                    </div>
+                </div>
+
+                <!-- TOPへ戻るボタン -->
+                <div class="marche-back">
+                    <a href="./index.html" class="marche-back__btn">
+                        <span class="marche-back__icon" aria-hidden="true">‹</span>
+                        <span>TOPへ戻る</span>
+                    </a>
+                </div>
+            </section>
+        </main>
+
+        <!-- フッター -->
+        <footer class="footer">
+            <a class="footer__brand" href="#top">
+                <div class="footer__logo"></div>
+                <span class="footer__name">SITE NAME</span>
+            </a>
+            <h2 class="footer__heading">SPECIAL SITE</h2>
+
+            <nav class="footer__nav" aria-label="関連サイト">
+
+                <section class="footer-group">
+                    <p class="footer-group__label">SUPPORT</p>
+                    <h3 class="footer-group__title">開業・移住の情報</h3>
+                    <ul class="footer-group__list">
+                        <li>
+                            <a class="footer-link" href="https://ebetsu-sumikae.info/" target="_blank" rel="noopener">
+                                <span class="footer-link__body">
+                                    <span class="footer-link__name">江別市移住ポータルサイト</span>
+                                    <span class="footer-link__text">江別での暮らしや移住支援の情報</span>
+                                </span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="footer-link" href="https://www.city.ebetsu.hokkaido.jp/soshiki/shoko/2244.html"
+                                target="_blank" rel="noopener">
+                                <span class="footer-link__body">
+                                    <span class="footer-link__name">江別市商工業活性化事業補助金</span>
+                                    <span class="footer-link__text">開業のときに使える市の補助制度</span>
+                                </span>
+                            </a>
+                        </li>
+                    </ul>
+                </section>
+
+                <section class="footer-group">
+                    <p class="footer-group__label">LOCAL</p>
+                    <h3 class="footer-group__title">江別の素材・仲間</h3>
+                    <ul class="footer-group__list">
+                        <li>
+                            <a class="footer-link" href="https://futarino-marche.jp/" target="_blank" rel="noopener">
+                                <span class="footer-link__body">
+                                    <span class="footer-link__name">ふたりのマルシェ公式</span>
+                                    <span class="footer-link__text">色彩豊かな西洋野菜の直売所</span>
+                                </span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="footer-link" href="https://www.tondenfarm.co.jp/" target="_blank" rel="noopener">
+                                <span class="footer-link__body">
+                                    <span class="footer-link__name">トンデンファーム公式</span>
+                                    <span class="footer-link__text">こだわりのベーカーやソーセージ</span>
+                                </span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="footer-link" href="https://center-i.jp/category/江別art-つ・く・り・て/" target="_blank"
+                                rel="noopener">
+                                <span class="footer-link__body">
+                                    <span class="footer-link__name">江別art つ・く・り・て</span>
+                                    <span class="footer-link__text">江別のクリエイターのコミュニティ</span>
+                                </span>
+                            </a>
+                        </li>
+                    </ul>
+                </section>
+            </nav>
+
+            <!-- Instagram -->
+            <a class="footer-sns" href="https://www.instagram.com/public_caviar/" target="_blank" rel="noopener">
+                <span class="footer-sns__lead">江別市の最新情報はInstagramで</span>
+                <span class="footer-sns__account">
+                    <img class="footer-sns__icon" src="image/instagram.svg" alt="">
+                    <span class="footer-sns__text">
+                        <span class="footer-sns__name">パブリックキャビア | 江別</span>
+                        <span class="footer-sns__id">@public_caviar</span>
+                    </span>
+                </span>
+            </a>
+
+            <!-- コピーライト -->
+            <small class="footer__copyright">© 2026 SITE NAME / Ebetsu City Promotion. All Rights Reserved.</small>
+        </footer>
+    </div>
+
+    <!-- PC -->
+    <aside class="pc-brand" aria-label="サイトの紹介">
+        <div class="pc-brand__inner">
+            <img class="deco" src="image/carrot.png" alt="" aria-hidden="true" width="120" height="120"
+                style="--x: 22%; --y: 28%; --size: 92px; --rot: -14deg; --delay: .2s">
+            <img class="deco" src="image/pumpkin.png" alt="" aria-hidden="true" width="120" height="120"
+                style="--x: 66%; --y: 26%; --size: 76px; --rot: 12deg; --delay: .35s">
+            <img class="deco" src="image/pumpkin.png" alt="" aria-hidden="true" width="120" height="120"
+                style="--x: 24%; --y: 60%; --size: 68px; --rot: 8deg; --delay: .5s">
+            <img class="deco" src="image/carrot.png" alt="" aria-hidden="true" width="120" height="120"
+                style="--x: 68%; --y: 62%; --size: 84px; --rot: -8deg; --delay: .65s">
+
+            <div class="pc-brand__logo" role="img" aria-label="SITE NAME のロゴ"></div>
+            <p class="pc-brand__name">SITE NAME</p>
+        </div>
+        <small class="pc-brand__copyright">&copy; 2026 SITE NAME / Ebetsu City Promotion. All Rights Reserved.</small>
+    </aside>
+
+    <aside class="pc-index" aria-label="ページ内の目次">
+        <div class="pc-index__progress" aria-hidden="true">
+            <span class="pc-index__dot"></span>
+        </div>
+
+        <nav class="pc-index__nav">
+            <!-- <p class="pc-index__title">INDEX</p> -->
+            <ol class="pc-index__list">
+                <li>
+                    <a href="#life">
+                        <span class="pc-index__en">LIFE</span>
+                        <span class="pc-index__ja">江別の暮らし</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#story">
+                        <span class="pc-index__en">STORY</span>
+                        <span class="pc-index__ja">先輩オーナーの声</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#marche">
+                        <span class="pc-index__en">MARCHE</span>
+                        <span class="pc-index__ja">食の提案</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#solution">
+                        <span class="pc-index__en">SOLUTION</span>
+                        <span class="pc-index__ja">費用の比較</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#roadmap">
+                        <span class="pc-index__en">ROADMAP</span>
+                        <span class="pc-index__ja">小さな4STEP</span>
+                    </a>
+                </li>
+            </ol>
+        </nav>
+    </aside>
+
+    <script src="js/script.js"></script>
+    <script src="js/menu.js"></script>
+
+</body>
+
+</html>
