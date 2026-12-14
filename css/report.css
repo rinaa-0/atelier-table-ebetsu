@@ -73,14 +73,15 @@ margin-bottom: 24px;
 .marche-hero__en {
 display: block;
 width: fit-content;
-margin-left: 24px;
-margin-bottom: -4px;
+margin-left: 24
+px;
+margin-bottom: 8px;
 font-family: var(--font-hand, "Caveat", cursive);
-font-size: 1.75rem;
-font-weight: 700;
+font-size: 1.5rem;
+font-weight: 400;
 color: var(--accent-pink, #CC2077);
 line-height: 1.1;
-transform: rotate(-7deg);
+transform: rotate(-5deg);
 }
 
 .marche-hero__title {
@@ -155,7 +156,7 @@ max-width: 312px;
 margin: 0 auto 26px;
 padding: 14px 18px;
 background-color: #FFFFFF;
-border: 1.2px solid var(--main, #5B8A72);
+border: 1.4px solid var(--main, #5B8A72);
 border-radius: 18px;
 display: flex;
 align-items: center;

@@ -118,13 +118,15 @@ if (heroScrollBtn) {
 /* ------------------------------------------------------------
 2. LIFE スライダー（スワイプ・矢印・4本バーインジケーター連動）
 ------------------------------------------------------------ */
-const viewport = document.querySelector('.slider__viewport');
-const slides = document.querySelectorAll('.slider__slide');
-const dotsWrap = document.querySelector('.slider__dots');
-const prevBtn = document.querySelector('.slider__arrow--prev');
-const nextBtn = document.querySelector('.slider__arrow--next');
+function initLifeSlider() {
+    const viewport = document.querySelector('.slider__viewport');
+    const slides = document.querySelectorAll('.slider__slide');
+    const dotsWrap = document.querySelector('.slider__dots');
+    const prevBtn = document.querySelector('.slider__arrow--prev');
+    const nextBtn = document.querySelector('.slider__arrow--next');
 
-if (viewport && slides.length && dotsWrap) {
+    if (!viewport || !slides.length || !dotsWrap) return;
+
     dotsWrap.innerHTML = '';
 
     slides.forEach((_, idx) => {
@@ -134,8 +136,8 @@ if (viewport && slides.length && dotsWrap) {
         dot.setAttribute('aria-label', `${idx + 1}枚目の写真へ`);
         if (idx === 0) dot.setAttribute('aria-current', 'true');
         dot.addEventListener('click', () => {
-            const slideW = slides[0].offsetWidth + 16;
-            viewport.scrollTo({ left: idx * slideW, behavior: 'smooth' });
+            const step = viewport.clientWidth + 16;
+            viewport.scrollTo({ left: idx * step, behavior: 'smooth' });
         });
         dotsWrap.appendChild(dot);
     });
@@ -143,28 +145,36 @@ if (viewport && slides.length && dotsWrap) {
     const dots = dotsWrap.querySelectorAll('.slider__dot');
 
     function updateSliderUI() {
-        const slideW = slides[0].offsetWidth + 16;
-        if (slideW <= 0) return;
-        const current = Math.round(viewport.scrollLeft / slideW);
+        const step = viewport.clientWidth + 16;
+        if (step <= 16) return;
+        const current = Math.max(0, Math.min(slides.length - 1, Math.round(viewport.scrollLeft / step)));
         dots.forEach((d, i) => d.setAttribute('aria-current', i === current ? 'true' : 'false'));
         if (prevBtn) prevBtn.disabled = current <= 0;
         if (nextBtn) nextBtn.disabled = current >= slides.length - 1;
     }
 
     viewport.addEventListener('scroll', updateSliderUI, { passive: true });
+    window.addEventListener('resize', updateSliderUI);
+
     if (prevBtn) {
         prevBtn.addEventListener('click', () => {
-            const slideW = slides[0].offsetWidth + 16;
-            viewport.scrollBy({ left: -slideW, behavior: 'smooth' });
+            const step = viewport.clientWidth + 16;
+            viewport.scrollBy({ left: -step, behavior: 'smooth' });
         });
     }
     if (nextBtn) {
         nextBtn.addEventListener('click', () => {
-            const slideW = slides[0].offsetWidth + 16;
-            viewport.scrollBy({ left: slideW, behavior: 'smooth' });
+            const step = viewport.clientWidth + 16;
+            viewport.scrollBy({ left: step, behavior: 'smooth' });
         });
     }
     updateSliderUI();
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initLifeSlider);
+} else {
+    initLifeSlider();
 }
 
 /* ------------------------------------------------------------

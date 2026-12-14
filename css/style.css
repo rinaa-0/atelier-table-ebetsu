@@ -284,14 +284,14 @@ a {
 
 .hero__brand {
     position: absolute;
-    top: clamp(18px, 3.5svh, 32px);
+    top: clamp(22px, 4.2svh, 38px);
     left: 0;
     right: 0;
     z-index: 5;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 2px;
+    gap: 4px;
     padding-inline: 20px;
     text-align: center;
     pointer-events: none;
@@ -302,42 +302,41 @@ a {
 
 .hero__brand-sub {
     font-family: var(--font-hand);
-    font-size: 1.125rem;
+    font-size: 1.25rem;
     font-weight: 400;
     color: var(--accent-pink);
     letter-spacing: 0.04em;
     line-height: 1.1;
-    /* transform: rotate(-1.5deg); */
 }
 
 .hero__brand-title {
     margin: 0;
-    font-size: 1.5rem;
+    font-size: 1.4375rem;
     font-weight: 700;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.14em;
     color: var(--heading);
-    line-height: 1.4;
+    line-height: 1.38;
 }
 
-/* アーチ型メインビジュアル：初期は中央の窓 → スクロールで一瞬縮小後に画面いっぱいへ拡大 */
-/* アーチ型メインビジュアル：初期は中央の窓 → スクロールでしっかり縮小後に画面いっぱいへ拡大 */
+/* アーチ型メインビジュアル：初期は少し下げてタイトルとの余白を確保 → 拡大時は画面中央50%へ */
 .hero__window {
     position: absolute;
-    top: 50%;
+    top: calc(55% - var(--g, 0) * 5%);
     left: 50%;
-    width: 280px;
-    height: 360px;
+    width: 260px;
+    height: 336px;
     margin: 0;
     z-index: 1;
-    border-radius: calc((1 - var(--g, 0)) * 140px) calc((1 - var(--g, 0)) * 140px) 0 0;
+    border-radius: calc((1 - var(--g, 0)) * 130px) calc((1 - var(--g, 0)) * 130px) 0 0;
     border: calc((1 - var(--g, 0)) * 6px) solid #FFF;
     box-shadow: 0 4px 20px rgba(0, 0, 0, calc((1 - var(--g, 0)) * 0.06));
     overflow: hidden;
 
-    /* 初期フォールバックを小さめ（例: 0.78）にしておくと縮小感が強まる */
-    transform: translate(-50%, -50%) scale(var(--win-scale, 0.78));
+    transform: translate(-50%, -50%) scale(var(--win-scale, 0.88));
     transform-origin: center center;
-    will-change: transform, border-radius;
+    will-change: transform, border-radius, top;
+
+
 }
 
 .hero__photo {
@@ -417,13 +416,18 @@ a {
     padding: 0 2px;
 }
 
-/* 「SCROLL DOWN • EXPLORE EBETSU •」：回転スタンプ風スクロールサイン */
+/*「SCROLL DOWN • EXPLORE EBETSU •」：回転スタンプ風スクロールサイン */
 .hero__scroll {
     position: relative !important;
     display: inline-block !important;
-    width: 88px;
-    height: 88px;
-    margin-top: 16px;
+    width: 96px !important;
+    height: 96px !important;
+    min-width: 96px !important;
+    min-height: 96px !important;
+    margin-top: 0 !important;
+    margin-bottom: 36px !important;
+    padding-bottom: 16px !important;
+    box-sizing: content-box !important;
     text-decoration: none;
     opacity: var(--c, 0);
     translate: 0 calc((1 - var(--c, 0)) * 12px);
@@ -437,36 +441,38 @@ a {
 /* 外側の回転リング（背景の白塗り・影をなくして透過に） */
 .hero__scroll>svg,
 .hero__scroll-ring {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    background: transparent;
-    box-shadow: none;
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
     animation: heroRingSpin 22s linear infinite;
 }
 
 .hero__scroll-text {
     fill: var(--heading);
-    font-size: 8px;
+    font-size: 8.6px;
     font-weight: 700;
     letter-spacing: 0.04em;
-    opacity: 0.9;
+    opacity: 0.92;
 }
 
-/* 真ん中の矢印（黄色い丸をなくし、繊細な縦長矢印に） */
+/* 真ん中の矢印（サークルの中に余裕をもって収まるサイズ） */
 .hero__scroll>span,
 .hero__scroll-center {
-    position: absolute;
-    inset: 0;
-    margin: auto;
+    position: absolute !important;
+    inset: 0 !important;
+    margin: auto !important;
     z-index: 2;
-    width: 24px;
-    height: 24px;
-    background: transparent;
-    box-shadow: none;
+    width: 30px !important;
+    height: 30px !important;
+    background: transparent !important;
+    box-shadow: none !important;
     color: var(--heading);
-    display: grid;
+    display: grid !important;
     place-items: center;
     font-size: 0;
 }
@@ -475,10 +481,10 @@ a {
 .hero__scroll>span::before,
 .hero__scroll-center::before {
     content: "";
-    width: 1.2px;
-    height: 18px;
+    width: 1.4px;
+    height: 22px;
     background-color: var(--heading);
-    opacity: 0.85;
+    opacity: 0.88;
     animation: heroArrowBob 2.2s ease-in-out infinite;
 }
 
@@ -486,13 +492,13 @@ a {
 .hero__scroll-center::after {
     content: "";
     position: absolute;
-    bottom: 3px;
-    width: 6px;
-    height: 6px;
-    border-right: 1.2px solid var(--heading);
-    border-bottom: 1.2px solid var(--heading);
+    bottom: 4px;
+    width: 7px;
+    height: 7px;
+    border-right: 1.4px solid var(--heading);
+    border-bottom: 1.4px solid var(--heading);
     transform: rotate(45deg);
-    opacity: 0.75;
+    opacity: 0.85;
     animation: heroArrowBob 2.2s ease-in-out infinite;
 }
 
@@ -533,21 +539,26 @@ a {
     z-index: 3;
 }
 
-/* スライダーカード */
+/* ============================================================
+スライダーカード・前後ボタン（PC・スマホ両対応）
+============================================================ */
 .life__slider {
+    position: relative;
     margin-bottom: 40px;
 }
 
 .slider__card-frame {
+    position: relative;
     background-color: #FFF;
     border-radius: 20px;
     padding: 16px 16px 20px;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+    box-shadow: 0 4px 16px rgba(61, 82, 71, 0.05);
 }
 
 .slider__viewport {
     overflow-x: auto;
     scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
     scrollbar-width: none;
 }
 
@@ -563,6 +574,7 @@ a {
 .slider__slide {
     flex: 0 0 100%;
     scroll-snap-align: center;
+    margin: 0;
 }
 
 .slider__photo img {
@@ -570,20 +582,86 @@ a {
     aspect-ratio: 16 / 11;
     object-fit: cover;
     border-radius: 14px;
-    background-color: var(--placeholder);
+    background-color: var(--placeholder, #EAE5DC);
+    display: block;
 }
 
 .slider__caption {
     font-size: 12px;
-    color: var(--heading);
+    color: var(--heading, #3D5247);
     text-align: center;
     margin-top: 14px;
     font-weight: 500;
 }
 
+/* 前へ・次へボタンを表示（カード左右の端に丸ボタンを配置） */
 .slider__nav {
-    display: none;
-    /* モバイルはスワイプ＆ドット操作 */
+    display: block;
+    pointer-events: none;
+}
+
+.slider__arrow {
+    position: absolute;
+    top: 38%;
+    transform: translateY(-50%);
+    z-index: 5;
+    pointer-events: auto;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.94);
+    border: 1.2px solid var(--main, #5B8A72);
+    box-shadow: 0 4px 12px rgba(61, 82, 71, 0.14);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.slider__arrow:hover:not(:disabled) {
+    background-color: var(--main, #5B8A72);
+}
+
+.slider__arrow:hover:not(:disabled)::before {
+    border-color: #FFFFFF;
+}
+
+.slider__arrow:active:not(:disabled) {
+    transform: translateY(-50%) scale(0.92);
+}
+
+/* 最初・最後のスライドではボタンを薄くして無効化 */
+.slider__arrow:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+.slider__arrow--prev {
+    left: -10px;
+}
+
+.slider__arrow--next {
+    right: -10px;
+}
+
+/* 矢印アイコン（CSSで繊細に描画） */
+.slider__arrow::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-top: 1.8px solid var(--main, #5B8A72);
+    border-right: 1.8px solid var(--main, #5B8A72);
+    transition: border-color 0.2s ease;
+}
+
+.slider__arrow--prev::before {
+    transform: rotate(-135deg);
+    margin-left: 3px;
+}
+
+.slider__arrow--next::before {
+    transform: rotate(45deg);
+    margin-right: 3px;
 }
 
 /* 4本のバーインジケーター */
@@ -600,7 +678,7 @@ a {
     width: 24px;
     height: 4px;
     border-radius: 2px;
-    background-color: var(--main);
+    background-color: var(--main, #5B8A72);
     box-shadow: 30px 0 0 #C5D1CA, 48px 0 0 #C5D1CA, 66px 0 0 #C5D1CA;
     margin-right: 66px;
 }
@@ -616,10 +694,9 @@ a {
     transition: width 0.3s, background-color 0.3s;
 }
 
-/* ★JSが付ける aria-current="true" に合わせてセレクタを修正 */
 .slider__dot[aria-current="true"] {
     width: 24px;
-    background-color: var(--main);
+    background-color: var(--main, #5B8A72);
 }
 
 /* 江別市の3つの特徴カード */
@@ -1705,6 +1782,53 @@ a {
     line-height: 1.6;
     color: #888;
     text-align: left;
+}
+
+/* ============================================================
+比較テーブル下の補助金リンク ＆ LIFE STYLE TIP カード
+============================================================ */
+.solution-more {
+    margin-top: 28px;
+    margin-bottom: 34px;
+    text-align: center;
+}
+
+.solution-tip {
+    background-color: #FFFFFF;
+    border: 1.5px solid var(--main, #5B8A72);
+    border-radius: 22px;
+    padding: 24px 22px 26px;
+    text-align: left;
+    box-shadow: 0 6px 18px rgba(91, 138, 114, 0.06);
+    margin-top: 64px;
+}
+
+.solution-tip__badge {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background-color: var(--main, #5B8A72);
+    color: #FFFFFF;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.2;
+    margin-bottom: 14px;
+}
+
+.solution-tip__title {
+    margin: 0 0 16px;
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.55;
+    color: var(--heading, #3D5247);
+}
+
+.solution-tip__text {
+    margin: 0;
+    font-size: 0.8125rem;
+    line-height: 1.95;
+    color: var(--text, #4A5A52);
 }
 
 /* ====================================================

@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="20代クリエイター向け 江別創業・移住促進プラットフォームサイト">
-    <title>SITE NAME</title>
+    <title>ATELIER &amp; TABLE EBETSU</title>
 
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/menu.css">
@@ -83,25 +83,25 @@
             <section class="hero" id="top">
                 <div class="hero__sticky">
                     <div class="hero__floats" aria-hidden="true">
-                        <!-- 1. 左上（中：114px） -->
+                        <!-- 1. 左上（タイトルと被らない高さへ下げて小ぶりに） -->
                         <div class="hero__float hero__float--1"
-                            style="top: 8%; left: 2%; --size: 114px; --tx: -130px; --ty: -110px; --rot: -8deg; --float-dur: 5.2s; --float-delay: 0s;">
+                            style="top: 23%; left: 3%; --size: 92px; --tx: -130px; --ty: -110px; --rot: -8deg; --float-dur: 5.2s; --float-delay: 0s;">
                             <div class="hero__float-inner">
                                 <img src="image/ebri.webp" alt="">
                             </div>
                         </div>
 
-                        <!-- 2. 右上（104px） -->
+                        <!-- 2. 右上（アーチ窓の右肩に添える位置へ） -->
                         <div class="hero__float hero__float--2"
-                            style="top: 14%; right: 2%; --size: 104px; --tx: 130px; --ty: -95px; --rot: 7deg; --float-dur: 6.0s; --float-delay: -1.6s;">
+                            style="top: 28%; right: 3%; --size: 84px; --tx: 130px; --ty: -95px; --rot: 7deg; --float-dur: 6.0s; --float-delay: -1.6s;">
                             <div class="hero__float-inner">
                                 <img src="image/nanakamado.webp" alt="">
                             </div>
                         </div>
 
-                        <!-- 3. 左下（大：132px） -->
+                        <!-- 3. 左下（118pxに整えて下の余白を確保） -->
                         <div class="hero__float hero__float--3"
-                            style="bottom: 9%; left: 3%; --size: 132px; --tx: -120px; --ty: 120px; --rot: 5deg; --float-dur: 5.8s; --float-delay: -2.8s;">
+                            style="bottom: 7%; left: 4%; --size: 118px; --tx: -120px; --ty: 120px; --rot: 5deg; --float-dur: 5.8s; --float-delay: -2.8s;">
                             <div class="hero__float-inner">
                                 <img src="image/salad.webp" alt="">
                             </div>
@@ -133,15 +133,15 @@
                     </p>
 
                     <a href="#life" class="hero__scroll" aria-label="江別、のぞいてみる">
-                        <svg class="hero__scroll-ring" viewBox="0 0 110 110" width="110" height="110"
+                        <svg class="hero__scroll-ring" viewBox="0 0 110 110" width="116" height="116"
                             aria-hidden="true">
                             <defs>
-                                <!-- 上の頂点（12時の位置）から時計回りに1周する円パス -->
+                                <!-- 半径を42→47に広げて外周いっぱいに大きく配置 -->
                                 <path id="heroScrollCircle"
-                                    d="M 55, 55 m 0, -42 a 42,42 0 1,1 0,84 a 42,42 0 1,1 0,-84" />
+                                    d="M 55, 55 m 0, -47 a 47,47 0 1,1 0,94 a 47,47 0 1,1 0,-94" />
                             </defs>
                             <text class="hero__scroll-text">
-                                <textPath href="#heroScrollCircle" startOffset="0%" textLength="254"
+                                <textPath href="#heroScrollCircle" startOffset="0%" textLength="286"
                                     lengthAdjust="spacing">
                                     SCROLL DOWN • EXPLORE EBETSU •
                                 </textPath>
@@ -589,6 +589,16 @@
 
                 <a class="arrow-link" href="https://www.city.ebetsu.hokkaido.jp/soshiki/shoko/2244.html" target="_blank"
                     rel="noopener">江別市の補助金制度を見てみる</a>
+
+                <aside class="solution-tip" aria-labelledby="solutionTipTitle">
+                    <span class="solution-tip__badge">LIFE STYLE TIP</span>
+                    <h3 class="solution-tip__title" id="solutionTipTitle">
+                        住居もセットで移住するなら「文京台」も！
+                    </h3>
+                    <p class="solution-tip__text">
+                        大麻駅近くの文京台エリア（学生街）なら、家賃1万円台〜の賃貸アパートも豊富。「店舗＋住まい」の固定費を極限まで下げて制作に集中できる環境が揃っています。
+                    </p>
+                </aside>
             </section>
 
             <!-- ロードマップ -->
@@ -768,10 +778,11 @@
             <img class="deco" src="image/carrot.png" alt="" aria-hidden="true" width="120" height="120"
                 style="--x: 68%; --y: 62%; --size: 84px; --rot: -8deg; --delay: .65s">
 
-            <div class="pc-brand__logo" role="img" aria-label="SITE NAME のロゴ"></div>
-            <p class="pc-brand__name">SITE NAME</p>
+            <div class="pc-brand__logo" role="img" aria-label="ATELIER &amp; TABLE EBETSU のロゴ"></div>
+            <p class="pc-brand__name">ATELIER &amp; TABLE EBETSU</p>
         </div>
-        <small class="pc-brand__copyright">&copy; 2026 SITE NAME / Ebetsu City Promotion. All Rights Reserved.</small>
+        <small class="pc-brand__copyright">&copy; 2026 ATELIER &amp; TABLE EBETSU / Ebetsu City Promotion. All Rights
+            Reserved.</small>
     </aside>
 
     <aside class="pc-index" aria-label="ページ内の目次">
@@ -810,6 +821,12 @@
                     <a href="#roadmap">
                         <span class="pc-index__en">ROADMAP</span>
                         <span class="pc-index__ja">小さな4STEP</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#cta">
+                        <span class="pc-index__en">CONTACT</span>
+                        <span class="pc-index__ja">お問い合わせ</span>
                     </a>
                 </li>
             </ol>
