@@ -19,16 +19,19 @@
 <body>
     <div class="site">
         <header class="header">
-            <a class="header__logo" href="#top" aria-label="トップへ戻る"></a>
-            <button class="header__menu-button" type="button" aria-label="メニューを開く"></button>
+            <div class="header__inner">
+                <a class="header__logo" href="#top" aria-label="トップへ戻る">
+                    <img src="image/logo.png" alt="ATELIER &amp; TABLE EBETSU">
+                </a>
+
+                <button type="button" class="hamburger-btn" id="hamburgerBtn" aria-label="メニューを開く" aria-expanded="false"
+                    aria-controls="spMenu">
+                    <span class="hamburger-btn__line"></span>
+                    <span class="hamburger-btn__line"></span>
+                    <span class="hamburger-btn__line"></span>
+                </button>
+            </div>
         </header>
-        <!-- ヘッダー内のボタン -->
-        <button type="button" class="hamburger-btn" id="hamburgerBtn" aria-label="メニューを開く" aria-expanded="false"
-            aria-controls="spMenu">
-            <span class="hamburger-btn__line"></span>
-            <span class="hamburger-btn__line"></span>
-            <span class="hamburger-btn__line"></span>
-        </button>
 
         <!-- ハンバーガーメニュー本体（画面幅16pxマージンの白カード） -->
         <div class="sp-menu" id="spMenu" aria-hidden="true">
@@ -116,7 +119,7 @@
                     <div class="hero__brand">
                         <span class="hero__brand-sub">Hokkaido, Ebetsu — Next to Sapporo</span>
                         <h1 class="hero__brand-title">ATELIER &amp; TABLE EBETSU</h1>
-                        <p class="hero__tagline">背伸びせず、自分の店と暮らしを始める江別移住。</p>
+                        <!-- <p class="hero__tagline">背伸びせず、自分の店と暮らしを始める江別移住。</p> -->
                     </div>
 
                     <figure class="hero__window">

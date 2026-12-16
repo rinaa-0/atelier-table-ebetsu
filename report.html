@@ -10,57 +10,61 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/menu.css">
     <link rel="stylesheet" href="./css/report.css">
+    <link rel="stylesheet" href="css/style.css">
+
 </head>
 
 <body class="page-marche">
-
     <div class="site">
         <header class="header">
-            <a class="header__logo" href="#top" aria-label="トップへ戻る"></a>
-            <button class="header__menu-button" type="button" aria-label="メニューを開く"></button>
-        </header>
-        <!-- ヘッダー内のボタン -->
-        <button type="button" class="hamburger-btn" id="hamburgerBtn" aria-label="メニューを開く" aria-expanded="false"
-            aria-controls="spMenu">
-            <span class="hamburger-btn__line"></span>
-            <span class="hamburger-btn__line"></span>
-            <span class="hamburger-btn__line"></span>
-        </button>
+            <div class="header__inner">
+                <!-- 別ページからは index.html へ戻るように変更 -->
+                <a class="header__logo" href="index.html" aria-label="トップへ戻る">
+                    <img src="image/logo.png" alt="ATELIER &amp; TABLE EBETSU">
+                </a>
 
-        <!-- ハンバーガーメニュー本体（画面幅16pxマージンの白カード） -->
+                <button type="button" class="hamburger-btn" id="hamburgerBtn" aria-label="メニューを開く" aria-expanded="false"
+                    aria-controls="spMenu">
+                    <span class="hamburger-btn__line"></span>
+                    <span class="hamburger-btn__line"></span>
+                    <span class="hamburger-btn__line"></span>
+                </button>
+            </div>
+        </header>
+
+        <!-- ハンバーガーメニュー本体（リンク先に index.html を付与） -->
         <div class="sp-menu" id="spMenu" aria-hidden="true">
             <div class="sp-menu__card">
                 <nav class="sp-menu__nav" aria-label="サイト内ナビゲーション">
                     <ul class="sp-menu__list">
                         <li class="sp-menu__item" style="--i: 0;">
-                            <a href="#life" class="sp-menu__link">
+                            <a href="index.html#life" class="sp-menu__link">
                                 <span class="sp-menu__en">LIFE</span>
                                 <span class="sp-menu__ja">江別ってどんなまち？</span>
                             </a>
                         </li>
                         <li class="sp-menu__item" style="--i: 1;">
-                            <a href="#story" class="sp-menu__link">
+                            <a href="index.html#story" class="sp-menu__link">
                                 <span class="sp-menu__en">STORY</span>
                                 <span class="sp-menu__ja">先輩オーナーインタビュー</span>
                             </a>
                         </li>
                         <li class="sp-menu__item" style="--i: 2;">
-                            <a href="#marche" class="sp-menu__link">
+                            <a href="index.html#marche" class="sp-menu__link">
                                 <span class="sp-menu__en">MARCHE</span>
                                 <span class="sp-menu__ja">食の提案</span>
                             </a>
                         </li>
                         <li class="sp-menu__item" style="--i: 3;">
-                            <a href="#solution" class="sp-menu__link">
+                            <a href="index.html#solution" class="sp-menu__link">
                                 <span class="sp-menu__en">SOLUTION</span>
                                 <span class="sp-menu__ja">江別なら最小リスク</span>
                             </a>
                         </li>
                         <li class="sp-menu__item" style="--i: 4;">
-                            <a href="#roadmap" class="sp-menu__link">
+                            <a href="index.html#roadmap" class="sp-menu__link">
                                 <span class="sp-menu__en">ROADMAP</span>
                                 <span class="sp-menu__ja">開業4STEP</span>
                             </a>

@@ -57,7 +57,7 @@ body {
 /* 各セクションは .site の幅いっぱいに広げる */
 section:not(.footer-group) {
     width: 100%;
-    padding: 32px var(--side-padding);
+    padding: 72px var(--side-padding);
     background-color: var(--base);
     position: relative;
 }
@@ -104,6 +104,52 @@ a {
     background: linear-gradient(transparent 80%, var(--accent-yellow) 65%);
     padding: 0 2px;
     font-weight: 700;
+}
+
+/* ヘッダー（スマホ幅 393px に合わせて固定） */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1001;
+    pointer-events: none;
+}
+
+.header__inner {
+    width: 100%;
+    max-width: var(--site-width);
+    margin: 0 auto;
+    padding: 14px var(--side-padding);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.header__logo {
+    pointer-events: auto;
+    display: inline-flex;
+    align-items: center;
+    line-height: 0;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.header__logo img {
+    height: 36px;
+    width: auto;
+    display: block;
+}
+
+.header .hamburger-btn {
+    pointer-events: auto;
+    margin: 0;
+}
+
+/* メニュー（.sp-menu.is-open）が開いているときだけロゴを消す */
+body:has(.sp-menu.is-open) .header__logo {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
 }
 
 /* ====================================================
@@ -2515,6 +2561,7 @@ html.motion .feature.is-shown {
    ・animation-timing-function は「その区間の動き方」。
      上りは ease-out（だんだん遅く）、下りは ease-in-out にして、
      頂点で止まってから、スッと戻る */
+
 @keyframes deco-hop {
     0% {
         translate: 0 0;
@@ -2575,6 +2622,17 @@ html.motion .feature.is-shown {
     .site {
         grid-column: 2;
         grid-row: 1;
+        margin: 0;
+    }
+
+    .header {
+        display: grid;
+        grid-template-columns: 1fr var(--site-width);
+        justify-content: center;
+    }
+
+    .header__inner {
+        grid-column: 2;
         margin: 0;
     }
 
