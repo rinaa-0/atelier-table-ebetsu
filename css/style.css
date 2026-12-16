@@ -291,7 +291,7 @@ a {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 4px;
+    gap: 12px;
     padding-inline: 20px;
     text-align: center;
     pointer-events: none;
@@ -302,7 +302,7 @@ a {
 
 .hero__brand-sub {
     font-family: var(--font-hand);
-    font-size: 1.25rem;
+    font-size: 0.875rem;
     font-weight: 400;
     color: var(--accent-pink);
     letter-spacing: 0.04em;
@@ -316,6 +316,15 @@ a {
     letter-spacing: 0.14em;
     color: var(--heading);
     line-height: 1.38;
+}
+
+.hero__tagline {
+    margin: 8px auto 0;
+    font-size: clamp(11.5px, 3.2vw, 13px);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    line-height: 1.5;
+    color: #3B4F45;
 }
 
 /* アーチ型メインビジュアル：初期は少し下げてタイトルとの余白を確保 → 拡大時は画面中央50%へ */
@@ -1490,6 +1499,21 @@ a {
     display: flex;
     align-items: center;
     gap: 8px;
+}
+
+.area-card__title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--heading);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.area-card__highlight {
+    background-image: linear-gradient(transparent 85%, var(--accent-yellow, #F6D365) 85%);
+    padding: 0 2px;
 }
 
 .area-card__title::before {
