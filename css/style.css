@@ -33,6 +33,7 @@
 html {
     scroll-behavior: smooth;
     font-size: 16px;
+    -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -44,17 +45,14 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
-/* 中央のスマホ表示領域（.site）で幅393pxを管理 */
 .site {
     width: 100%;
     max-width: var(--site-width);
     margin: 0 auto;
     background-color: var(--base);
     overflow-x: clip;
-    /* stickyを壊さず横はみ出しを防ぐ */
 }
 
-/* 各セクションは .site の幅いっぱいに広げる */
 section:not(.footer-group) {
     width: 100%;
     padding: 72px var(--side-padding) 40px;
@@ -62,17 +60,27 @@ section:not(.footer-group) {
     position: relative;
 }
 
-img {
+img,
+picture,
+svg,
+video,
+canvas {
+    display: block;
     max-width: 100%;
     height: auto;
-    display: block;
 }
 
 h1,
 h2,
 h3,
+h4,
+h5,
+h6,
 p,
 figure,
+blockquote,
+dl,
+dd,
 ol,
 ul {
     margin: 0;
@@ -87,6 +95,20 @@ ul {
 a {
     color: inherit;
     text-decoration: none;
+}
+
+input,
+button,
+textarea,
+select {
+    font: inherit;
+    color: inherit;
+}
+
+button {
+    background: none;
+    border: 0;
+    padding: 0;
 }
 
 .visually-hidden {
@@ -124,7 +146,7 @@ a {
     display: flex;
     align-items: center;
     justify-content: space-between;
-        background-color: #ffffffcf;
+    background-color: #ffffffcf;
 }
 
 .header__logo {
@@ -2177,7 +2199,6 @@ body:has(.sp-menu.is-open) .header__logo {
 .footer__logo {
     width: 56px;
     height: 56px;
-    background: var(--base);
 }
 
 .footer__name {
@@ -2207,7 +2228,7 @@ body:has(.sp-menu.is-open) .header__logo {
 
 .footer-group__title {
     margin: 4px 0 8px;
-    font-size: 1rem;
+    font-size: 1.25rem;
     font-weight: 700;
 }
 
@@ -2290,7 +2311,7 @@ body:has(.sp-menu.is-open) .header__logo {
 .footer-sns__icon {
     width: 48px;
     height: 48px;
-    background-color:#fff;
+    background-color: #fff;
     border-radius: 50%;
     padding: 0.4rem;
 }
