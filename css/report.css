@@ -128,10 +128,10 @@ display: block;
 
 .marche-hero__chara {
 position: absolute;
-left: -52px;
-bottom: -24px;
+left: -80px;
+bottom: -56px;
 z-index: 3;
-width: 112px;
+width: 160px;
 height: auto;
 pointer-events: none;
 }
