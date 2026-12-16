@@ -33,7 +33,6 @@
 html {
     scroll-behavior: smooth;
     font-size: 16px;
-    -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -45,14 +44,17 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
+/* 中央のスマホ表示領域（.site）で幅393pxを管理 */
 .site {
     width: 100%;
     max-width: var(--site-width);
     margin: 0 auto;
     background-color: var(--base);
     overflow-x: clip;
+    /* stickyを壊さず横はみ出しを防ぐ */
 }
 
+/* 各セクションは .site の幅いっぱいに広げる */
 section:not(.footer-group) {
     width: 100%;
     padding: 72px var(--side-padding) 40px;
@@ -60,27 +62,17 @@ section:not(.footer-group) {
     position: relative;
 }
 
-img,
-picture,
-svg,
-video,
-canvas {
-    display: block;
+img {
     max-width: 100%;
     height: auto;
+    display: block;
 }
 
 h1,
 h2,
 h3,
-h4,
-h5,
-h6,
 p,
 figure,
-blockquote,
-dl,
-dd,
 ol,
 ul {
     margin: 0;
@@ -97,20 +89,6 @@ a {
     text-decoration: none;
 }
 
-input,
-button,
-textarea,
-select {
-    font: inherit;
-    color: inherit;
-}
-
-button {
-    background: none;
-    border: 0;
-    padding: 0;
-}
-
 .visually-hidden {
     position: absolute;
     width: 1px;
@@ -119,6 +97,58 @@ button {
     clip: rect(0 0 0 0);
     white-space: nowrap;
 }
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6,
+p, figure, blockquote, dl, dd {
+  margin: 0;
+}
+
+ul[class],
+ol[class] {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+img,
+picture,
+svg,
+video,
+canvas {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
 
 /* 黄色マーカー風アンダーライン共通クラス */
 .feature__mark,
@@ -2258,8 +2288,8 @@ body:has(.sp-menu.is-open) .header__logo {
 }
 
 .footer-link__name {
-    font-size: 0.9375rem;
-    font-weight: 500;
+    font-size: 0.875rem;
+    font-weight: 700;
 }
 
 .footer-link__text {
