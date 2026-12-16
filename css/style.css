@@ -2819,14 +2819,18 @@ html.motion .feature.is-shown {
     }
 
     .pc-index__list li:nth-child(3) a::before {
-        background-image: url("../image/carrot.png");
+        background-image: url("../image/cabbage.png");
     }
 
     .pc-index__list li:nth-child(4) a::before {
-        background-image: url("../image/pumpkin.png");
+        background-image: url("../image/broccoli.png");
     }
 
     .pc-index__list li:nth-child(5) a::before {
+        background-image: url("../image/red-turnip.png");
+    }
+
+    .pc-index__list li:nth-child(6) a::before {
         background-image: url("../image/carrot.png");
     }
 
