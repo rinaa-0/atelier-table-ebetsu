@@ -2745,7 +2745,7 @@ html.motion .feature.is-shown {
         position: relative;
         width: clamp(120px, 18vw, 180px);
         aspect-ratio: 1;
-        background: var(--placeholder);
+        /* background: var(--placeholder); */
     }
 
     .pc-brand__name {
@@ -2869,7 +2869,7 @@ html.motion .feature.is-shown {
         position: relative;
         width: clamp(140px, 24svh, 250px);
         aspect-ratio: 1;
-        background: var(--placeholder);
+        /* background: var(--placeholder); */
     }
 
     .pc-brand__logo img {
