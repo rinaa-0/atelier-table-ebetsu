@@ -57,7 +57,7 @@ body {
 /* 各セクションは .site の幅いっぱいに広げる */
 section:not(.footer-group) {
     width: 100%;
-    padding: 72px var(--side-padding) 40px;
+    padding: 40px var(--side-padding) 40px;
     background-color: var(--base);
     position: relative;
 }
@@ -1751,7 +1751,7 @@ body:has(.sp-menu.is-open) .header__logo {
     border: 1.5px solid var(--main);
     border-radius: 20px;
     padding: 28px 20px;
-    margin-bottom: 60px;
+    margin-bottom: 24px;
     position: relative;
     text-align: center;
 }
