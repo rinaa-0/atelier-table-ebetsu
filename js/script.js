@@ -54,6 +54,7 @@ observeOnce(revealTargets, 'is-in', { threshold: 0.12, rootMargin: '0px 0px -8% 
 ------------------------------------------------------------ */
 const hero = document.querySelector('.hero');
 const heroSticky = document.querySelector('.hero__sticky');
+const heroWindow = document.querySelector('.hero__window');
 const heroScrollBtn = document.getElementById('heroScrollBtn');
 
 function updateHero() {
@@ -65,24 +66,25 @@ function updateHero() {
     const stickyTop = parseFloat(getComputedStyle(heroSticky).top) || 0;
     const raw = clamp((stickyTop - hero.getBoundingClientRect().top) / total);
 
-    // 1. しっかり縮小（0〜0.14で 1.0 → 0.74）してから拡大（0.14〜0.42で 0.74 → 画面いっぱい）
-    const shrinkAmount = 0.26; // 縮小幅（例: 1.0 - 0.26 = 0.74 まで縮む）
-    const minScale = 1 - shrinkAmount;
+    // 1. 最初のスクロールから窓を拡大する
+    const expandPhase = range(raw, 0, 0.14);
 
-    const shrinkPhase = ease(range(raw, 0.0, 0.14));
-    const expandPhase = ease(range(raw, 0.14, 0.42));
+    // 中央のサイト幅まで広がる倍率にする
+const targetHeight = heroSticky.clientHeight * 1.12;
 
-    // 画面高さと窓サイズの比率から、画面を完全に覆う拡大率を自動計算
-    const coverScale = Math.max(window.innerHeight / 340, window.innerWidth / 260, 2.5);
+const coverScale = heroWindow
+    ? Math.max(
+        heroSticky.clientWidth / heroWindow.offsetWidth,
+        targetHeight / heroWindow.offsetHeight
+    )
+    : 1;
 
-    // 1.0 → minScale まで縮み、expandPhase に応じて minScale → coverScale まで拡大
-    const winScale = 1 - shrinkPhase * shrinkAmount + expandPhase * (coverScale - minScale);
-
+const winScale = 1 + expandPhase * (coverScale - 1);
     // 2. ぼかし＆背景ベール（0.34〜0.52）
-    const blurPhase = ease(range(raw, 0.32, 0.50));
+    const blurPhase = ease(range(raw, 0.20, 0.42));
 
     // 3. リード文4行（0.46〜0.74）＆CTAボタン（0.70〜0.84)
-    const leadPhase = range(raw, 0.44, 0.70);
+    const leadPhase = range(raw, 0.30, 0.56);
     const ctaProgress = ease(range(raw, 0.64, 0.76));
 
     // 4. 終盤（0.86〜1.00）でLIFEセクションへ滑らかにバトンタッチ
