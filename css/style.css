@@ -2275,6 +2275,12 @@ body:has(.sp-menu.is-open) .header__logo {
     background-color: #fff;
     -webkit-mask: var(--arrow) no-repeat center / contain;
     mask: var(--arrow) no-repeat center / contain;
+    transition: transform 0.25s ease;
+}
+
+.footer-link:hover::after,
+.footer-link:focus-visible::after {
+    transform: translateX(4px);
 }
 
 .footer-link:focus-visible,
