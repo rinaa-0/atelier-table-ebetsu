@@ -70,16 +70,16 @@ function updateHero() {
     const expandPhase = range(raw, 0, 0.14);
 
     // 中央のサイト幅まで広がる倍率にする
-const targetHeight = heroSticky.clientHeight * 1.12;
+    const targetHeight = heroSticky.clientHeight * 1.12;
 
-const coverScale = heroWindow
-    ? Math.max(
-        heroSticky.clientWidth / heroWindow.offsetWidth,
-        targetHeight / heroWindow.offsetHeight
-    )
-    : 1;
+    const coverScale = heroWindow
+        ? Math.max(
+            heroSticky.clientWidth / heroWindow.offsetWidth,
+            targetHeight / heroWindow.offsetHeight
+        )
+        : 1;
 
-const winScale = 1 + expandPhase * (coverScale - 1);
+    const winScale = 1 + expandPhase * (coverScale - 1);
     // 2. ぼかし＆背景ベール（0.34〜0.52）
     const blurPhase = ease(range(raw, 0.20, 0.42));
 
@@ -182,37 +182,77 @@ if (document.readyState === 'loading') {
 /* ------------------------------------------------------------
 3. LIFE 特徴カード：画面に入ったらふわっと出現＆数字カウントアップ
 ------------------------------------------------------------ */
+// id="lifeFeatures" の要素を探す（見つからない場合は null になる）
 const featuresBox = document.getElementById('lifeFeatures');
+
+// 特徴カードのアニメーションをもう始めたかどうか
+// false = まだ、true = もう始めた
 let featuresAnimated = false;
 
-function animateCount(el, duration = 900) {
+// 数字を0から目標の数まで増やして表示する関数
+// duration はアニメーションにかける時間（ミリ秒）
+function animateCount(el, duration = 1200) {
+    // HTMLの data-target に書かれた値を数字として取り出す
+    // 例：<span data-target="120"> → target は 120
     const target = Number(el.dataset.target);
+
+    // アニメーションを始めた時刻を記録する
     const startTime = performance.now();
+
+    // 数字を少しずつ更新する処理
     function step(now) {
+        // 始めてからどれくらい時間がたったかを、0〜1の割合にする
+        // duration を過ぎたら 1 にする
         const p = Math.min((now - startTime) / duration, 1);
+
+        // 最初は速く、最後はゆっくり数字が目標値に近づくようにする
         const eased = 1 - Math.pow(1 - p, 3);
+
+        // 今の割合に合わせた数字を画面に表示する
         el.textContent = Math.round(target * eased);
+
+        // まだ目標値に届いていなければ、次の画面更新でもう一度実行する
         if (p < 1) requestAnimationFrame(step);
     }
+
+    // 次の画面更新から数字の更新を始める
     requestAnimationFrame(step);
 }
 
+// 特徴カードが画面に入ったかを確認する関数
 function checkFeatures() {
+    // 対象の要素がない、またはアニメーション済みなら何もしない
     if (!featuresBox || featuresAnimated) return;
+
+    // 対象要素の画面上の位置や大きさを調べる
     const rect = featuresBox.getBoundingClientRect();
-    if (rect.top < window.innerHeight - 60) {
+
+    // 要素の上端が、画面下から60pxの位置より上に来たら
+    // 「画面に入ってきた」と判断する
+    if (rect.top < window.innerHeight - 120) {
+        // 同じアニメーションを何度も始めないよう、開始済みにする
         featuresAnimated = true;
+
+        // 特徴カードをすべて探す
         const items = featuresBox.querySelectorAll('.feature');
+
+        // カードを1枚ずつ処理する
         items.forEach((item, idx) => {
+            // 1枚目はすぐ、2枚目は180ms後、3枚目は360ms後に表示する
             setTimeout(() => {
+                // カードにクラスを付けて、CSSの表示アニメーションを開始する
                 item.classList.add('is-shown');
+
+                // カード内に数字表示用の要素があるか探す
                 const num = item.querySelector('.count-num');
+
+                // 数字要素があり、動きを減らす設定も使われていなければ
+                // 数字をカウントアップする
                 if (num && !prefersReduced) animateCount(num, 850);
             }, idx * 180);
         });
     }
 }
-
 /* ---------- PC：左パネルのイラストが、セクションが変わるたびに1つ跳ねる ---------- */
 const panelDecos = [...document.querySelectorAll('.pc-brand .deco')];
 let hopIndex = 0;
