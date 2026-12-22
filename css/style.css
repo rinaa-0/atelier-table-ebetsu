@@ -1165,7 +1165,7 @@ body:has(.sp-menu.is-open) .header__logo {
     display: flex;
     flex-direction: column;
     padding: 24px 20px;
-    border: 1px solid var(--main);
+    border: 1.5px solid var(--main);
     border-radius: 16px;
     background-color: #FFFFFF;
     box-shadow: 0 6px 20px rgba(91, 138, 114, 0.06);
@@ -1224,7 +1224,7 @@ body:has(.sp-menu.is-open) .header__logo {
     position: relative;
     margin-bottom: 20px;
     padding-top: 20px;
-    border-top: 1.5px dashed #A3B8AD;
+    border-top: 2px dashed #A3B8AD;
     font-size: 12.5px;
     line-height: 1.85;
     text-align: left;
@@ -1235,9 +1235,9 @@ body:has(.sp-menu.is-open) .header__logo {
     content: "";
     position: absolute;
     top: -11px;
-    width: 20px;
-    height: 20px;
-    border: 1px solid var(--main);
+    width: 19.1px;
+    height: 19.1px;
+    border: 1.5px solid var(--main);
     border-radius: 50%;
     background-color: var(--base);
 }
