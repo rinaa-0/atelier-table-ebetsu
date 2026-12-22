@@ -986,8 +986,8 @@ body:has(.sp-menu.is-open) .header__logo {
     object-fit: cover;
     border: 6px solid #FFF;
     border-radius: 48% 52% 45% 55% / 55% 44% 56% 45%;
-    background-color: var(--placeholder);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    /* background-color: var(--placeholder); */
+    /* box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); */
 }
 
 /* 1つ目の枠内の画像（枠の二重線・二重丸みをリセット） */
@@ -1009,13 +1009,14 @@ body:has(.sp-menu.is-open) .header__logo {
 .marche-item__gallery {
     position: relative;
     height: 310px;
-    margin: 20px 0 32px;
+    margin: 2rem 0 3rem;
 }
 
 .marche-item__gallery .marche-item__photo {
     position: absolute;
     margin: 0;
     border-width: 5px;
+    overflow: hidden;
 }
 
 .marche-item__gallery .marche-item__photo:nth-child(1) {
@@ -1025,7 +1026,8 @@ body:has(.sp-menu.is-open) .header__logo {
     left: 0;
     z-index: 2;
     border-radius: 52% 48% 55% 45% / 48% 54% 46% 52%;
-    box-shadow: -3px 3px 0 #A3B8AD;
+    box-shadow: -4px 4px 0 #88c992;
+    transform: scale(1.1) translateX(10px);
 }
 
 .marche-item__gallery .marche-item__photo:nth-child(2) {
@@ -1035,7 +1037,8 @@ body:has(.sp-menu.is-open) .header__logo {
     right: 0;
     z-index: 1;
     border-radius: 45% 55% 48% 52% / 52% 45% 55% 48%;
-    box-shadow: 3px 3px 0 var(--accent-yellow);
+    box-shadow: 4px 4px 0 #c6a863;
+    transform: scale(1.1);
 }
 
 .marche-item__gallery .marche-item__photo:nth-child(3) {
@@ -1045,7 +1048,8 @@ body:has(.sp-menu.is-open) .header__logo {
     left: 68px;
     z-index: 3;
     border-radius: 50% 50% 46% 54% / 54% 48% 52% 46%;
-    box-shadow: 0 3px 0 #E08AB4;
+    box-shadow: 0 4px 0 #ed85b1;
+    transform: scale(1.2);
 }
 
 /* ---------- 写真アニメーション（キレとなめらかさの中間） ---------- */
