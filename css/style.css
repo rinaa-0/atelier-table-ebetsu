@@ -333,8 +333,8 @@ body:has(.sp-menu.is-open) .header__logo {
 }
 
 .hero--static .hero__tagline {
-    margin: 1rem 0 0;
-    font-size: clamp(.75rem, 3vw, .9rem);
+    margin: 1.5rem 0;
+    font-size: clamp(.75rem, 2.8vw, .8rem);
 }
 
 /* 写真ギャラリー（左に大きな写真、右に小さな写真2枚） */
@@ -348,6 +348,7 @@ body:has(.sp-menu.is-open) .header__logo {
     align-items: stretch;
     width: min(calc(100% - 32px), 520px);
     margin-inline: auto;
+    margin: 3rem 0 4rem;
     justify-self: center;
 }
 
@@ -355,29 +356,44 @@ body:has(.sp-menu.is-open) .header__logo {
     position: relative;
     min-width: 0;
     margin: 0;
-    overflow: hidden;
     background: #e8e3dc;
-    border: 5px solid #fff;
-    box-shadow: 0 8px 24px rgba(45, 74, 62, .10);
+    /* box-shadow: 0 8px 24px rgba(45, 74, 62, .10); */
+    overflow: hidden;
+    outline: none;
+    box-shadow: 4px 4px 0 var(--photo-color, #d4dfd2);
 }
 
 .hero-gallery__main {
     grid-area: main;
     aspect-ratio: 1 / 1.12;
     border-radius: 46% 46% 8px 8px;
+    transform: translateX(-45px) scale(1.65);
+    border: 5px solid #fff;
+    --photo-color: #c6a863;
+    /* outline:5px dashed rgba(91, 138, 114, 0.65);
+    outline-offset: 3px; */
 }
 
 .hero-gallery__sub {
-    aspect-ratio: 1.5 / 1;
     border-radius: 10px;
+    border: 5px solid #fff;
+    /* outline: 1.4px dashed rgba(91, 138, 114, 0.65);
+    outline-offset: 3px; */
 }
 
 .hero-gallery__sub--one {
+    aspect-ratio: 1 / 1;
     grid-area: one;
+    /* rotateつけるか悩む */
+    transform: translateX(30px) translateY(-20px) scale(1.25);
+    --photo-color: #ed85b1;
 }
 
 .hero-gallery__sub--two {
+    aspect-ratio: 1.5 / 1;
     grid-area: two;
+    transform: translateX(30px) translateY(60px) scale(1.7);
+    --photo-color: #88c992;
 }
 
 .hero-gallery__sub img {
@@ -431,7 +447,7 @@ body:has(.sp-menu.is-open) .header__logo {
 
 .hero--static .hero__catch {
     position: static;
-    margin: 0;
+    margin: 2rem 0 0;
     color: #3b4f45;
     /* clamp(最小値, 推奨値, 最大値)  */
     font-size: clamp(1rem, 1.6vw, 1.25rem);
@@ -442,7 +458,7 @@ body:has(.sp-menu.is-open) .header__logo {
 
 .hero--static .hero__lead {
     position: static;
-    margin: 14px 0 0;
+    margin: 1.25rem 0 2rem;
     color: #4a5a52;
     font-size: clamp(.5rem, 2.875vw, .8rem);
     line-height: 1.9;
@@ -516,14 +532,14 @@ body:has(.sp-menu.is-open) .header__logo {
     }
 
     .hero--static .hero__brand-title {
-        margin: 0;
+        margin: 1.5rem 0 0;
     }
 }
 
 /* 横幅1100px以上のPC */
 @media (min-width: 1100px) {
     .hero--static .hero__brand-title {
-        margin: 0;
+        margin: 1rem 0 0;
     }
 }
 
@@ -2498,7 +2514,7 @@ html.motion .deco.is-pop {
 
 @media (min-width: 431px) {
     .site {
-        border-inline: 1px solid var(--main);
+        border-inline: 1.5px solid var(--main);
     }
 }
 
