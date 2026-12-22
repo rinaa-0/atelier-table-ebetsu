@@ -1538,11 +1538,6 @@ body:has(.sp-menu.is-open) .header__logo {
     gap: 8px;
 }
 
-.area-card__highlight {
-    background-image: linear-gradient(transparent 85%, var(--accent-yellow, #F6D365) 85%);
-    padding: 0 2px;
-}
-
 .area-card__title::before {
     content: "注目エリア";
     font-size: 10px;
