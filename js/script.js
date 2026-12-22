@@ -359,6 +359,15 @@ if (marcheCards.length) {
     }
 }
 
+/* ---------- MARCHE：レポート写真の拡大 ---------- */
+if ('IntersectionObserver' in window && !prefersReduced) {
+    observeOnce(
+        document.querySelectorAll('.marche-report__photo-wrap'),
+        'is-inview',
+        { threshold: 0.3 }
+    );
+}
+
 /* ---------- スクロールのたびに、1フレームに1回だけ更新 ---------- */
 let ticking = false;
 

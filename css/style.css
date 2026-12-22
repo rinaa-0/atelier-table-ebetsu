@@ -1357,18 +1357,12 @@ body:has(.sp-menu.is-open) .header__logo {
     }
 
     40% {
-        transform: scale(1.06);
+        transform: scale(1.2);
     }
 
     100% {
         transform: scale(1);
     }
-}
-
-/* （任意）ホバー時も枠はみ出しなしで中の画像だけズーム */
-.marche-report__photo-wrap:hover .marche-report__photo {
-    transform: scale(1.05);
-    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {
