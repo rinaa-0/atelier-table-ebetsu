@@ -1,6 +1,27 @@
 @charset "UTF-8";
 @import url('https://fonts.googleapis.com/css2?family=Satisfy&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap');
 
+/* ====================================================
+   目次
+   1. 変数
+   2. ベース・リセット
+   3. 共通パーツ（ヘッダー・見出し・リンク）
+   4. FV
+   5. LIFE & ATELIER
+   6. STORY
+   7. MARCHE & FOOD
+   8. SOLUTION & COST（比較表・シミュレーター）
+   9. ROADMAP
+   10. CTA
+   11. フッター
+   12. サンクスページ
+   13. JS連動アニメーション・飾りイラスト（.deco）
+   14. タブレット・PC
+==================================================== */
+
+/* ====================================================
+   1. 変数
+==================================================== */
 :root {
     --base: #F8F4EF;
     --main: #5B8A72;
@@ -22,7 +43,7 @@
 }
 
 /* ====================================================
-   BASE & RESET
+   2. ベース・リセット
 ==================================================== */
 *,
 *::before,
@@ -105,7 +126,9 @@ button {
     overflow-x: clip;
 }
 
-/* 各セクションは .site の幅いっぱいに広げる */
+/* 各セクションは .site の幅いっぱいに広げる
+   ※ 詳細度が (0,1,1) と高いので、.life や .cta など「クラス1つ」だけの
+      padding 指定は、この指定に負けて効かない（上書きしたいときは .hero.hero--static のようにクラスを2つにする） */
 section:not(.footer-group) {
     width: 100%;
     padding: 40px var(--side-padding);
@@ -122,6 +145,10 @@ section:not(.footer-group) {
     white-space: nowrap;
 }
 
+/* ====================================================
+   3. 共通パーツ
+==================================================== */
+
 /* 黄色マーカー風アンダーライン共通クラス */
 .feature__mark,
 .underline-yellow {
@@ -130,7 +157,7 @@ section:not(.footer-group) {
     font-weight: 700;
 }
 
-/* ヘッダー（スマホ幅 393px に合わせて固定） */
+/* ---------- ヘッダー（スマホ幅 393px に合わせて固定） ---------- */
 .header {
     position: fixed;
     top: 0;
@@ -177,9 +204,7 @@ body:has(.sp-menu.is-open) .header__logo {
     pointer-events: none;
 }
 
-/* ====================================================
-   SECTION HEADER (共通見出し)
-==================================================== */
+/* ---------- セクション見出し（共通） ---------- */
 .section-head {
     text-align: center;
     margin-bottom: 32px;
@@ -209,8 +234,7 @@ body:has(.sp-menu.is-open) .header__logo {
     margin-bottom: 24px;
 }
 
-/* 矢印付きテキストリンク共通 */
-
+/* ---------- 矢印付きテキストリンク（共通） ---------- */
 .arrow-link {
     display: inline-flex;
     align-items: center;
@@ -244,392 +268,287 @@ body:has(.sp-menu.is-open) .header__logo {
 }
 
 /* ====================================================
-   HERO SECTION（窓の縮小→全画面拡大→ぼかし→コピー浮上→LIFE遷移）
+   4. FV（静止レイアウト・写真スライドショー）
 ==================================================== */
-.hero {
-    padding: 0;
-    text-align: center;
-    height: 460vh;
+.hero.hero--static {
+    height: auto;
+    min-height: 100svh;
+    padding: calc(var(--header-height) + 32px) clamp(18px, 5vw, 42px) 48px;
+    overflow: clip;
+    z-index: 1;
+}
+
+.hero--static .hero__sticky {
     position: relative;
-    z-index: 2;
-}
-
-.hero__sticky {
-    position: sticky;
-    top: 0;
-    /* height: 100vh; */
-
-    height: min(calc(100svh - var(--header-height)), 900px);
+    inset: auto;
     width: 100%;
-    padding: 24px var(--side-padding) 40px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    overflow: hidden;
-    /* 終盤（--exit）で次のLIFEセクションへ滑らかに繋がる */
-    opacity: calc(1 - var(--exit, 0) * 0.85);
-    translate: 0 calc(var(--exit, 0) * -24px);
-}
-
-.hero__decos .deco {
-    position: absolute;
-    left: var(--x);
-    top: var(--y);
-    width: var(--size);
-    transform: rotate(var(--rot));
-    z-index: 3;
-    pointer-events: none;
-    /* 窓が全画面に広がるタイミングで野菜イラストはふわっと退場 */
-    opacity: calc(1 - var(--g, 0) * 1.4);
-}
-
-.hero__floats {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    overflow: hidden;
-    z-index: 3;
-    /* メイン窓の手前（後ろに隠したいものだけ z-index: 1 にする） */
-}
-
-/* 外側：位置と「スクロール連動の外側への飛散（--f）」を担当 */
-.hero__float {
-    position: absolute;
-    width: var(--size, 96px);
-    height: var(--size, 96px);
-    opacity: calc(1 - var(--f, 0));
-    transform:
-        translate(calc(var(--tx, 0px) * var(--f, 0)),
-            calc(var(--ty, 0px) * var(--f, 0))) rotate(calc(var(--rot, 0deg) * (1 + var(--f, 0) * 0.6))) scale(calc(1 + var(--f, 0) * 0.16));
-    will-change: transform, opacity;
-}
-
-/* 内側：常時ほんの少しだけふわふわ浮く動きを担当 */
-.hero__float-inner {
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    border: 4px solid #FFFFFF;
-    overflow: hidden;
-    box-shadow: 0 8px 20px rgba(91, 138, 114, 0.16);
-    animation: hero-bob var(--float-dur, 5.5s) ease-in-out var(--float-delay, 0s) infinite;
-    will-change: transform;
-}
-
-.hero__float--1 .hero__float-inner {
-    border-radius: 52% 48% 46% 54% / 48% 54% 46% 52%;
-}
-
-.hero__float--4 .hero__float-inner {
-    border-radius: 47% 53% 52% 48% / 53% 47% 53% 47%;
-}
-
-.hero__float-inner img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+    height: auto;
+    min-height: 0;
+    margin-inline: auto;
+    padding: 0;
+    overflow: visible;
+    opacity: 1;
+    translate: none;
     display: block;
 }
 
-/* ほんの少しだけ上下左右にゆらゆら浮遊するキーフレーム */
-@keyframes hero-bob {
-
-    0%,
-    100% {
-        transform: translate3d(0, 0, 0) rotate(0deg);
-    }
-
-    33% {
-        transform: translate3d(2px, -6px, 0) rotate(1.5deg);
-    }
-
-    66% {
-        transform: translate3d(-2px, -3px, 0) rotate(-1deg);
-    }
+.hero__static-inner {
+    width: 100%;
+    max-width: 680px;
+    margin-inline: auto;
+    display: grid;
+    gap: clamp(24px, 5vw, 38px);
 }
 
-/* 視差・アニメーション軽減設定への配慮 */
-@media (prefers-reduced-motion: reduce) {
-    .hero__float-inner {
-        animation: none;
-    }
+/* ブランド名・タグライン */
+.hero--static .hero__brand {
+    position: static;
+    padding: 0;
+    gap: 8px;
+    opacity: 1;
+    transform: none;
+    text-align: center;
 }
 
-.hero__brand {
+.hero--static .hero__brand-sub {
+    font-family: var(--font-hand);
+    color: var(--accent-pink);
+    font-size: 14px;
+}
+
+.hero--static .hero__brand-title {
+    max-width: 100%;
+    font-size: clamp(.875rem, 4vw, 1.5rem);
+    line-height: 1.35;
+    letter-spacing: .1em;
+    overflow-wrap: anywhere;
+    margin: 2rem 0 0;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 600;
+}
+
+.hero--static .hero__brand-title span {
+    color: var(--main);
+    font-size: clamp(2rem, 8vw, 2.5rem);
+}
+
+.hero--static .hero__tagline {
+    margin: 1rem 0 0;
+    font-size: clamp(.75rem, 3vw, .9rem);
+}
+
+/* 写真ギャラリー（左に大きな写真、右に小さな写真2枚） */
+.hero-gallery {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    grid-template-areas:
+        "main one"
+        "main two";
+    gap: clamp(10px, 2.5vw, 16px);
+    align-items: stretch;
+    width: min(calc(100% - 32px), 520px);
+    margin-inline: auto;
+    justify-self: center;
+}
+
+.hero-gallery figure {
+    position: relative;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    background: #e8e3dc;
+    border: 5px solid #fff;
+    box-shadow: 0 8px 24px rgba(45, 74, 62, .10);
+}
+
+.hero-gallery__main {
+    grid-area: main;
+    aspect-ratio: 1 / 1.12;
+    border-radius: 46% 46% 8px 8px;
+}
+
+.hero-gallery__sub {
+    aspect-ratio: 1.5 / 1;
+    border-radius: 10px;
+}
+
+.hero-gallery__sub--one {
+    grid-area: one;
+}
+
+.hero-gallery__sub--two {
+    grid-area: two;
+}
+
+.hero-gallery__sub img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 写真を重ねて、フェードで切り替える（メイン・サブ共通） */
+.hero-gallery__main img,
+.hero-gallery [data-slideshow]>img {
     position: absolute;
-    top: clamp(22px, 4.2svh, 38px);
-    left: 0;
-    right: 0;
-    z-index: 5;
-    display: flex;
-    flex-direction: column;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity .8s ease;
+}
+
+.hero-gallery__main img.is-active,
+.hero-gallery [data-slideshow]>img.is-active {
+    opacity: 1;
+}
+
+.hero-gallery__caption {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 28px 12px 10px;
+    color: #fff;
+    font-size: .75rem;
+    text-align: left;
+    background: linear-gradient(transparent, rgba(0, 0, 0, .48));
+    pointer-events: none;
+}
+
+/* キャッチコピー・リード文・ボタン */
+.hero__message {
+    text-align: center;
+    max-width: 560px;
+    margin-inline: auto;
+}
+
+.hero__eyebrow {
+    margin-bottom: 8px;
+    color: var(--main);
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .16em;
+}
+
+.hero--static .hero__catch {
+    position: static;
+    margin: 0;
+    color: #3b4f45;
+    /* clamp(最小値, 推奨値, 最大値)  */
+    font-size: clamp(1rem, 1.6vw, 1.25rem);
+    line-height: 1.65;
+    opacity: 1;
+    translate: none;
+}
+
+.hero--static .hero__lead {
+    position: static;
+    margin: 14px 0 0;
+    color: #4a5a52;
+    font-size: clamp(.5rem, 2.875vw, .8rem);
+    line-height: 1.9;
+}
+
+.hero__next {
+    display: inline-flex;
     align-items: center;
     gap: 12px;
-    padding-inline: 20px;
-    text-align: center;
-    pointer-events: none;
-    opacity: calc(1 - var(--f, 0) * 1.4);
-    transform: translateY(calc(var(--f, 0) * -12px));
-    will-change: opacity, transform;
-}
-
-.hero__brand-sub {
-    font-family: var(--font-hand);
-    font-size: 0.875rem;
-    font-weight: 400;
-    color: var(--accent-pink);
-    letter-spacing: 0.04em;
-    line-height: 1.1;
-}
-
-.hero__brand-title {
-    margin: 0;
-    font-size: 1.4375rem;
+    margin-top: 20px;
+    padding: 10px 16px;
+    border: 1px solid var(--main);
+    border-radius: 999px;
+    color: var(--main);
+    font-size: .82rem;
     font-weight: 700;
-    letter-spacing: 0.14em;
-    color: var(--heading);
-    line-height: 1.38;
-    -webkit-text-stroke: 0;
-    text-shadow:
-        0 0 2px #fff,
-        0 0 4px #fff,
-        0 0 6px #fff,
-        0 0 8px #fff;
 }
 
-.hero__tagline {
-    margin: 8px auto 0;
-    font-size: clamp(11.5px, 3.2vw, 13px);
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    line-height: 1.5;
-    color: #3B4F45;
+.hero__next span {
+    font-size: 1.1rem;
 }
 
-/* アーチ型メインビジュアル：初期は少し下げてタイトルとの余白を確保 → 拡大時は画面中央50%へ */
-.hero__window {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 260px;
-    height: 336px;
-    margin: 0;
-    z-index: 1;
-    border-radius: calc((1 - var(--g, 0)) * 130px) calc((1 - var(--g, 0)) * 130px) 0 0;
-    border: calc((1 - var(--g, 0)) * 6px) solid #FFF;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, calc((1 - var(--g, 0)) * 0.06));
-    overflow: hidden;
-    transform: translate(-50%, -50%) scale(var(--win-scale, 1));
-    transform-origin: center center;
-    will-change: transform, border-radius, top;
-
-
-}
-
-.hero__photo {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 0;
-    border: none;
-    box-shadow: none;
-    /* --b（ぼかし進行度）に合わせて写真がぼやけ、少し明るさを抑える */
-    filter: blur(calc(var(--b, 0) * 8px)) brightness(calc(1 - var(--b, 0) * 0.12));
-    transform: scale(1.06);
-    /* blurの端が白く透けるのを防止 */
-    will-change: filter;
-}
-
-/* ぼやけた写真の上に優しく重なるベージュの半透明ベール（文字の可読性を確保） */
-.hero__window::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-color: rgba(248, 244, 239, calc(var(--b, 0) * 0.72));
-    pointer-events: none;
-}
-
-.hero__caption {
-    position: absolute;
-    bottom: 8px;
-    right: 12px;
-    font-size: 10px;
-    color: #FFF;
-    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
-    margin: 0;
-    opacity: calc(1 - var(--g, 0) * 2);
-}
-
-/* テキスト＆ボタンは広がる窓の上に浮かび上がる（z-index: 4） */
-.hero__catch,
-.hero__lead,
+/* 円形のスクロール案内 */
 .hero__scroll {
     position: relative;
-    z-index: 4;
-}
-
-.hero__catch {
-    font-size: 20px;
-    font-weight: 700;
-    /* color: var(--heading); */
-    color: #3B4F45;
-    line-height: 1.8;
-    letter-spacing: 0.04em;
-    margin: 96px auto 40px;
-    opacity: var(--b, 0);
-    translate: 0 calc((1 - var(--b, 0)) * 20px);
-}
-
-.hero__lead {
-    font-size: 13px;
-    line-height: 2.5;
-    /* color: var(--heading); */
-    color: #4A5A52;
-    font-weight: 500;
-    margin-bottom: 96px;
-}
-
-.hero__line {
-    display: block;
-    --line-p: clamp(0, (var(--l, 0) - var(--i, 0) * 0.16) / 0.42, 1);
-    opacity: var(--line-p);
-    translate: 0 calc((1 - var(--line-p)) * 14px);
-}
-
-.hero__mark {
-    background: linear-gradient(transparent 70%, var(--accent, #f4cf86) 70%);
-    color: inherit;
-    font-weight: 500;
-    padding: 0 2px;
-}
-
-/*「SCROLL DOWN • EXPLORE EBETSU •」：回転スタンプ風スクロールサイン */
-.hero__scroll {
-    position: relative !important;
-    display: inline-block !important;
-    width: 96px !important;
-    height: 96px !important;
-    min-width: 96px !important;
-    min-height: 96px !important;
-    margin-top: 0 !important;
-    margin-bottom: 36px !important;
-    padding-bottom: 16px !important;
-    box-sizing: content-box !important;
+    display: grid;
+    place-items: center;
+    width: 88px;
+    aspect-ratio: 1;
+    margin: 18px auto 0;
+    color: var(--main);
     text-decoration: none;
-    opacity: var(--c, 0);
-    translate: 0 calc((1 - var(--c, 0)) * 12px);
-    pointer-events: none;
 }
 
-.hero__scroll.is-active {
-    pointer-events: auto;
-}
-
-/* 外側の回転リング（背景の白塗り・影をなくして透過に） */
-.hero__scroll>svg,
 .hero__scroll-ring {
-    position: absolute !important;
-    inset: 0 !important;
-    width: 100% !important;
-    height: 100% !important;
-    max-width: none !important;
-    max-height: none !important;
-    background: transparent !important;
-    box-shadow: none !important;
-    animation: heroRingSpin 22s linear infinite;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    animation: hero-scroll-rotate 24s linear infinite;
 }
 
 .hero__scroll-text {
     fill: var(--heading);
-    font-size: 8.6px;
+    font-size: 6.5px;
     font-weight: 700;
-    letter-spacing: 0.04em;
-    opacity: 0.92;
+    letter-spacing: 1px;
 }
 
-/* 真ん中の矢印（サークルの中に余裕をもって収まるサイズ） */
-.hero__scroll>span,
-.hero__scroll-center {
-    position: absolute !important;
-    inset: 0 !important;
-    margin: auto !important;
-    z-index: 2;
-    width: 30px !important;
-    height: 30px !important;
-    background: transparent !important;
-    box-shadow: none !important;
-    color: var(--heading);
-    display: grid !important;
-    place-items: center;
-    font-size: 0;
+.hero__scroll-arrow {
+    font-size: 25px;
+    line-height: 1;
+    transition: transform .25s ease;
 }
 
-/* 繊細な縦線＋矢じり（CSSだけで描画） */
-.hero__scroll>span::before,
-.hero__scroll-center::before {
-    content: "";
-    width: 1.4px;
-    height: 22px;
-    background-color: var(--heading);
-    opacity: 0.88;
-    animation: heroArrowBob 2.2s ease-in-out infinite;
-}
-
-.hero__scroll>span::after,
-.hero__scroll-center::after {
-    content: "";
-    position: absolute;
-    bottom: 4px;
-    width: 7px;
-    height: 7px;
-    border-right: 1.4px solid var(--heading);
-    border-bottom: 1.4px solid var(--heading);
-    transform: rotate(45deg);
-    opacity: 0.85;
-    animation: heroArrowBob 2.2s ease-in-out infinite;
-}
-
-@keyframes heroRingSpin {
+@keyframes hero-scroll-rotate {
     to {
         transform: rotate(360deg);
     }
 }
 
-@keyframes heroArrowBob {
-
-    0%,
-    100% {
-        translate: 0 -2px;
+/* 高さが低いPC画面（ノートPCの拡大表示など） */
+@media (max-height: 650px) and (min-width: 700px) {
+    .hero.hero--static {
+        padding-top: calc(var(--header-height) + 16px);
+        padding-bottom: 28px;
     }
 
-    50% {
-        translate: 0 3px;
+    .hero__static-inner {
+        gap: 18px;
+    }
+
+    .hero--static .hero__brand-title {
+        margin: 0;
+    }
+}
+
+/* 横幅1100px以上のPC */
+@media (min-width: 1100px) {
+    .hero--static .hero__brand-title {
+        margin: 0;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
 
-    .hero__scroll>svg,
-    .hero__scroll-ring,
-    .hero__scroll>span::before,
-    .hero__scroll>span::after,
-    .hero__scroll-center::before,
-    .hero__scroll-center::after {
+    .hero-gallery__main img,
+    .hero-gallery [data-slideshow]>img {
+        transition: none;
+    }
+
+    .hero__scroll-ring {
         animation: none;
     }
 }
 
-/* LIFEセクションがFVの余韻を受けてシームレスに繋がる */
+/* ====================================================
+   5. LIFE & ATELIER
+==================================================== */
+/* FVの余韻を受けて、シームレスに繋がる
+   ※ position: relative は、上の section 共通指定で付いている */
 .life {
-    padding-top: 32px;
-    position: relative;
     z-index: 3;
 }
 
-/* ============================================================
-スライダーカード・前後ボタン（PC・スマホ両対応）
-============================================================ */
+/* ---------- 写真スライダー（スワイプ・矢印・バーで移動） ---------- */
 .life__slider {
     position: relative;
     margin-bottom: 40px;
@@ -682,7 +601,7 @@ body:has(.sp-menu.is-open) .header__logo {
     font-weight: 500;
 }
 
-/* 前へ・次へボタンを表示（カード左右の端に丸ボタンを配置） */
+/* 前へ・次へボタン（カード左右の端に丸ボタンを配置） */
 .slider__nav {
     display: block;
     pointer-events: none;
@@ -732,7 +651,7 @@ body:has(.sp-menu.is-open) .header__logo {
     right: -10px;
 }
 
-/* 矢印アイコン（CSSで繊細に描画） */
+/* 矢印アイコン（CSSで描画） */
 .slider__arrow::before {
     content: "";
     width: 8px;
@@ -787,7 +706,7 @@ body:has(.sp-menu.is-open) .header__logo {
     background-color: var(--main, #5B8A72);
 }
 
-/* 江別市の3つの特徴カード */
+/* ---------- 江別市の3つの特徴カード ---------- */
 .life__features {
     background-color: #FFF;
     border-radius: 20px;
@@ -856,7 +775,7 @@ body:has(.sp-menu.is-open) .header__logo {
 }
 
 /* ====================================================
-   STORY SECTION (先輩オーナーインタビュー)
+   6. STORY（先輩オーナーインタビュー）
 ==================================================== */
 .story__item {
     background-color: #FFF;
@@ -923,8 +842,6 @@ body:has(.sp-menu.is-open) .header__logo {
     right: 0;
 }
 
-
-
 .story__catch {
     font-weight: 700;
     color: var(--main);
@@ -939,7 +856,7 @@ body:has(.sp-menu.is-open) .header__logo {
 }
 
 /* ====================================================
-   MARCHE & FOOD SECTION
+   7. MARCHE & FOOD
 ==================================================== */
 .marche__description {
     font-size: 13px;
@@ -1061,9 +978,7 @@ body:has(.sp-menu.is-open) .header__logo {
     box-shadow: 0 3px 0 #E08AB4;
 }
 
-/* ====================================================
-   MARCHE-ITEM 写真アニメーション（キレとなめらかさの中間）
-==================================================== */
+/* ---------- 写真アニメーション（キレとなめらかさの中間） ---------- */
 .js .marche-item__photo-frame .marche-item__photo,
 .js .marche-item__gallery .marche-item__photo {
     opacity: 0;
@@ -1146,9 +1061,7 @@ body:has(.sp-menu.is-open) .header__logo {
     }
 }
 
-/* ====================================================
-   MARCHE-CARD 左右スライドイン演出（チケットデザイン維持）
-==================================================== */
+/* ---------- MARCHE-CARD：左右からスライドイン（チケットデザイン） ---------- */
 .marche-cards__head {
     text-align: center;
     margin-top: 40px;
@@ -1217,7 +1130,7 @@ body:has(.sp-menu.is-open) .header__logo {
     }
 }
 
-/* ---- チケット中身 ---- */
+/* チケット中身 */
 .marche-card__title {
     margin-bottom: 16px;
     color: var(--heading);
@@ -1274,9 +1187,7 @@ body:has(.sp-menu.is-open) .header__logo {
     margin-top: auto;
 }
 
-/* ====================================================
-   MARCHE-REPORT（ピンクの筆記体を最前面に）
-==================================================== */
+/* ---------- MARCHE-REPORT（ピンクの筆記体を最前面に） ---------- */
 .marche-report {
     margin-top: 56px;
     text-align: center;
@@ -1344,9 +1255,7 @@ body:has(.sp-menu.is-open) .header__logo {
     box-shadow: 2px 2px 0 var(--accent-yellow);
 }
 
-/* =========================================
-   写真：枠は固定、中の画像のみスクロールで一瞬拡大
-   ========================================= */
+/* 写真：枠は固定、中の画像のみスクロールで一瞬拡大 */
 .marche-report__photo-wrap {
     width: 210px;
     height: 250px;
@@ -1406,9 +1315,7 @@ body:has(.sp-menu.is-open) .header__logo {
     margin-bottom: 40px;
 }
 
-/* ====================================================
-   太字＋黄色マーカーライン装飾（スクロールで左から引かれる）
-==================================================== */
+/* ---------- 太字＋黄色マーカーライン（スクロールで左から引かれる） ---------- */
 .marker-line {
     font-weight: 700;
     color: var(--heading);
@@ -1430,9 +1337,7 @@ body:has(.sp-menu.is-open) .header__logo {
     transition-delay: 0.65s;
 }
 
-/* ====================================================
-   MARCHE__BRIDGE（縦破線矢印＆キャッチコピー強調アニメーション）
-==================================================== */
+/* ---------- MARCHE__BRIDGE（縦破線矢印＆キャッチコピー強調） ---------- */
 .marche__bridge {
     margin-top: 32px;
     padding: 20px 0 32px;
@@ -1508,9 +1413,7 @@ body:has(.sp-menu.is-open) .header__logo {
     transition-delay: 0.5s;
 }
 
-/* ====================================================
-   画面に入ったとき（.is-in）の発火アニメーション
-==================================================== */
+/* 画面に入ったとき（.is-in）の発火アニメーション */
 .marche__bridge.is-in .bridge-line--top,
 .marche__bridge.is-in .bridge-line--bottom {
     transform: scaleY(1);
@@ -1540,7 +1443,7 @@ body:has(.sp-menu.is-open) .header__logo {
 }
 
 /* ====================================================
-   SOLUTION & COST SECTION
+   8. SOLUTION & COST
 ==================================================== */
 .solution {
     text-align: center;
@@ -1559,16 +1462,6 @@ body:has(.sp-menu.is-open) .header__logo {
     border-radius: 16px;
     padding: 20px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
-}
-
-.area-card__title {
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--heading);
-    margin-bottom: 14px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
 }
 
 .area-card__title {
@@ -1624,7 +1517,7 @@ body:has(.sp-menu.is-open) .header__logo {
     line-height: 1.75;
 }
 
-/* 比較表 */
+/* ---------- 比較表 ---------- */
 .cost-table {
     position: relative;
     margin: 80px auto;
@@ -1682,7 +1575,6 @@ body:has(.sp-menu.is-open) .header__logo {
     border-bottom: 1px dashed #A3B8AD;
     line-height: 1.5;
     letter-spacing: 0.04em;
-
 }
 
 .cost-table__cell--ebetsu {
@@ -1703,9 +1595,7 @@ body:has(.sp-menu.is-open) .header__logo {
     font-weight: 700;
 }
 
-/* ====================================================
-   SIMULATOR (費用シミュレーター)
-==================================================== */
+/* ---------- 費用シミュレーター ---------- */
 .sim {
     background-color: #FFF;
     border: 1.5px solid var(--main);
@@ -1746,7 +1636,6 @@ body:has(.sp-menu.is-open) .header__logo {
 
 .sim__group {
     border: none;
-    padding: 0;
     margin: 0;
     display: flex;
     align-items: center;
@@ -1878,9 +1767,7 @@ body:has(.sp-menu.is-open) .header__logo {
     text-align: left;
 }
 
-/* ============================================================
-比較テーブル下の補助金リンク ＆ LIFE STYLE TIP カード
-============================================================ */
+/* ---------- 比較表の下：補助金リンク ＆ LIFE STYLE TIP カード ---------- */
 .solution-more {
     margin-top: 28px;
     margin-bottom: 34px;
@@ -1926,7 +1813,7 @@ body:has(.sp-menu.is-open) .header__logo {
 }
 
 /* ====================================================
-   ROADMAP SECTION
+   9. ROADMAP（カードが重なっていく）
 ==================================================== */
 .roadmap__list {
     --tab-h: 34px;
@@ -1952,17 +1839,6 @@ body:has(.sp-menu.is-open) .header__logo {
     grid-template-columns: none;
 }
 
-.roadmap__step:last-child {
-    margin-bottom: 0;
-}
-
-/* ★ 1枚ずつタブの高さ（34px）分だけ正確に下にズラして止める */
-/* .roadmap__step:nth-child(1) {
-    top: 72px;
-    z-index: 1;
-} */
-
-
 .roadmap__step:nth-child(2) {
     --n: 2;
 }
@@ -1975,6 +1851,7 @@ body:has(.sp-menu.is-open) .header__logo {
     --n: 4;
 }
 
+/* 最後のカードの下に、止まっていられる長さをつくる */
 .roadmap__step:last-child {
     margin-bottom: var(--hold);
 }
@@ -2086,9 +1963,8 @@ body:has(.sp-menu.is-open) .header__logo {
 }
 
 /* ====================================================
-   CTA SECTION
+   10. CTA
 ==================================================== */
-
 .button--yellow {
     display: inline-flex;
     align-items: center;
@@ -2110,9 +1986,8 @@ body:has(.sp-menu.is-open) .header__logo {
     box-shadow: 0 2px 0 rgba(77, 110, 93, 0.25);
 }
 
+/* ※ 上下の余白は、上の section 共通指定（40px）が効く */
 .cta {
-    padding-top: 24px;
-    padding-bottom: 72px;
     text-align: center;
 }
 
@@ -2177,10 +2052,9 @@ body:has(.sp-menu.is-open) .header__logo {
     flex-shrink: 0;
 }
 
-
-/* ============================================================
-   フッター
-   ============================================================ */
+/* ====================================================
+   11. フッター
+==================================================== */
 .footer {
     padding: 56px var(--side-padding) 32px;
     margin-top: 80px;
@@ -2344,9 +2218,9 @@ body:has(.sp-menu.is-open) .header__logo {
     opacity: 0.9;
 }
 
-/* ============================================================
-   サンクスページ（お問い合わせ送信完了画面）
-   ============================================================ */
+/* ====================================================
+   12. サンクスページ（お問い合わせ送信完了画面）
+==================================================== */
 .thanks-page {
     display: flex;
     flex-direction: column;
@@ -2502,8 +2376,11 @@ body:has(.sp-menu.is-open) .header__logo {
 }
 
 /* ====================================================
-   JS連動アニメーション用 ベースCSS（これがないとJSが動いても変化しない）
+   13. JS連動アニメーション・飾りイラスト
+   ※ JSが <html> に .js と .motion を付ける。
+     これらがないと、JSが動いても変化しない
 ==================================================== */
+
 /* 1. スクロールでふわっと現れる演出（.reveal -> .is-in） */
 html.motion .reveal {
     opacity: 0;
@@ -2530,19 +2407,7 @@ html.motion .roadmap__step.is-visible {
     transform: translateY(0);
 }
 
-/* 3. 飾りイラストのぴょこっと出現 */
-html.motion .deco {
-    opacity: 0;
-    transform: scale(0.7);
-    transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-html.motion .deco.is-pop {
-    opacity: 1;
-    transform: scale(1);
-}
-
-/* 4. LIFE特徴カードの出現 */
+/* 3. LIFE特徴カードの出現 */
 html.motion .feature {
     opacity: 0;
     transform: translateY(16px);
@@ -2554,9 +2419,7 @@ html.motion .feature.is-shown {
     transform: translateY(0);
 }
 
-/* ====================================================
-   DECO（背景の野菜イラスト配置＆控えめなホップ）
-==================================================== */
+/* ---------- 飾りのイラスト（.deco） ---------- */
 .deco {
     position: absolute;
     left: var(--x, 50%);
@@ -2568,18 +2431,19 @@ html.motion .feature.is-shown {
     z-index: 1;
 }
 
-/* JS有効時：ぴょこっと現れる */
-.js .deco {
+/* 動きあり：ぴょこっと現れる
+   ※ この指定の transform が、上の translate(-50%, -50%) rotate(...) を上書きしている
+     （動きありのとき、イラストは「中心合わせ」と「傾き」が効かない）。
+     これまでの見た目を変えないため、そのまま残している */
+html.motion .deco {
     opacity: 0;
-    transform: translate(-50%, -50%) rotate(var(--rot, 0deg)) scale(0.85);
-    transition:
-        opacity 0.5s ease var(--delay, 0s),
-        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s);
+    transform: scale(0.7);
+    transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.js .deco.is-pop {
+html.motion .deco.is-pop {
     opacity: 1;
-    transform: translate(-50%, -50%) rotate(var(--rot, 0deg)) scale(1);
+    transform: scale(1);
 }
 
 /* PC左パネル：セクションが変わるたびに、ふわっと浮いて戻る */
@@ -2589,11 +2453,9 @@ html.motion .feature.is-shown {
 
 /* 【ポイント】
    ・transform は触らず、個別の translate / rotate だけを動かす
-     （配置用の translate(-50%, -50%) と、ぶつからない）
    ・animation-timing-function は「その区間の動き方」。
      上りは ease-out（だんだん遅く）、下りは ease-in-out にして、
      頂点で止まってから、スッと戻る */
-
 @keyframes deco-hop {
     0% {
         translate: 0 0;
@@ -2614,36 +2476,33 @@ html.motion .feature.is-shown {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .js .deco {
-        opacity: 1;
-        transform: translate(-50%, -50%) rotate(var(--rot, 0deg)) scale(1);
-        transition: none;
-    }
-
     .js .deco.is-pop.is-hop {
         animation: none;
     }
 }
 
-/* 1099px以下はPC左右パネルを隠す */
+/* ====================================================
+   14. タブレット・PC
+   画面の幅
+     〜430px   ：スマホ（本編が画面いっぱい）
+     431px〜   ：本編に、左右の緑の細い線がつく
+     768〜1099px：左にロゴのパネル ＋ 右に本編（ハンバーガーメニューも表示）
+     1100px〜  ：左にロゴ ＋ 中央に本編 ＋ 右に目次（ハンバーガーは非表示）
+==================================================== */
+
+/* 1099px以下は PC の左右パネルを隠す */
 .pc-brand,
 .pc-index {
     display: none;
 }
 
-/* ============================================================
-   PC
-   ============================================================ */
 @media (min-width: 431px) {
     .site {
         border-inline: 1px solid var(--main);
     }
 }
 
-/* ============================================================
-   タブレット（768px 〜 1099px）：左ブランド ＋ 右メインの2カラム
-   ※ ハンバーガーメニューは 1099px までそのまま表示される
-   ============================================================ */
+/* ---------- タブレット（768px 〜 1099px）：左ブランド ＋ 右メインの2カラム ---------- */
 @media (min-width: 768px) and (max-width: 1099px) {
     body {
         display: grid;
@@ -2711,7 +2570,6 @@ html.motion .feature.is-shown {
         position: relative;
         width: clamp(120px, 18vw, 180px);
         aspect-ratio: 1;
-        /* background: var(--placeholder); */
     }
 
     .pc-brand__name {
@@ -2729,11 +2587,6 @@ html.motion .feature.is-shown {
         color: var(--text);
     }
 
-    /* 
-    .hero__brand {
-        display: none;
-    } */
-
     /* .site 側のフッターコピーライトは左パネルと重複するので隠す */
     .footer__copyright,
     .contact-footer {
@@ -2741,6 +2594,7 @@ html.motion .feature.is-shown {
     }
 }
 
+/* ---------- PC（1100px 以上）---------- */
 @media (min-width: 1100px) {
     :root {
         --header-height: 0px;
@@ -2782,7 +2636,7 @@ html.motion .feature.is-shown {
         grid-column: 3;
         --progress: 0;
         --pad: clamp(36px, 4.2vw, 61px);
-        --icon: clamp(64px, 10svh, 96px);
+        --icon: clamp(56px, 9vmin, 96px);
         display: flex;
         flex-direction: column;
         padding-top: 24svh;
@@ -2790,20 +2644,22 @@ html.motion .feature.is-shown {
         scrollbar-width: none;
     }
 
-    /* 左：ロゴ・サイト名・コピーライト */
+    /* ---- 左：ロゴ・サイト名・コピーライト ----
+       パネルの大きさは vmin（画面の短いほうの辺の1%）で決める。
+       幅と高さの、小さいほうに合わせて縮むので、どんな画面でも収まる */
     .pc-brand__inner {
         position: relative;
         display: grid;
         place-content: center;
         justify-items: center;
-        gap: clamp(24px, 5.5svh, 56px);
+        gap: clamp(24px, 5.5vmin, 56px);
         height: 100%;
         padding: 48px;
     }
 
     /* ロゴの後ろの丸：セクションごとに、うっすら色が変わる */
     .pc-brand__inner::before {
-        --spot-size: clamp(260px, 52svh, 520px);
+        --spot-size: clamp(260px, 50vmin, 520px);
         content: "";
         position: absolute;
         inset: 0;
@@ -2833,9 +2689,8 @@ html.motion .feature.is-shown {
 
     .pc-brand__logo {
         position: relative;
-        width: clamp(140px, 24svh, 250px);
+        width: clamp(140px, 24vmin, 250px);
         aspect-ratio: 1;
-        /* background: var(--placeholder); */
     }
 
     .pc-brand__logo img {
@@ -2846,7 +2701,7 @@ html.motion .feature.is-shown {
 
     .pc-brand__name {
         position: relative;
-        font-size: 1.75rem;
+        font-size: clamp(1.25rem, 2.8vmin, 1.75rem);
         font-weight: 500;
         line-height: 1.2;
         color: var(--text);
@@ -2860,7 +2715,7 @@ html.motion .feature.is-shown {
         color: var(--text);
     }
 
-    /* 右：スクロールの進み具合 */
+    /* ---- 右：スクロールの進み具合 ---- */
     .pc-index__progress {
         position: absolute;
         top: clamp(24px, 11.5svh, 117px);
@@ -2882,7 +2737,7 @@ html.motion .feature.is-shown {
         background: var(--main);
     }
 
-    /* 右：INDEX */
+    /* ---- 右：INDEX ---- */
     .pc-index__nav {
         margin: auto 19px auto var(--pad);
     }
@@ -2892,7 +2747,6 @@ html.motion .feature.is-shown {
         border-bottom: 2px dashed var(--accent-pink);
         color: var(--accent-pink);
         font-family: var(--font-hand);
-        /* font-size: 1.375rem; */
         font-weight: 400;
         letter-spacing: 0.2em;
         line-height: 1.4;
@@ -2907,14 +2761,14 @@ html.motion .feature.is-shown {
     .pc-index__list a {
         position: relative;
         display: block;
-        padding: clamp(8px, 2svh, 20px) 0 clamp(8px, 2svh, 20px) calc(var(--icon) * 0.7);
+        padding: clamp(8px, 1.6vmin, 20px) 0 clamp(8px, 1.6vmin, 20px) calc(var(--icon) * 0.7);
         color: var(--heading);
         text-decoration: none;
         opacity: 0.7;
         transition: opacity 0.2s;
     }
 
-    /* 現在地の野菜（項目ごとに変えるときは nth-child で background-image を上書き） */
+    /* 現在地の野菜（項目ごとに nth-child で background-image を変える） */
     .pc-index__list a::before {
         content: "";
         position: absolute;
@@ -2961,7 +2815,7 @@ html.motion .feature.is-shown {
     .pc-index__en {
         display: block;
         color: var(--main);
-        font-size: clamp(0.9375rem, min(1.4vw, 2.4svh), 1.25rem);
+        font-size: clamp(0.9375rem, 2vmin, 1.25rem);
         font-weight: 500;
         letter-spacing: 0.15em;
         line-height: 1.3;
@@ -2972,7 +2826,7 @@ html.motion .feature.is-shown {
         display: block;
         margin-top: 2px;
         color: var(--text);
-        font-size: clamp(0.6875rem, 1.6svh, 0.8125rem);
+        font-size: clamp(0.6875rem, 1.3vmin, 0.8125rem);
         line-height: 1.6;
     }
 
@@ -2996,44 +2850,6 @@ html.motion .feature.is-shown {
     }
 }
 
-
-@media (min-width: 1100px) {
-
-    /* ---- 左：ロゴ・サイト名 ---- */
-    .pc-brand__inner {
-        gap: clamp(24px, 5.5vmin, 56px);
-    }
-
-    .pc-brand__logo {
-        width: clamp(140px, 24vmin, 250px);
-    }
-
-    .pc-brand__name {
-        font-size: clamp(1.25rem, 2.8vmin, 1.75rem);
-    }
-
-    .pc-brand__inner::before {
-        --spot-size: clamp(260px, 50vmin, 520px);
-    }
-
-    /* ---- 右：目次 ---- */
-    .pc-index {
-        --icon: clamp(56px, 9vmin, 96px);
-    }
-
-    .pc-index__list a {
-        padding-block: clamp(8px, 1.6vmin, 20px);
-    }
-
-    .pc-index__en {
-        font-size: clamp(0.9375rem, 2vmin, 1.25rem);
-    }
-
-    .pc-index__ja {
-        font-size: clamp(0.6875rem, 1.3vmin, 0.8125rem);
-    }
-}
-
 /* 低い画面（ノートPCの拡大表示など）：パネルを少しだけ詰める */
 @media (min-width: 1100px) and (max-height: 700px) {
     .pc-index {
@@ -3050,130 +2866,5 @@ html.motion .feature.is-shown {
     :root {
         --site-width: 430px;
         --left-max: 700px;
-    }
-}
-
-/* ============================================================
-   FV RESPONSIVE ADJUSTMENTS
-   Base: 240vh / Desktop: capped sticky stage / Tablet & mobile: compact copy
-============================================================ */
-.hero {
-    height: 240vh;
-}
-
-.hero__window {
-    width: min(68vw, 280px);
-    height: min(88vw, 360px);
-    top: 53%;
-}
-
-.hero__catch {
-    position: absolute;
-    top: calc(50% - 160px);
-    left: var(--side-padding);
-    right: var(--side-padding);
-    margin: 0;
-    font-size: 1.125rem;
-    line-height: 2.125rem;
-}
-
-.hero__lead {
-    position: absolute;
-    top: calc(50% - 60px);
-    left: var(--side-padding);
-    right: var(--side-padding);
-    margin: 0;
-    line-height: 2.25rem;
-}
-
-.hero__scroll {
-    position: absolute !important;
-    top: auto !important;
-    right: auto !important;
-    bottom: 10svh !important;
-    left: 50%;
-    width: 96px !important;
-    height: 96px !important;
-    min-width: 96px !important;
-    min-height: 96px !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    box-sizing: border-box !important;
-    transform: translateX(-50%);
-}
-
-
-
-@media (min-width: 1100px) {
-    .hero__sticky {
-        height: min(760px, 100svh);
-    }
-
-    .hero__window {
-        width: 280px;
-        height: 360px;
-    }
-}
-
-@media (max-width: 360px) {
-    .hero__window {
-        width: 230px;
-        height: 300px;
-    }
-
-    .hero__catch {
-        font-size: 18px;
-    }
-
-    .hero__lead {
-        font-size: 12px;
-    }
-}
-
-@media (max-width: 1099px) {
-    .hero__sticky {
-        height: 100svh;
-    }
-
-    .hero__brand {
-        top: calc(var(--header-height) + 4px);
-    }
-
-    .hero__catch {
-        top: clamp(112px, 26svh, 170px);
-        font-size: clamp(17px, 4.8vw, 21px);
-        line-height: 1.55;
-    }
-
-    .hero__lead {
-        top: clamp(220px, 45svh, 310px);
-        font-size: 12px;
-        line-height: 1.8;
-    }
-
-    .hero__scroll {
-        bottom: 12px !important;
-        width: 72px !important;
-        height: 72px !important;
-        min-width: 72px !important;
-        min-height: 72px !important;
-    }
-}
-
-@media (max-width: 1099px) and (max-height: 600px) {
-    .hero__catch {
-        top: 90px;
-        font-size: 1rem;
-        line-height: 2rem;
-    }
-
-    .hero__lead {
-        top: 185px;
-        font-size: 0.75rem;
-        line-height: 1.875rem;
-    }
-
-    .hero__scroll {
-        bottom: 48px !important;
     }
 }

@@ -52,68 +52,58 @@ observeOnce(revealTargets, 'is-in', { threshold: 0.12, rootMargin: '0px 0px -8% 
 /* ------------------------------------------------------------
 1. FV：窓の一瞬縮小→全画面拡大→ぼかし→コピー浮上→LIFE遷移
 ------------------------------------------------------------ */
-const hero = document.querySelector('.hero');
-const heroSticky = document.querySelector('.hero__sticky');
-const heroWindow = document.querySelector('.hero__window');
-const heroScrollBtn = document.getElementById('heroScrollBtn');
+const heroPhotoGroups = [...document.querySelectorAll('.hero-gallery [data-slideshow]')];
+const heroReduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let heroPhotoIndex = 0;
 
-function updateHero() {
-    if (!hero || !heroSticky) return;
+// 写真枠ごとに、同じ番号の写真を表示して一組として切り替えます。
+heroPhotoGroups.forEach((group) => {
+    group.querySelectorAll('img').forEach((image, index) => {
+        const isActive = index === 0;
+        image.classList.toggle('is-active', isActive);
+        image.setAttribute('aria-hidden', String(!isActive));
+    });
+});
 
-    const total = hero.offsetHeight - heroSticky.offsetHeight;
-    if (total <= 0) return;
+// 5秒ごとに3つの枠を同時に切り替えます。
+// 「動きを減らす」設定の端末では、自動切り替えを止めます。
+if (heroPhotoGroups.length > 0 && !heroReduceMotion) {
+    window.setInterval(() => {
+        // 別のタブを見ている間は切り替えを進めません。
+        if (document.hidden) return;
 
-    const stickyTop = parseFloat(getComputedStyle(heroSticky).top) || 0;
-    const raw = clamp((stickyTop - hero.getBoundingClientRect().top) / total);
+        heroPhotoGroups.forEach((group) => {
+            const photos = [...group.querySelectorAll('img')];
+            if (photos.length < 2) return;
 
-    // 1. 最初のスクロールから窓を拡大する
-    const expandPhase = range(raw, 0, 0.14);
+            const currentIndex = heroPhotoIndex % photos.length;
+            const nextIndex = (currentIndex + 1) % photos.length;
+            photos[currentIndex].classList.remove('is-active');
+            photos[currentIndex].setAttribute('aria-hidden', 'true');
+            photos[nextIndex].classList.add('is-active');
+            photos[nextIndex].setAttribute('aria-hidden', 'false');
+        });
 
-    // 中央のサイト幅まで広がる倍率にする
-    const targetHeight = heroSticky.clientHeight * 1.12;
-
-    const coverScale = heroWindow
-        ? Math.max(
-            heroSticky.clientWidth / heroWindow.offsetWidth,
-            targetHeight / heroWindow.offsetHeight
-        )
-        : 1;
-
-    const winScale = 1 + expandPhase * (coverScale - 1);
-    // 2. ぼかし＆背景ベール（0.34〜0.52）
-    const blurPhase = ease(range(raw, 0.20, 0.42));
-
-    // 3. リード文4行（0.46〜0.74）＆CTAボタン（0.70〜0.84)
-    const leadPhase = range(raw, 0.30, 0.56);
-    const ctaProgress = ease(range(raw, 0.64, 0.76));
-
-    // 4. 終盤（0.86〜1.00）でLIFEセクションへ滑らかにバトンタッチ
-    const exitPhase = ease(range(raw, 0.89, 1.0));
-    hero.style.setProperty('--win-scale', winScale.toFixed(3));
-    hero.style.setProperty('--g', expandPhase.toFixed(3));
-    hero.style.setProperty('--b', blurPhase.toFixed(3));
-    hero.style.setProperty('--l', leadPhase.toFixed(3));
-    hero.style.setProperty('--c', ctaProgress.toFixed(3));
-    hero.style.setProperty('--exit', exitPhase.toFixed(3));
-
-    if (heroScrollBtn) {
-        heroScrollBtn.classList.toggle('is-active', ctaProgress > 0.4);
-    }
-
-    const floatPhase = ease(range(raw, 0.05, 0.36));
-    hero.style.setProperty('--f', floatPhase.toFixed(3));
+        heroPhotoIndex += 1;
+    }, 5000);
 }
 
-// 「江別、のぞいてみる」タップで LIFE セクションへスムーズスクロール
-if (heroScrollBtn) {
-    heroScrollBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        const lifeSection = document.getElementById('life');
-        if (lifeSection) {
-            const headerH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-height')) || 56;
-            const targetY = lifeSection.getBoundingClientRect().top + window.scrollY - headerH + 8;
-            window.scrollTo({ top: targetY, behavior: 'smooth' });
-        }
+// 「江別の暮らしを見る」を押すと、LIFEセクションへ移動します。
+const heroNext = document.querySelector('.hero__next');
+if (heroNext) {
+    heroNext.addEventListener('click', (event) => {
+        const life = document.getElementById('life');
+        if (!life) return;
+
+        event.preventDefault();
+        const headerHeight = parseFloat(
+            getComputedStyle(document.documentElement).getPropertyValue('--header-height')
+        ) || 56;
+        const targetY = life.getBoundingClientRect().top + window.scrollY - headerHeight + 8;
+        window.scrollTo({
+            top: targetY,
+            behavior: heroReduceMotion ? 'auto' : 'smooth'
+        });
     });
 }
 
@@ -374,7 +364,7 @@ function onScroll() {
     if (ticking) return;
     ticking = true;
     requestAnimationFrame(() => {
-        updateHero();
+        // updateHero();
         checkFeatures();
         updateIndex();
         ticking = false;

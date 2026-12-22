@@ -83,78 +83,58 @@
             <!-- ====================================================
            HERO（FV）
       ===================================================== -->
-            <section class="hero" id="top">
+            <section class="hero hero--static" id="top">
                 <div class="hero__sticky">
-                    <div class="hero__floats" aria-hidden="true">
-                        <!-- 1. 左上（タイトルと被らない高さへ下げて小ぶりに） -->
-                        <div class="hero__float hero__float--1"
-                            style="top: 23%; left: 3%; --size: 92px; --tx: -130px; --ty: -110px; --rot: -8deg; --float-dur: 5.2s; --float-delay: 0s;">
-                            <div class="hero__float-inner">
-                                <img src="image/ebri.webp" alt="">
-                            </div>
+                    <div class="hero__static-inner">
+                        <header class="hero__brand">
+                            <!-- <span class="hero__brand-sub">Hokkaido, Ebetsu — Next to Sapporo</span> -->
+                            <h1 class="hero__brand-title">ATELIER &amp; TABLE<br><span>EBETSU</span></h1>
+                            <p class="hero__tagline">背伸びせず、自分の店と暮らしを始める江別移住。</p>
+                        </header>
+
+
+                        <div class="hero-gallery" role="group" aria-label="江別で出会える風景と暮らし">
+                            <figure class="hero-gallery__main" data-slideshow>
+                                <img class="is-active" src="image/hero.jpg" alt="カフェで食事を楽しむ様子">
+                                <img src="image/culture.jpg" alt="クラフトマルシェの様子" aria-hidden="true">
+                                <!-- <figcaption class="hero-gallery__caption">暮らしのそばに、つくる楽しみ。</figcaption> -->
+                            </figure>
+
+                            <figure class="hero-gallery__sub hero-gallery__sub--one" data-slideshow>
+                                <img class="is-active" src="image/miharaoohashi01.jpg" alt="江別市の美原大橋">
+                                <img src="image/nanakamado.jpg" alt="ナナカマドの赤い実" aria-hidden="true">
+                            </figure>
+
+                            <figure class="hero-gallery__sub hero-gallery__sub--two" data-slideshow>
+                                <img class="is-active" src="image/shinrinkoen08.jpg" alt="野幌森林公園の森">
+                                <img src="image/kyuumachimura01.jpg" alt="江別の旧町村農場" aria-hidden="true">
+                            </figure>
                         </div>
 
-                        <!-- 2. 右上（アーチ窓の右肩に添える位置へ） -->
-                        <div class="hero__float hero__float--2"
-                            style="top: 28%; right: 3%; --size: 84px; --tx: 130px; --ty: -95px; --rot: 7deg; --float-dur: 6.0s; --float-delay: -1.6s;">
-                            <div class="hero__float-inner">
-                                <img src="image/nanakamado.webp" alt="">
-                            </div>
-                        </div>
-
-                        <!-- 3. 左下（118pxに整えて下の余白を確保） -->
-                        <div class="hero__float hero__float--3"
-                            style="bottom: 7%; left: 4%; --size: 118px; --tx: -120px; --ty: 120px; --rot: 5deg; --float-dur: 5.8s; --float-delay: -2.8s;">
-                            <div class="hero__float-inner">
-                                <img src="image/salad.webp" alt="">
-                            </div>
+                        <div class="hero__message">
+                            <!-- <p class="hero__eyebrow">MAKE A LIFE, MAKE A PLACE</p> -->
+                            <h2 class="hero__catch">つくる、暮らす、店を持つ。<br>札幌の隣で、夢を現実サイズに。</h2>
+                            <p class="hero__lead">
+                                札幌では遠かった「アトリエ兼カフェ」の夢。<br>
+                                江別での暮らしと、街の人たちとの出会いから、<br class="hero__desktop-break">
+                                小さく始めるヒントを見つけてみませんか。
+                            </p>
+                            <a href="#life" class="hero__scroll" aria-label="下へスクロールして江別の暮らしを見る">
+                                <svg class="hero__scroll-ring" viewBox="0 0 100 100" aria-hidden="true">
+                                    <defs>
+                                        <path id="hero-scroll-circle"
+                                            d="M 50,50 m 0,-42 a 42,42 0 1,1 0,84 a 42,42 0 1,1 0,-84" />
+                                    </defs>
+                                    <text class="hero__scroll-text">
+                                        <textPath href="#hero-scroll-circle" textLength="250" lengthAdjust="spacing">
+                                            EXPLORE EBETSU • SCROLL DOWN •
+                                        </textPath>
+                                    </text>
+                                </svg>
+                                <span class="hero__scroll-arrow" aria-hidden="true">↓</span>
+                            </a>
                         </div>
                     </div>
-
-                    <div class="hero__brand">
-                        <span class="hero__brand-sub">Hokkaido, Ebetsu — Next to Sapporo</span>
-                        <h1 class="hero__brand-title">ATELIER &amp; TABLE EBETSU</h1>
-                        <!-- <p class="hero__tagline">背伸びせず、自分の店と暮らしを始める江別移住。</p> -->
-                    </div>
-
-                    <figure class="hero__window">
-                        <img class="hero__photo" src="image/hero.jpg" alt="ふたりのマルシェに並ぶ、色彩豊かな野菜">
-                        <!-- <figcaption class="hero__caption">江別市・ふたりのマルシェ</figcaption> -->
-                    </figure>
-
-                    <h1 class="hero__catch">
-                        つくる、暮らす、店を持つ。<br>
-                        札幌の隣で、夢を現実サイズに。
-                    </h1>
-
-                    <p class="hero__lead">
-                        <span class="hero__line" style="--i:0">札幌では遠かった<mark
-                                class="hero__mark">「アトリエ兼カフェ」</mark>の夢。</span>
-                        <span class="hero__line" style="--i:1"><mark
-                                class="hero__mark">月3万円台</mark>の物件と、旬の地元野菜と一緒に。</span>
-                        <span class="hero__line" style="--i:2">江別なら、もっと軽やかに始められます。</span>
-                        <span class="hero__line" style="--i:3">先輩の暮らしから開業まで、街のリアルを綴りました。</span>
-                    </p>
-
-                    <a href="#life" class="hero__scroll" aria-label="江別、のぞいてみる">
-                        <svg class="hero__scroll-ring" viewBox="0 0 110 110" width="116" height="116"
-                            aria-hidden="true">
-                            <defs>
-                                <!-- 半径を42→47に広げて外周いっぱいに大きく配置 -->
-                                <path id="heroScrollCircle"
-                                    d="M 55, 55 m 0, -47 a 47,47 0 1,1 0,94 a 47,47 0 1,1 0,-94" />
-                            </defs>
-                            <text class="hero__scroll-text">
-                                <textPath href="#heroScrollCircle" startOffset="0%" textLength="286"
-                                    lengthAdjust="spacing">
-                                    SCROLL DOWN • EXPLORE EBETSU •
-                                </textPath>
-                            </text>
-                        </svg>
-                        <span class="hero__scroll-center" aria-hidden="true">
-                            <span class="hero__scroll-arrow">↓</span>
-                        </span>
-                    </a>
                 </div>
             </section>
 
@@ -362,7 +342,7 @@
 
                     <!-- 枠はそのまま固定し、中の写真だけ動かす -->
                     <div class="marche-item__photo-frame">
-                        <img class="marche-item__photo" src="image/culture.jpg" alt="街全体に根付く、食とクラフトのカルチャー">
+                        <img class="marche-item__photo" src="image/yakimonoichi03.jpg" alt="街全体に根付く、食とクラフトのカルチャー">
                     </div>
 
                     <p class="marche-item__text">
@@ -770,7 +750,7 @@
             </a>
 
             <!-- コピーライト -->
-            <small class="footer__copyright">© 2026  / Ebetsu City Promotion. All Rights Reserved.</small>
+            <small class="footer__copyright">© 2026 / Ebetsu City Promotion. All Rights Reserved.</small>
         </footer>
     </div>
 
