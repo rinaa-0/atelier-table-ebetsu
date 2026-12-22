@@ -2612,7 +2612,7 @@ html.motion .deco.is-pop {
         padding: 32px;
     }
 
-    .pc-brand__inner::before {
+    /* .pc-brand__inner::before {
         --spot-size: clamp(220px, 36vw, 340px);
         content: "";
         position: absolute;
@@ -2623,7 +2623,7 @@ html.motion .deco.is-pop {
         border-radius: 50%;
         background: var(--spot, rgba(244, 207, 134, 0.28));
         transition: background 0.8s ease;
-    }
+    } */
 
     .pc-brand__logo {
         position: relative;
@@ -2717,7 +2717,7 @@ html.motion .deco.is-pop {
     }
 
     /* ロゴの後ろの丸：セクションごとに、うっすら色が変わる */
-    .pc-brand__inner::before {
+    /* .pc-brand__inner::before {
         --spot-size: clamp(260px, 50vmin, 520px);
         content: "";
         position: absolute;
@@ -2744,7 +2744,7 @@ html.motion .deco.is-pop {
 
     body[data-section="roadmap"] {
         --spot: rgba(77, 110, 93, 0.14);
-    }
+    } */
 
     .pc-brand__logo {
         position: relative;
