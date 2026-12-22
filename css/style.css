@@ -555,6 +555,60 @@ body:has(.sp-menu.is-open) .header__logo {
     }
 }
 
+@keyframes hero-appear {
+    from {
+        opacity: 0;
+        translate: 0 18px;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+    .hero--static .hero__brand,
+    .hero--static .hero-gallery__main,
+    .hero--static .hero-gallery__sub--one,
+    .hero--static .hero-gallery__sub--two,
+    .hero--static .hero__scroll {
+        animation: hero-appear 1.5s cubic-bezier(.22, 1, .36, 1) both;
+    }
+
+    .hero--static .hero__brand {
+        animation-delay: .1s;
+    }
+
+    .hero--static .hero-gallery__main {
+        animation-delay: .5s;
+    }
+
+    .hero--static .hero-gallery__sub--one {
+        animation-delay: .85s;
+    }
+
+    .hero--static .hero-gallery__sub--two {
+        animation-delay: 1.2s;
+    }
+
+    .hero--static .hero__scroll {
+        animation-delay: 1.6s;
+    }
+
+    .hero--static .hero__catch {
+        transition:
+            opacity 1.4s ease,
+            translate 1.4s cubic-bezier(.22, 1, .36, 1);
+    }
+
+    .hero--static .hero__catch.is-waiting {
+        opacity: 0;
+        translate: 0 20px;
+    }
+}
+
 /* ====================================================
    5. LIFE & ATELIER
 ==================================================== */

@@ -33,6 +33,8 @@ observeOnce(document.querySelectorAll('.deco'), 'is-pop', { threshold: 0.2 });
 /* ---------- 各セクション：スクロールで、ふわっと現れる ---------- */
 const revealTargets = document.querySelectorAll([
     '.section-head',
+    '.hero__catch',
+    '.hero__lead',
     '.life__slider',
     '.life__features',
     '.story__item',
@@ -48,7 +50,7 @@ const revealTargets = document.querySelectorAll([
 ].join(','));
 
 revealTargets.forEach((el) => el.classList.add('reveal'));
-observeOnce(revealTargets, 'is-in', { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+observeOnce(revealTargets, 'is-in', { threshold: 0.15, rootMargin: '0px 0px -20% 0px' });
 /* ------------------------------------------------------------
 1. FV：窓の一瞬縮小→全画面拡大→ぼかし→コピー浮上→LIFE遷移
 ------------------------------------------------------------ */
