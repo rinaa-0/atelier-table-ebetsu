@@ -2652,7 +2652,8 @@ html.motion .deco.is-pop {
 
     /* .site 側のフッターコピーライトは左パネルと重複するので隠す */
     .footer__copyright,
-    .contact-footer {
+    .contact-footer,
+    .thanks-footer {
         display: none;
     }
 }
@@ -2664,7 +2665,9 @@ html.motion .deco.is-pop {
     }
 
     .header,
-    .footer__copyright {
+    .footer__copyright,
+    .contact-footer,
+    .thanks-footer {
         display: none;
     }
 
