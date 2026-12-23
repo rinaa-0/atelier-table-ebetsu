@@ -153,7 +153,7 @@ form.addEventListener('submit', (event) => {
 });
 
 function showDone() {
-    window.location.href = '../thanks.html';
+    window.location.href = 'thanks.html';
 }
 /* ------------------------------------------------------------
    PC左パネル装飾：サブページ用のさりげない連動
