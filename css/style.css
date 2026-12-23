@@ -2850,7 +2850,7 @@ html.motion .deco.is-pop {
     }
 
     .pc-index__list li:nth-child(3) a::before {
-        background-image: url("../image/cabbage.png");
+        background-image: url("../image/tomato.png");
     }
 
     .pc-index__list li:nth-child(4) a::before {
