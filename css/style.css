@@ -2075,7 +2075,7 @@ body:has(.sp-menu.is-open) .header__logo {
     margin-bottom: 18px;
 }
 
-/* 深緑のピル型CTAボタン */
+/* 深緑のCTAボタン */
 .button--green {
     display: inline-flex;
     align-items: center;
@@ -2091,29 +2091,56 @@ body:has(.sp-menu.is-open) .header__logo {
     padding: 15px 20px 15px 28px;
     border-radius: 999px;
     box-shadow: 0 4px 0 #3E5D4C;
-    transition: transform 0.15s, box-shadow 0.15s;
+    transition:
+        background-color 0.35s ease,
+        transform 0.15s ease,
+        box-shadow 0.15s ease;
 }
 
-.button--green:active {
-    transform: translateY(2px);
-    box-shadow: 0 2px 0 #3E5D4C;
-}
-
-/* 右側の白枠丸矢印アイコン */
-.button__arrow {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+/* 丸矢印 */
+.button--green .button__arrow {
     width: 24px;
     height: 24px;
-    border: 1.5px solid #FFFFFF;
-    border-radius: 50%;
-    font-size: 16px;
-    font-weight: 700;
-    line-height: 1;
-    padding-left: 1px;
-    flex-shrink: 0;
+    color: #FFFFFF;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition:
+        color 0.35s ease,
+        transform 0.4s cubic-bezier(.22, 1, .36, 1);
 }
+
+/* ホバー時 */
+@media (hover: hover) {
+    .button--green:hover {
+        background-color: var(--accent-pink);
+    }
+}
+
+/* 丸矢印の拡大 */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .button--green:hover .button__arrow {
+        transform: scale(1.2);
+    }
+}
+
+/* クリック時 */
+.button--green:active {
+    transform: translateY(4px);
+    box-shadow: 0 4px 0 #3E5D4C;
+}
+
+/* 動きを減らす設定 */
+@media (prefers-reduced-motion: reduce) {
+
+    .button--green,
+    .button--green .button__arrow {
+        transition: none;
+    }
+}
+
 
 /* ====================================================
    11. フッター
