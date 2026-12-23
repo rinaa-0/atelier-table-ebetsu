@@ -2846,7 +2846,7 @@ html.motion .deco.is-pop {
     }
 
     .pc-index__list li:nth-child(2) a::before {
-        background-image: url("../image/pumpkin.png");
+        background-image: url("../image/pumpkin_cut.png");
     }
 
     .pc-index__list li:nth-child(3) a::before {
@@ -2862,7 +2862,7 @@ html.motion .deco.is-pop {
     }
 
     .pc-index__list li:nth-child(6) a::before {
-        background-image: url("../image/carrot.png");
+        background-image: url("../image/eggplant.png");
     }
 
     .pc-index__list a:hover,
