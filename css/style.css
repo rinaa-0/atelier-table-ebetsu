@@ -310,30 +310,21 @@ body:has(.sp-menu.is-open) .header__logo {
     text-align: center;
 }
 
-.hero--static .hero__brand-sub {
+/* .hero--static .hero__brand-sub {
     font-family: var(--font-hand);
     color: var(--accent-pink);
     font-size: 14px;
-}
+} */
 
 .hero--static .hero__brand-title {
     max-width: 100%;
-    font-size: clamp(.875rem, 4vw, 1.5rem);
-    line-height: 1.35;
-    letter-spacing: .1em;
-    overflow-wrap: anywhere;
-    margin: 2rem 0 0;
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-weight: 600;
-}
-
-.hero--static .hero__brand-title span {
-    color: var(--main);
-    font-size: clamp(2rem, 8vw, 2.5rem);
+    margin: 0;
+    width: 300px;
+    height: auto;
 }
 
 .hero--static .hero__tagline {
-    margin: 1.5rem 0;
+    margin: 1rem 0;
     font-size: clamp(.75rem, 2.8vw, .8rem);
 }
 
@@ -2658,16 +2649,15 @@ html.motion .deco.is-pop {
 
     .pc-brand__logo {
         position: relative;
-        width: clamp(120px, 18vw, 180px);
-        aspect-ratio: 1;
+        width: clamp(180px, 60vw, 240px);
     }
 
-    .pc-brand__name {
+    /* .pc-brand__name {
         position: relative;
         font-size: 1.375rem;
         font-weight: 500;
         color: var(--text);
-    }
+    } */
 
     .pc-brand__copyright {
         position: absolute;
@@ -2782,23 +2772,22 @@ html.motion .deco.is-pop {
 
     .pc-brand__logo {
         position: relative;
-        width: clamp(140px, 24vmin, 250px);
-        aspect-ratio: 1;
+        width: clamp(280px, 30vmin, 360px);
     }
 
     .pc-brand__logo img {
         width: 100%;
-        height: 100%;
+        height: auto;
         object-fit: cover;
     }
 
-    .pc-brand__name {
+    /* .pc-brand__name {
         position: relative;
         font-size: clamp(1.25rem, 2.8vmin, 1.75rem);
         font-weight: 500;
         line-height: 1.2;
         color: var(--text);
-    }
+    } */
 
     .pc-brand__copyright {
         position: absolute;
