@@ -2778,7 +2778,7 @@ html.motion .deco.is-pop {
     .pc-brand__logo img {
         width: 100%;
         height: auto;
-        object-fit: cover;
+        /* object-fit: cover; */
     }
 
     /* .pc-brand__name {
