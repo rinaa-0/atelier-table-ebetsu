@@ -2393,30 +2393,64 @@ body:has(.sp-menu.is-open) .header__logo {
     animation: thanks-fade-up 0.6s ease 0.35s both;
 }
 
-/* 「TOPに戻る」ピル型イエローボタン */
+/* TOPへ戻るボタン */
 .thanks__button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 100%;
-    max-width: 280px;
-    min-height: 54px;
-    margin-top: 48px;
-    padding: 0 24px;
+    gap: 10px;
+    padding: 12px 26px;
+    border: 1.2px solid var(--main, #5B8A72);
     border-radius: 999px;
-    background-color: var(--accent-yellow);
-    color: var(--heading);
-    font-size: 0.9375rem;
+    background-color: #FFFFFF;
+    color: var(--heading, #3D5247);
+    font-size: 0.875rem;
     font-weight: 700;
-    letter-spacing: 0.04em;
     text-decoration: none;
-    transition: transform 0.2s ease, opacity 0.2s ease;
-    animation: thanks-fade-up 0.6s ease 0.45s both;
+    box-shadow: 0 3px 0 rgba(91, 138, 114, 0.25);
+    transition:
+        transform 0.15s ease,
+        box-shadow 0.15s ease;
 }
 
+/* 丸矢印 */
+.thanks__button-icon {
+    display: block;
+    width: 22px;
+    height: 22px;
+    transition: transform 0.4s cubic-bezier(.22, 1, .36, 1);
+}
+
+/* ホバー時 */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .thanks__button:hover .thanks__button-icon {
+        transform: scale(1.2);
+    }
+}
+
+/* クリック時 */
 .thanks__button:active {
-    transform: scale(0.97);
-    opacity: 0.85;
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 rgba(91, 138, 114, 0.25);
+}
+
+/* キーボード操作時 */
+.thanks__button:focus-visible {
+    outline: 2px solid var(--main, #5B8A72);
+    outline-offset: 4px;
+}
+
+/* 動きを減らす設定 */
+@media (prefers-reduced-motion: reduce) {
+
+    .thanks__button,
+    .thanks__button-icon {
+        transition: none;
+    }
+
+    .thanks__button:active {
+        transform: none;
+    }
 }
 
 /* 下部コピーライト */
