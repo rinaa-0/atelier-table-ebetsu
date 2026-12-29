@@ -2030,25 +2030,62 @@ body:has(.sp-menu.is-open) .header__logo {
 /* ====================================================
    10. CTA
 ==================================================== */
+/* 黄色の送信ボタン */
 .button--yellow {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     width: 100%;
     max-width: 320px;
-    background-color: var(--accent-yellow);
-    color: var(--heading);
+    padding: 18px 24px;
+    border: none;
+    border-radius: 999px;
+    background-color: var(--accent-yellow, #F3D37D);
+    color: var(--heading, #3D5247);
     font-size: 15px;
     font-weight: 700;
-    padding: 18px 24px;
-    border-radius: 999px;
-    box-shadow: 0 4px 0 rgba(77, 110, 93, 0.25);
-    transition: transform 0.15s, box-shadow 0.15s;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #C6A14D;
+    transition:
+        background-color 0.3s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
 }
 
+/* ホバーで浮き上がる */
+@media (hover: hover) {
+    .button--yellow:hover {
+        background-color: var(--main);
+        /* transform: translateY(-3px); */
+        box-shadow: 0 4px 0 #3E5D4C;
+        color: #fff;
+    }
+}
+
+/* 押したとき */
 .button--yellow:active {
-    transform: translateY(2px);
-    box-shadow: 0 2px 0 rgba(77, 110, 93, 0.25);
+    background-color:var(--main);
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #3E5D4C;
+}
+
+/* キーボード操作時 */
+.button--yellow:focus-visible {
+    outline: 2px solid var(--main, #5B8A72);
+    outline-offset: 4px;
+}
+
+/* 動きを減らす設定 */
+@media (prefers-reduced-motion: reduce) {
+    .button--yellow {
+        transition: none;
+    }
+
+    .button--yellow:hover,
+    .button--yellow:active {
+        transform: none;
+    }
 }
 
 /* ※ 上下の余白は、上の section 共通指定（40px）が効く */
