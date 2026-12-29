@@ -1568,12 +1568,12 @@ body:has(.sp-menu.is-open) .header__logo {
     flex-direction: row-reverse;
 }
 
-.area-card__photo {
+.area-card__photo img {
     flex-shrink: 0;
-    width: 145px;
-    height: 92px;
+    width: 240px;
+    height: auto;
     border-radius: 12px;
-    background-color: var(--placeholder);
+    /* background-color: var(--placeholder); */
     object-fit: cover;
 }
 
