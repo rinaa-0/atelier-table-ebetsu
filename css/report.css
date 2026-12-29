@@ -143,7 +143,7 @@ bottom: 6px;
 writing-mode: vertical-rl;
 font-family: var(--font-hand, "Caveat", cursive);
 font-size: 1.125rem;
-font-weight: 700;
+font-weight: 400;
 letter-spacing: 0.06em;
 color: var(--accent-pink, #CC2077);
 }
@@ -437,7 +437,7 @@ margin-bottom: 18px;
 display: block;
 font-family: var(--font-hand, "Caveat", cursive);
 font-size: 1.625rem;
-font-weight: 700;
+font-weight: 400;
 color: var(--accent-pink, #CC2077);
 line-height: 1.05;
 margin-bottom: 2px;
