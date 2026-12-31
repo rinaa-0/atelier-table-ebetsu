@@ -1664,13 +1664,14 @@ body:has(.sp-menu.is-open) .header__logo {
 }
 
 /* ---------- 費用シミュレーター ---------- */
+
 .sim {
+    position: relative;
+    padding: 28px 20px;
+    margin-bottom: 24px;
     background-color: #FFF;
     border: 1.5px solid var(--main);
     border-radius: 20px;
-    padding: 28px 20px;
-    margin-bottom: 24px;
-    position: relative;
     text-align: center;
 }
 
@@ -1679,7 +1680,8 @@ body:has(.sp-menu.is-open) .header__logo {
     left: var(--x);
     top: var(--y);
     width: var(--size);
-    transform: rotate(var(--rot));
+    transform: translate(-50%, -50%) rotate(var(--rot));
+    pointer-events: none;
 }
 
 .sim__title {
@@ -1691,55 +1693,67 @@ body:has(.sp-menu.is-open) .header__logo {
 }
 
 .sim__lead {
-    font-size: 12px;
+    font-size: 13px;
+    line-height: 1.8;
     margin-bottom: 20px;
 }
 
+/* 選択ボタン */
+
 .sim__controls {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    margin-bottom: 24px;
+    display: grid;
+    gap: 12px;
+    margin-bottom: 26px;
 }
 
 .sim__group {
+    min-width: 0;
     border: none;
-    margin: 0;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+    margin: 1rem 0;
+    padding: 10px 12px 12px;
     background-color: var(--base);
-    padding: 6px 10px;
     border-radius: 12px;
+    text-align: left;
 }
 
 .sim__legend {
+    padding: 0 4px;
     font-size: 12px;
     font-weight: 700;
     color: var(--heading);
-    float: left;
-    padding-left: 6px;
 }
 
 .sim__options {
     display: flex;
-    gap: 6px;
+    gap: 8px;
+}
+
+.sim__option {
+    position: relative;
+    flex: 1;
+    cursor: pointer;
 }
 
 .sim__option input {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
 }
 
 .sim__option span {
-    display: inline-block;
-    padding: 6px 14px;
-    font-size: 12px;
-    font-weight: 700;
+    display: block;
+    padding: 8px;
     border-radius: 8px;
     background-color: #FFF;
     color: var(--text);
-    cursor: pointer;
-    transition: all 0.2s;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease;
+    letter-spacing: 0.05em;
 }
 
 .sim__option input:checked+span {
@@ -1747,92 +1761,174 @@ body:has(.sp-menu.is-open) .header__logo {
     color: #FFF;
 }
 
+.sim__option input:focus-visible+span {
+    outline: 2px solid var(--main);
+    outline-offset: 3px;
+}
+
+/* グラフの凡例 */
+
+.sim__legend-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.sim__key {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--text);
+}
+
+.sim__key::before {
+    content: "";
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+}
+
+.sim__key--initial::before {
+    background-color: var(--main);
+}
+
+.sim__key--rent::before {
+    background-color: var(--accent-yellow);
+}
+
+/* 比較結果 */
+
 .sim__result {
     text-align: left;
 }
 
 .sim__row {
-    margin-bottom: 20px;
+    margin-bottom: 22px;
 }
 
 .sim__head {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    margin-bottom: 6px;
+    gap: 8px;
+    margin-bottom: 8px;
 }
 
 .sim__label {
-    font-size: 13px;
+    font-size: 16px;
     font-weight: 700;
     color: var(--heading);
 }
 
 .sim__value {
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 700;
+    white-space: nowrap;
+    letter-spacing: 0.03em;
+    color: #666;
 }
 
 .sim__num {
-    font-size: 22px;
+    font-size: 24px;
+    letter-spacing: 0.03em;
+    font-variant-numeric: tabular-nums;
 }
 
-.sim__row--ebetsu .sim__value {
+.sim__value--ebetsu {
     color: var(--main);
 }
 
+/* 積み上げ横棒グラフ */
+
 .sim__bar {
+    display: flex;
     width: 100%;
-    height: 12px;
+    height: 20px;
+    overflow: hidden;
     background-color: #ECE8E2;
     border-radius: 999px;
-    overflow: hidden;
-    margin-bottom: 4px;
+    margin-bottom: 6px;
 }
 
-.sim__fill {
+.sim__segment {
     display: block;
+    flex-shrink: 0;
     height: 100%;
-    width: var(--w);
-    background-color: #B0B5B2;
-    border-radius: 999px;
-    transition: width 0.4s ease;
+    width: var(--w, 0%);
+    transition: width 0.65s cubic-bezier(.22, 1, .36, 1);
 }
 
-.sim__fill--ebetsu {
+.sim__segment--initial {
     background-color: var(--main);
 }
 
-.sim__detail {
-    font-size: 11px;
-    color: #777;
+.sim__segment--rent {
+    background-color: var(--accent-yellow);
 }
 
+.sim__detail {
+    font-size: 12px;
+    line-height: 1.7;
+    color: #666;
+    letter-spacing: 0.05em;
+}
+
+/* 差額を強調 */
+
 .sim__diff {
-    margin-top: 20px;
-    padding: 16px;
+    padding: 20px 12px;
     background-color: #FDF5E6;
-    border-radius: 12px;
-    text-align: center;
-    font-size: 14px;
-    font-weight: 700;
+    border-radius: 16px;
     color: var(--heading);
-    line-height: 1.6;
+    text-align: center;
+}
+
+.sim__diff-label {
+    font-size: 14px;
+    letter-spacing: 0.06em;
+    font-weight: 700;
+}
+
+.sim__diff-value {
+    margin: 2px 0 4px;
+    color: var(--accent-pink);
+    letter-spacing: 0.08em;
+    font-weight: 700;
+    font-size: 18px;
 }
 
 .sim__diff-num {
-    font-size: 24px;
-    color: var(--accent-pink);
-    margin: 0 2px;
-    letter-spacing: 0.04em;
+    font-size: clamp(32px, 8vw, 44px);
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.1em;
+}
+
+.sim__diff-text {
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    font-weight: 700;
 }
 
 .sim__note {
-    margin-top: 24px;
-    font-size: 10px;
-    line-height: 1.6;
-    color: #888;
+    margin-top: 20px;
+    font-size: 12px;
+    line-height: 1.7;
+    color: #666;
     text-align: left;
+}
+
+/* 動きを減らす設定 */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .sim__segment,
+    .sim__option span {
+        transition: none;
+    }
 }
 
 /* ---------- 比較表の下：補助金リンク ＆ LIFE STYLE TIP カード ---------- */

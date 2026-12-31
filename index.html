@@ -521,70 +521,130 @@
                 <div class="sim" data-sapporo-initial="250 325 400" data-sapporo-rent="12 15 18"
                     data-ebetsu-initial="80 115 150" data-ebetsu-rent="3 3.75 4.5">
 
-                    <img class="deco" src="image/carrot.png" alt="" aria-hidden="true" width="120" height="120"
-                        loading="lazy"
-                        style="--x: calc(100% - 85px); --y: -70px; --size: 140px; --rot: 12deg; --delay: .3s">
+                    <img class="deco" src="image/carrot.png" alt="" aria-hidden="true" loading="lazy"
+                        style="--x: calc(100% - 85px); --y: -70px; --size: 140px; --rot: 12deg;">
 
-                    <h3 class="sim__title">開業から<span data-sim-years>1年間</span>、<br>いくらかかる？</h3>
-                    <p class="sim__lead">期間と見積もりを選ぶと、金額が変わります。</p>
+                    <h3 class="sim__title">
+                        開業から<span data-sim-years>1年間</span>、いくらかかる？
+                    </h3>
+
+                    <p class="sim__lead">
+                        期間と見積もりを選んで、札幌と江別の費用を比較しましょう。
+                    </p>
 
                     <div class="sim__controls">
                         <fieldset class="sim__group">
                             <legend class="sim__legend">期間</legend>
+
                             <div class="sim__options">
-                                <label class="sim__option"><input type="radio" name="sim-years" value="1"
-                                        checked><span>1年</span></label>
-                                <label class="sim__option"><input type="radio" name="sim-years"
-                                        value="2"><span>2年</span></label>
-                                <label class="sim__option"><input type="radio" name="sim-years"
-                                        value="3"><span>3年</span></label>
+                                <label class="sim__option">
+                                    <input type="radio" name="sim-years" value="1" checked>
+                                    <span>1年</span>
+                                </label>
+
+                                <label class="sim__option">
+                                    <input type="radio" name="sim-years" value="2">
+                                    <span>2年</span>
+                                </label>
+
+                                <label class="sim__option">
+                                    <input type="radio" name="sim-years" value="3">
+                                    <span>3年</span>
+                                </label>
                             </div>
                         </fieldset>
 
                         <fieldset class="sim__group">
                             <legend class="sim__legend">見積もり</legend>
+
                             <div class="sim__options">
-                                <label class="sim__option"><input type="radio" name="sim-level"
-                                        value="0"><span>安め</span></label>
-                                <label class="sim__option"><input type="radio" name="sim-level" value="1"
-                                        checked><span>ふつう</span></label>
-                                <label class="sim__option"><input type="radio" name="sim-level"
-                                        value="2"><span>高め</span></label>
+                                <label class="sim__option">
+                                    <input type="radio" name="sim-level" value="0">
+                                    <span>安め</span>
+                                </label>
+
+                                <label class="sim__option">
+                                    <input type="radio" name="sim-level" value="1" checked>
+                                    <span>ふつう</span>
+                                </label>
+
+                                <label class="sim__option">
+                                    <input type="radio" name="sim-level" value="2">
+                                    <span>高め</span>
+                                </label>
                             </div>
                         </fieldset>
                     </div>
 
+                    <!-- グラフの凡例 -->
+                    <div class="sim__legend-items">
+                        <span class="sim__key sim__key--initial">初期費用</span>
+                        <span class="sim__key sim__key--rent">月額家賃</span>
+                    </div>
+
                     <div class="sim__result">
+
+                        <!-- 札幌 -->
                         <div class="sim__row">
                             <div class="sim__head">
                                 <p class="sim__label">札幌中心部</p>
-                                <p class="sim__value" aria-hidden="true"><span class="sim__num"
-                                        data-sim-num="sapporo">505</span> 万円
+
+                                <p class="sim__value">
+                                    <span class="sim__num" data-sim-num="sapporo">505</span>
+                                    万円
                                 </p>
                             </div>
-                            <div class="sim__bar" aria-hidden="true"><span class="sim__fill" data-sim-bar="sapporo"
-                                    style="--w: 100%"></span></div>
-                            <p class="sim__detail" data-sim-detail="sapporo">初期費用325万円 ＋ 家賃15万円 × 12か月</p>
+
+                            <div class="sim__bar" aria-hidden="true">
+                                <span class="sim__segment sim__segment--initial" data-sim-initial="sapporo"></span>
+
+                                <span class="sim__segment sim__segment--rent" data-sim-rent="sapporo"></span>
+                            </div>
+
+                            <p class="sim__detail" data-sim-detail="sapporo">
+                                初期費用325万円 ＋ 家賃15万円 × 12か月
+                            </p>
                         </div>
 
-                        <div class="sim__row sim__row--ebetsu">
+                        <!-- 江別 -->
+                        <div class="sim__row">
                             <div class="sim__head">
                                 <p class="sim__label">江別（野幌・大麻）</p>
-                                <p class="sim__value" aria-hidden="true"><span class="sim__num"
-                                        data-sim-num="ebetsu">160</span>
-                                    万円</p>
-                            </div>
-                            <div class="sim__bar" aria-hidden="true"><span class="sim__fill sim__fill--ebetsu"
-                                    data-sim-bar="ebetsu" style="--w: 31.7%"></span></div>
-                            <p class="sim__detail" data-sim-detail="ebetsu">初期費用115万円 ＋ 家賃3.75万円 × 12か月</p>
-                        </div>
 
-                        <p class="sim__diff" aria-hidden="true">
-                            江別なら、約<span class="sim__diff-num" data-sim-num="diff">345</span>万円<br>おトクに始められます！
-                        </p>
+                                <p class="sim__value sim__value--ebetsu">
+                                    <span class="sim__num" data-sim-num="ebetsu">160</span>
+                                    万円
+                                </p>
+                            </div>
+
+                            <div class="sim__bar" aria-hidden="true">
+                                <span class="sim__segment sim__segment--initial" data-sim-initial="ebetsu"></span>
+
+                                <span class="sim__segment sim__segment--rent" data-sim-rent="ebetsu"></span>
+                            </div>
+
+                            <p class="sim__detail" data-sim-detail="ebetsu">
+                                初期費用115万円 ＋ 家賃3.75万円 × 12か月
+                            </p>
+                        </div>
                     </div>
 
-                    <p class="sim__note">※ 比較表の数値をもとにした想定値です。「ふつう」は範囲の中間で計算しています。実際の金額は、物件や工事の内容で変わります。</p>
+                    <!-- 差額 -->
+                    <div class="sim__diff">
+                        <p class="sim__diff-label">江別で始めると</p>
+
+                        <p class="sim__diff-value">
+                            <span class="sim__diff-num" data-sim-num="diff">345</span>
+                            <span>万円</span>
+                        </p>
+
+                        <p class="sim__diff-text">費用を抑えられる見込みです</p>
+                    </div>
+
+                    <p class="sim__note">
+                        ※ 比較表の数値をもとにした想定値です。
+                        実際の金額は、物件や工事の内容で変わります。
+                    </p>
 
                     <p class="visually-hidden" aria-live="polite" data-sim-summary></p>
                 </div>

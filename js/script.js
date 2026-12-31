@@ -392,135 +392,160 @@ window.addEventListener('load', onResizeAndLoad);
 onResizeAndLoad();
 
 
-
 /* ---------- SOLUTION：費用シミュレーター ---------- */
+
 const sim = document.querySelector('.sim');
 
 if (sim) {
+    const reducedMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+    ).matches;
+
     const parse = (value) => value.trim().split(/\s+/).map(Number);
+
     const data = {
-        sapporo: { initial: parse(sim.dataset.sapporoInitial), rent: parse(sim.dataset.sapporoRent) },
-        ebetsu: { initial: parse(sim.dataset.ebetsuInitial), rent: parse(sim.dataset.ebetsuRent) }
+        sapporo: {
+            initial: parse(sim.dataset.sapporoInitial),
+            rent: parse(sim.dataset.sapporoRent)
+        },
+        ebetsu: {
+            initial: parse(sim.dataset.ebetsuInitial),
+            rent: parse(sim.dataset.ebetsuRent)
+        }
     };
-    const levelLabels = ['安め', 'ふつう', '高め'];
+
     const areas = ['sapporo', 'ebetsu'];
+    const levelLabels = ['安め', 'ふつう', '高め'];
 
     const pick = (selector) => sim.querySelector(selector);
-    const nums = {
-        sapporo: pick('[data-sim-num="sapporo"]'),
-        ebetsu: pick('[data-sim-num="ebetsu"]'),
-        diff: pick('[data-sim-num="diff"]')
-    };
-    const bars = {
-        sapporo: pick('[data-sim-bar="sapporo"]'),
-        ebetsu: pick('[data-sim-bar="ebetsu"]')
-    };
-    const details = {
-        sapporo: pick('[data-sim-detail="sapporo"]'),
-        ebetsu: pick('[data-sim-detail="ebetsu"]')
-    };
-    const yearsLabel = pick('[data-sim-years]');
-    const summary = pick('[data-sim-summary]');
+    const format = (number) => number.toLocaleString('ja-JP');
 
-    const format = (n) => n.toLocaleString('ja-JP');
+    // 全条件の最大金額を基準に、グラフの目盛りを固定
+    const maxCost = Math.max(
+        ...areas.flatMap((area) =>
+            data[area].initial.map((initial, level) =>
+                initial + data[area].rent[level] * 12 * 3
+            )
+        )
+    );
 
-    function tween(el, to, duration = 700) {
-        if (!el) return;
-        const from = Number(el.dataset.shown ?? 0);
-        const token = (el._token = (el._token || 0) + 1);
-
-        if (prefersReduced || from === to) {
-            el.dataset.shown = to;
-            el.textContent = format(to);
-            return;
-        }
-
-        const start = performance.now();
-
-        function step(now) {
-            if (el._token !== token) return;
-            const t = clamp((now - start) / duration);
-            const value = Math.round(from + (to - from) * ease(t));
-            el.dataset.shown = value;
-            el.textContent = format(value);
-            if (t < 1) requestAnimationFrame(step);
-        }
-
-        requestAnimationFrame(step);
-    }
-
+    // 費用を計算
     function calculate(years, level) {
         const result = {};
 
         areas.forEach((area) => {
             const initial = data[area].initial[level];
             const rent = data[area].rent[level];
-            result[area] = { initial, rent, total: Math.round(initial + rent * 12 * years) };
+            const totalRent = rent * 12 * years;
+
+            result[area] = {
+                initial,
+                rent,
+                totalRent,
+                total: initial + totalRent
+            };
         });
 
         result.diff = result.sapporo.total - result.ebetsu.total;
+
         return result;
     }
 
-    function render({ bump = false } = {}) {
+    // 数字を滑らかに変化させる
+    function animateNumber(el, target) {
+        if (!el) return;
+
+        const from = Number(el.dataset.shown ?? target);
+        const token = (el._token = (el._token || 0) + 1);
+
+        if (reducedMotion || from === target) {
+            el.dataset.shown = target;
+            el.textContent = format(target);
+            return;
+        }
+
+        const start = performance.now();
+        const duration = 600;
+
+        function step(now) {
+            if (el._token !== token) return;
+
+            const progress = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            const value = Math.round(from + (target - from) * eased);
+
+            el.dataset.shown = value;
+            el.textContent = format(value);
+
+            if (progress < 1) {
+                requestAnimationFrame(step);
+            }
+        }
+
+        requestAnimationFrame(step);
+    }
+
+    // 画面を更新
+    function render() {
         const yearsInput = pick('input[name="sim-years"]:checked');
         const levelInput = pick('input[name="sim-level"]:checked');
+
         if (!yearsInput || !levelInput) return;
 
         const years = Number(yearsInput.value);
         const level = Number(levelInput.value);
-        const r = calculate(years, level);
-        const max = Math.max(r.sapporo.total, r.ebetsu.total);
+
+        const result = calculate(years, level);
 
         areas.forEach((area) => {
-            tween(nums[area], r[area].total);
-            if (bars[area]) {
-                bars[area].style.setProperty('--w', `${((r[area].total / max) * 100).toFixed(1)}%`);
-            }
-            if (details[area]) {
-                details[area].textContent =
-                    `初期費用${r[area].initial}万円 ＋ 家賃${r[area].rent}万円 × ${years * 12}か月`;
-            }
+            const cost = result[area];
+
+            const num = pick(`[data-sim-num="${area}"]`);
+            const initialBar = pick(`[data-sim-initial="${area}"]`);
+            const rentBar = pick(`[data-sim-rent="${area}"]`);
+            const detail = pick(`[data-sim-detail="${area}"]`);
+
+            animateNumber(num, Math.round(cost.total));
+
+            // 初期費用の幅
+            initialBar.style.setProperty(
+                '--w',
+                `${cost.initial / maxCost * 100}%`
+            );
+
+            // 月額家賃の幅
+            rentBar.style.setProperty(
+                '--w',
+                `${cost.totalRent / maxCost * 100}%`
+            );
+
+            // 費用の内訳
+            detail.textContent =
+                `初期費用${cost.initial}万円 ＋ ` +
+                `家賃${cost.rent}万円 × ${years * 12}か月`;
         });
 
-        tween(nums.diff, r.diff);
-        if (yearsLabel) yearsLabel.textContent = `${years}年間`;
+        // 差額を更新
+        const diff = pick('[data-sim-num="diff"]');
 
-        if (bump && !prefersReduced && nums.diff) {
-            nums.diff.classList.remove('is-bump');
-            void nums.diff.offsetWidth;
-            nums.diff.classList.add('is-bump');
-        }
+        animateNumber(diff, Math.round(result.diff));
 
-        if (summary) {
-            summary.textContent =
-                `${years}年間の合計は、札幌が約${format(r.sapporo.total)}万円、江別が約${format(r.ebetsu.total)}万円。` +
-                `江別のほうが約${format(r.diff)}万円安くなる見込みです（${levelLabels[level]}の見積もり）。`;
-        }
+        // タイトルの期間を更新
+        pick('[data-sim-years]').textContent = `${years}年間`;
+
+        // 読み上げ用の比較結果
+        const summary = pick('[data-sim-summary]');
+
+        summary.textContent =
+            `${years}年間、${levelLabels[level]}の見積もりでは、` +
+            `札幌が約${format(Math.round(result.sapporo.total))}万円、` +
+            `江別が約${format(Math.round(result.ebetsu.total))}万円。` +
+            `差額は約${format(Math.round(result.diff))}万円です。`;
     }
 
-    sim.addEventListener('change', () => render({ bump: true }));
+    // 選択が変わったら更新
+    sim.addEventListener('change', render);
 
-    if (prefersReduced) {
-        render();
-    } else {
-        Object.values(nums).forEach((el) => {
-            if (el) {
-                el.dataset.shown = 0;
-                el.textContent = '0';
-            }
-        });
-        Object.values(bars).forEach((el) => {
-            if (el) el.style.setProperty('--w', '0%');
-        });
-
-        const simObserver = new IntersectionObserver((entries) => {
-            if (entries.some((entry) => entry.isIntersecting)) {
-                render();
-                simObserver.disconnect();
-            }
-        }, { threshold: 0.35 });
-
-        simObserver.observe(sim);
-    }
+    // 最初の表示
+    render();
 }
