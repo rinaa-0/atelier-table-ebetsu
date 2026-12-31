@@ -34,7 +34,7 @@
     --label-bg: #ECE8E2;
     --placeholder: #D9D9D9;
     --side-padding: 16px;
-    --site-width: 393px;
+    --site-width: 500px;
     --left-max: 600px;
     --header-height: 56px;
     --font-base: "Zen Kaku Gothic New", sans-serif;
@@ -55,6 +55,7 @@ html {
     scroll-behavior: smooth;
     font-size: 16px;
     -webkit-text-size-adjust: 100%;
+    scrollbar-gutter: stable;
 }
 
 body {
@@ -358,7 +359,7 @@ body:has(.sp-menu.is-open) .header__logo {
     grid-area: main;
     aspect-ratio: 1 / 1.12;
     border-radius: 46% 46% 8px 8px;
-    transform: translateX(-45px) scale(1.65);
+    transform: translateX(-45px) scale(1.3);
     border: 5px solid #fff;
     --photo-color: #c6a863;
     /* outline:5px dashed rgba(91, 138, 114, 0.65);
@@ -376,7 +377,7 @@ body:has(.sp-menu.is-open) .header__logo {
     aspect-ratio: 1 / 1;
     grid-area: one;
     /* rotateつけるか悩む */
-    transform: translateX(30px) translateY(-20px) scale(1.25);
+    transform: translateX(30px) translateY(-20px) scale(1.1);
     --photo-color: #ed85b1;
 }
 
@@ -2065,7 +2066,7 @@ body:has(.sp-menu.is-open) .header__logo {
 
 /* 押したとき */
 .button--yellow:active {
-    background-color:var(--main);
+    background-color: var(--main);
     transform: translateY(3px);
     box-shadow: 0 1px 0 #3E5D4C;
 }
@@ -2674,8 +2675,8 @@ z
     }
 }
 
-/* ---------- タブレット（768px 〜 1099px）：左ブランド ＋ 右メインの2カラム ---------- */
-@media (min-width: 768px) and (max-width: 1099px) {
+/* ---------- タブレット（900px 〜 1099px）：左ブランド ＋ 右メインの2カラム ---------- */
+@media (min-width: 900px) and (max-width: 1099px) {
     body {
         display: grid;
         grid-template-columns: 1fr var(--site-width);
@@ -2740,7 +2741,7 @@ z
 
     .pc-brand__logo {
         position: relative;
-        width: clamp(180px, 60vw, 240px);
+        width: min(100%, clamp(280px, 30vmin, 360px));
     }
 
     /* .pc-brand__name {
@@ -2781,14 +2782,17 @@ z
 
     /* 左パネルに上限を付けて、全体を画面の中央にまとめる */
     body {
+        --desktop-site-width: clamp(500px, 32vw, 580px);
         display: grid;
-        grid-template-columns: minmax(0, var(--left-max)) var(--site-width) clamp(260px, 23vw, 327px);
-        justify-content: center;
+        grid-template-columns:
+            minmax(0, 1.4fr) var(--desktop-site-width) minmax(260px, 0.6fr);
     }
 
     .site {
         grid-column: 2;
         grid-row: 1;
+        width: 100%;
+        max-width: none;
         margin: 0;
     }
 
@@ -2912,7 +2916,8 @@ z
 
     /* ---- 右：INDEX ---- */
     .pc-index__nav {
-        margin: auto 19px auto var(--pad);
+        width: auto;
+        margin: auto 16px auto 72px;
     }
 
     .pc-index__title {
@@ -3034,10 +3039,9 @@ z
     }
 }
 
-/* とても大きなモニター：本編を、スマホの最大幅（430px）まで広げる */
-@media (min-width: 1600px) and (min-height: 900px) {
+/* とても大きなモニター */
+/* @media (min-width: 1600px) and (min-height: 900px) {
     :root {
-        --site-width: 430px;
         --left-max: 700px;
     }
-}
+} */
