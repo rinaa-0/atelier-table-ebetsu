@@ -2349,7 +2349,7 @@ body:has(.sp-menu.is-open) .header__logo {
     justify-content: space-between;
     gap: 16px;
     min-height: 56px;
-    padding: 16px 0;
+    padding: 16px 32px;
     color: inherit;
     text-decoration: none;
 }
@@ -2397,31 +2397,33 @@ body:has(.sp-menu.is-open) .header__logo {
 
 .footer-sns {
     display: grid;
-    gap: 16px;
-    margin-top: 48px;
-    padding: 24px;
-    border-radius: 24px;
-    background: #ffffff20;
+    gap: 14px;
+    margin-top: 32px;
+    padding: 24px 32px 0;
+    border-top: 1.5px dashed rgba(255, 255, 255, 0.4);
+    background: none;
     color: #fff;
     text-decoration: none;
 }
 
 .footer-sns__lead {
     font-size: 0.8125rem;
+    color: rgba(255, 255, 255, 0.9);
 }
 
 .footer-sns__account {
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 14px;
 }
 
 .footer-sns__icon {
-    width: 48px;
-    height: 48px;
-    background-color: #fff;
+    width: 40px;
+    height: 40px;
+    padding: 7px;
     border-radius: 50%;
-    padding: 0.4rem;
+    background-color: #fff;
+    transition: transform 0.3s ease;
 }
 
 .footer-sns__text {
@@ -2431,18 +2433,37 @@ body:has(.sp-menu.is-open) .header__logo {
 
 .footer-sns__name {
     font-size: 0.9375rem;
-    font-weight: 500;
+    font-weight: 700;
     color: #fff;
 }
 
 .footer-sns__id {
     font-size: 0.8125rem;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+/* アイコンを少し拡大 */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .footer-sns:hover .footer-sns__icon {
+        transform: scale(1.1);
+    }
+}
+
+.footer-sns:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .footer-sns__icon {
+        transition: none;
+    }
 }
 
 .footer__copyright {
     display: block;
     margin-top: 40px;
-    font-size: 0.6875rem;
+    font-size: 10px;
     opacity: 0.9;
 }
 
@@ -2597,7 +2618,7 @@ body:has(.sp-menu.is-open) .header__logo {
 
 .thanks-footer__copyright {
     display: block;
-    font-size: 0.6875rem;
+    font-size: 10px;
     color: var(--text);
     opacity: 0.85;
 }
@@ -2853,7 +2874,7 @@ z
         position: absolute;
         left: 16px;
         bottom: 20px;
-        font-size: 0.6875rem;
+        font-size: 10px;
         color: var(--text);
     }
 
@@ -2986,7 +3007,7 @@ z
         position: absolute;
         left: 20px;
         bottom: 28px;
-        font-size: 0.8125rem;
+        font-size: 10px;
         color: var(--text);
     }
 
